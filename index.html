@@ -5,165 +5,1093 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#082B55">
-<title>Clinova by Bilzavo</title>
+<meta name="description" content="Clinova by Bilzavo - Medical Learning Hub for medical students.">
+<title>Clinova by Bilzavo | Medical Learning Hub</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#f3f7fa;color:#18324b;
+:root {
+  --navy: #082B55;
+  --navy2: #103D68;
+  --teal: #11A6A0;
+  --gold: #D7AD55;
+  --bg: #F4F7FA;
+  --white: #FFFFFF;
+  --text: #203247;
+  --muted: #718096;
+  --border: #E2E9F0;
+  --shadow: 0 8px 28px rgba(8,43,85,.08);
 }
-header{
- background:#082B55;color:white;text-align:center;
- padding:35px 18px;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.logo{font-size:34px;font-weight:800;letter-spacing:2px}
-header p{color:#bcefeb;margin:10px 0}
-.lang{
- background:#fff;color:#082B55;border:0;
- border-radius:20px;padding:9px 17px;
- font-weight:bold;cursor:pointer;margin-bottom:20px;
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
 }
-.tag{
- display:inline-block;background:#e0f5f3;
- color:#087f83;padding:6px 12px;
- border-radius:20px;font-size:13px;
+
+button, a { font: inherit; }
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
 }
-main{max-width:720px;margin:28px auto;padding:0 16px}
-.intro{text-align:center;margin-bottom:25px}
-h2{color:#082B55}
-.card{
- display:block;background:white;padding:20px;
- margin:13px 0;border-radius:16px;
- text-decoration:none;color:#082B55;
- border:1px solid #e0e9ef;
- box-shadow:0 3px 12px #082b5510;
+
+/* HEADER */
+
+header {
+  background: var(--navy);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
 }
-.card strong{font-size:18px}
-.card p{margin:8px 0 0;color:#62788b;font-size:15px;line-height:1.5}
-footer{text-align:center;padding:30px 15px;color:#718294;font-size:13px}
-[dir="rtl"] body{text-align:right}
-[dir="rtl"] header,[dir="rtl"] footer,[dir="rtl"] .intro{text-align:center}
-[dir="rtl"] .card{direction:rtl}
+
+.navbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  border: 2px solid var(--teal);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: bold;
+  color: white;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: #B8D4E8;
+  letter-spacing: 1.3px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-btn {
+  border: 1px solid #6E91B1;
+  background: transparent;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.lang-btn:hover { background: var(--navy2); }
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(135deg, #082B55, #105276);
+  color: white;
+  padding: 65px 0 58px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "✚";
+  position: absolute;
+  font-size: 250px;
+  opacity: .045;
+  right: 7%;
+  top: -45px;
+}
+
+.hero-content {
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-label {
+  color: #78DCD3;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero h1 span { color: #55D0C5; }
+
+.hero p {
+  color: #D5E5F0;
+  max-width: 600px;
+  font-size: 16px;
+  margin-bottom: 26px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: .2s;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+}
+
+.btn-primary:hover { background: #0C8D88; }
+
+.btn-outline {
+  color: white;
+  border: 1px solid #91B4CF;
+  background: transparent;
+}
+
+.btn-outline:hover { background: rgba(255,255,255,.1); }
+
+/* GENERAL SECTIONS */
+
+section { padding: 48px 0; }
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+/* SEARCH */
+
+.search-wrap {
+  margin-top: -25px;
+  position: relative;
+  z-index: 5;
+}
+
+.search-box {
+  background: white;
+  padding: 14px;
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* SPECIALTIES */
+
+.specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.specialty-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 21px;
+  transition: .2s;
+  cursor: pointer;
+  text-align: start;
+  width: 100%;
+  color: var(--text);
+}
+
+.specialty-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--teal);
+}
+
+.specialty-icon {
+  width: 46px;
+  height: 46px;
+  background: #E8F7F6;
+  color: var(--teal);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+
+.specialty-card h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.specialty-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card-arrow {
+  display: block;
+  color: var(--teal);
+  font-size: 13px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+/* LEARNING SERVICES */
+
+.services {
+  background: #EAF0F5;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid var(--border);
+}
+
+.service-icon {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.service-card h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.service-link {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* FEATURE STRIP */
+
+.feature-strip {
+  background: var(--navy);
+  color: white;
+  padding: 35px 0;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.feature-item strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.feature-item span {
+  color: #BBD1E2;
+  font-size: 12px;
+}
+
+/* COMMUNITY */
+
+.community-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.community-box h2 {
+  color: var(--navy);
+  margin-bottom: 7px;
+}
+
+.community-box p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.community-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* FOOTER */
+
+footer {
+  background: #061E3A;
+  color: #D3DFEA;
+  padding: 32px 0;
+  text-align: center;
+}
+
+footer strong {
+  color: white;
+  font-size: 18px;
+}
+
+footer p {
+  font-size: 12px;
+  margin-top: 7px;
+  color: #AFC2D3;
+}
+
+.footer-links {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12px;
+}
+
+.footer-links a:hover { color: #55D0C5; }
+
+/* CATEGORY VIEW */
+
+.category-view {
+  display: none;
+  padding: 45px 0 65px;
+  min-height: 55vh;
+}
+
+.category-panel {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.back-btn {
+  border: none;
+  background: #E8F7F6;
+  color: #087D78;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+
+.category-panel h2 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.category-panel p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.category-notice {
+  background: #F1F6FA;
+  border-left: 4px solid var(--teal);
+  padding: 16px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+html[dir="rtl"] .category-notice {
+  border-left: none;
+  border-right: 4px solid var(--teal);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .specialty-grid, .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .community-box {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media(max-width: 520px) {
+  .navbar { min-height: 65px; }
+  .brand-name { font-size: 18px; }
+  .brand-logo { width: 38px; height: 38px; }
+  .hero { padding: 48px 0; }
+  .specialty-grid, .service-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+  .specialty-card { padding: 15px; }
+  .specialty-card h3 { font-size: 14px; }
+  .specialty-card p { font-size: 11px; }
+  .feature-grid { grid-template-columns: 1fr; gap: 17px; }
+  section { padding: 35px 0; }
+  .community-actions { width: 100%; }
+  .community-actions .btn { flex: 1; }
+}
+
+[hidden] { display: none !important; }
 </style>
 </head>
 
 <body>
 
 <header>
- <button class="lang" onclick="toggleLanguage()" id="langBtn">العربية</button>
- <div class="logo">CLINOVA</div>
- <p>by Bilzavo</p>
- <span class="tag" id="tag">Medical Learning Hub</span>
- <p id="slogan">Learn Smarter • Care Better</p>
+  <div class="container navbar">
+    <a class="brand" href="#" onclick="showHome();return false;">
+      <div class="brand-logo">C+</div>
+      <div>
+        <div class="brand-name">CLINOVA</div>
+        <div class="brand-sub">BY BILZAVO</div>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <button class="lang-btn" id="languageButton" onclick="toggleLanguage()">
+        العربية
+      </button>
+    </div>
+  </div>
 </header>
 
-<main>
- <div class="intro">
-  <h2 id="welcome">Welcome to Clinova</h2>
-  <p id="intro">Your gateway to smarter medical learning.</p>
- </div>
+<main id="homeView">
 
- <a class="card" href="#" onclick="comingSoon();return false;">
-  <strong id="flashTitle">📚 Interactive Flashcards</strong>
-  <p id="flashDesc">Explore medical flashcards and study tools.</p>
- </a>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-label" data-en="YOUR MEDICAL LEARNING HUB"
+             data-ar="منصتك التعليمية الطبية">
+          YOUR MEDICAL LEARNING HUB
+        </div>
 
- <a class="card" href="#" onclick="comingSoon();return false;">
-  <strong id="courseTitle">🎓 Medical Courses</strong>
-  <p id="courseDesc">Discover our educational courses.</p>
- </a>
+        <h1 data-en="Learn Medicine.<br><span>Practice with Confidence.</span>"
+            data-ar="تعلّم الطب.<br><span>واكتسب الثقة في الممارسة.</span>">
+          Learn Medicine.<br><span>Practice with Confidence.</span>
+        </h1>
 
- <a class="card" href="#" onclick="comingSoon();return false;">
-  <strong id="verifyTitle">🛡️ Verify Your Product</strong>
-  <p id="verifyDesc">Check the authenticity of your Clinova product.</p>
- </a>
+        <p data-en="A learning space designed for medical students. Explore interactive flashcards, clinical skills, courses and educational resources in one place."
+           data-ar="مساحة تعليمية لطلاب الطب، تجمع البطاقات التعليمية التفاعلية والمهارات السريرية والكورسات والمصادر الطبية في مكان واحد.">
+          A learning space designed for medical students. Explore interactive
+          flashcards, clinical skills, courses and educational resources in one place.
+        </p>
 
- <a class="card" href="https://t.me/+Q2s9RUYDnKE0YzBk">
-  <strong id="communityTitle">💬 Clinova Community</strong>
-  <p id="communityDesc">Join our Telegram learning community.</p>
- </a>
+        <div class="hero-buttons">
+          <a href="#specialties" class="btn btn-primary"
+             data-en="Explore Subjects" data-ar="استكشف المواد">
+            Explore Subjects
+          </a>
+          <a href="#learning" class="btn btn-outline"
+             data-en="Learning Resources" data-ar="المصادر التعليمية">
+            Learning Resources
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
- <a class="card" href="https://wa.me/249115341820">
-  <strong id="supportTitle">📞 WhatsApp Support</strong>
-  <p id="supportDesc">Contact our support team.</p>
- </a>
+  <div class="container search-wrap">
+    <div class="search-box">
+      <span>🔎</span>
+      <input type="search" id="searchInput"
+        placeholder="Search specialties and learning resources..."
+        oninput="filterCards(this.value)">
+    </div>
+  </div>
+
+  <section id="specialties">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow" data-en="EXPLORE MEDICINE" data-ar="استكشف الطب">
+          EXPLORE MEDICINE
+        </div>
+        <h2 data-en="Medical Subjects" data-ar="التخصصات والمواد الطبية">
+          Medical Subjects
+        </h2>
+        <p data-en="Choose a subject to explore its learning materials."
+           data-ar="اختر المادة لاستكشاف محتواها التعليمي.">
+          Choose a subject to explore its learning materials.
+        </p>
+      </div>
+
+      <div class="specialty-grid" id="specialtyGrid">
+
+        <button class="specialty-card" data-category="internal">
+          <div class="specialty-icon">🫀</div>
+          <h3 data-en="Internal Medicine" data-ar="الطب الباطني">Internal Medicine</h3>
+          <p data-en="Clinical medicine and major systems"
+             data-ar="الطب السريري وأجهزة الجسم">Clinical medicine and major systems</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="surgery">
+          <div class="specialty-icon">🩺</div>
+          <h3 data-en="Surgery" data-ar="الجراحة">Surgery</h3>
+          <p data-en="Surgical principles and clinical practice"
+             data-ar="مبادئ الجراحة والممارسة السريرية">Surgical principles and clinical practice</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="pediatrics">
+          <div class="specialty-icon">👶</div>
+          <h3 data-en="Pediatrics" data-ar="طب الأطفال">Pediatrics</h3>
+          <p data-en="Child health and development"
+             data-ar="صحة الطفل والنمو والتطور">Child health and development</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="obgyn">
+          <div class="specialty-icon">🤰</div>
+          <h3 data-en="Obstetrics & Gynaecology" data-ar="النساء والتوليد">Obstetrics & Gynaecology</h3>
+          <p data-en="Women's health and pregnancy"
+             data-ar="صحة المرأة والحمل والولادة">Women's health and pregnancy</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="anatomy">
+          <div class="specialty-icon">🦴</div>
+          <h3 data-en="Anatomy" data-ar="علم التشريح">Anatomy</h3>
+          <p data-en="Human structure and body systems"
+             data-ar="تركيب جسم الإنسان وأجهزته">Human structure and body systems</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="physiology">
+          <div class="specialty-icon">⚡</div>
+          <h3 data-en="Physiology" data-ar="علم وظائف الأعضاء">Physiology</h3>
+          <p data-en="How the human body functions"
+             data-ar="كيف تعمل أجهزة جسم الإنسان">How the human body functions</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="biochemistry">
+          <div class="specialty-icon">🧬</div>
+          <h3 data-en="Biochemistry" data-ar="الكيمياء الحيوية">Biochemistry</h3>
+          <p data-en="Molecules and metabolic pathways"
+             data-ar="الجزيئات والمسارات الأيضية">Molecules and metabolic pathways</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="pharmacology">
+          <div class="specialty-icon">💊</div>
+          <h3 data-en="Pharmacology" data-ar="علم الأدوية">Pharmacology</h3>
+          <p data-en="Drugs and their clinical applications"
+             data-ar="الأدوية واستخداماتها السريرية">Drugs and their clinical applications</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="pathology">
+          <div class="specialty-icon">🔬</div>
+          <h3 data-en="Pathology" data-ar="علم الأمراض">Pathology</h3>
+          <p data-en="Disease mechanisms and diagnosis"
+             data-ar="آليات الأمراض والتشخيص">Disease mechanisms and diagnosis</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="microbiology">
+          <div class="specialty-icon">🦠</div>
+          <h3 data-en="Microbiology" data-ar="علم الأحياء الدقيقة">Microbiology</h3>
+          <p data-en="Microorganisms and infections"
+             data-ar="الكائنات الدقيقة والعدوى">Microorganisms and infections</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="community">
+          <div class="specialty-icon">🌍</div>
+          <h3 data-en="Community Medicine" data-ar="طب المجتمع">Community Medicine</h3>
+          <p data-en="Public health and epidemiology"
+             data-ar="الصحة العامة وعلم الوبائيات">Public health and epidemiology</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+        <button class="specialty-card" data-category="emergency">
+          <div class="specialty-icon">🚑</div>
+          <h3 data-en="Emergency Medicine" data-ar="طب الطوارئ">Emergency Medicine</h3>
+          <p data-en="Acute care and emergency assessment"
+             data-ar="الرعاية العاجلة وتقييم الحالات الطارئة">Acute care and emergency assessment</p>
+          <span class="card-arrow" data-en="Explore →" data-ar="استكشف ←">Explore →</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="learning">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow" data-en="LEARNING TOOLS" data-ar="أدوات التعلم">
+          LEARNING TOOLS
+        </div>
+        <h2 data-en="Learning Resources" data-ar="المصادر التعليمية">
+          Learning Resources
+        </h2>
+        <p data-en="Different ways to learn, revise and improve clinical skills."
+           data-ar="طرق متنوعة للتعلم والمراجعة وتطوير المهارات السريرية.">
+          Different ways to learn, revise and improve clinical skills.
+        </p>
+      </div>
+
+      <div class="service-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🗂️</div>
+          <h3 data-en="Digital Flashcards" data-ar="البطاقات التعليمية التفاعلية">Digital Flashcards</h3>
+          <p data-en="Structured flashcards for revision and active recall."
+             data-ar="بطاقات منظمة للمراجعة والاستدعاء النشط للمعلومات.">
+            Structured flashcards for revision and active recall.
+          </p>
+          <button class="service-link" onclick="openCategory('flashcards')"
+            data-en="Explore flashcards →" data-ar="استكشف البطاقات ←">
+            Explore flashcards →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎓</div>
+          <h3 data-en="Medical Courses" data-ar="الكورسات الطبية">Medical Courses</h3>
+          <p data-en="Organized educational courses for medical students."
+             data-ar="كورسات تعليمية منظمة لطلاب الطب.">
+            Organized educational courses for medical students.
+          </p>
+          <button class="service-link" onclick="openCategory('courses')"
+            data-en="Explore courses →" data-ar="استكشف الكورسات ←">
+            Explore courses →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🩺</div>
+          <h3 data-en="Clinical Skills" data-ar="المهارات السريرية">Clinical Skills</h3>
+          <p data-en="Practical guides for clinical examination and patient care."
+             data-ar="أدلة عملية للفحص السريري والتعامل مع المرضى.">
+            Practical guides for clinical examination and patient care.
+          </p>
+          <button class="service-link" onclick="openCategory('clinical')"
+            data-en="Explore skills →" data-ar="استكشف المهارات ←">
+            Explore skills →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📋</div>
+          <h3 data-en="OSCE & Examination" data-ar="الأوسكي والامتحانات">OSCE & Examination</h3>
+          <p data-en="Practice stations, checklists and exam preparation."
+             data-ar="محطات تدريبية وقوائم مراجعة والاستعداد للامتحانات.">
+            Practice stations, checklists and exam preparation.
+          </p>
+          <button class="service-link" onclick="openCategory('osce')"
+            data-en="Explore OSCE →" data-ar="استكشف الأوسكي ←">
+            Explore OSCE →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📚</div>
+          <h3 data-en="Learning Library" data-ar="المكتبة التعليمية">Learning Library</h3>
+          <p data-en="Educational summaries, diagrams and study resources."
+             data-ar="ملخصات تعليمية ورسومات ومصادر للمذاكرة.">
+            Educational summaries, diagrams and study resources.
+          </p>
+          <button class="service-link" onclick="openCategory('library')"
+            data-en="Explore library →" data-ar="استكشف المكتبة ←">
+            Explore library →
+          </button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔐</div>
+          <h3 data-en="Product Verification" data-ar="التحقق من المنتجات">Product Verification</h3>
+          <p data-en="Information and support for Clinova educational products."
+             data-ar="معلومات ودعم منتجات Clinova التعليمية.">
+            Information and support for Clinova educational products.
+          </p>
+          <button class="service-link" onclick="openCategory('verify')"
+            data-en="Verify a product →" data-ar="تحقق من منتج ←">
+            Verify a product →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="feature-strip">
+    <div class="container feature-grid">
+      <div class="feature-item">
+        <strong data-en="Student Focused" data-ar="مصمم لطلاب الطب">Student Focused</strong>
+        <span data-en="Built around medical learning needs"
+              data-ar="مصمم وفق احتياجات التعلم الطبي">Built around medical learning needs</span>
+      </div>
+      <div class="feature-item">
+        <strong data-en="Practical Learning" data-ar="تعلم عملي">Practical Learning</strong>
+        <span data-en="Connect knowledge with clinical practice"
+              data-ar="اربط المعرفة بالتطبيق السريري">Connect knowledge with clinical practice</span>
+      </div>
+      <div class="feature-item">
+        <strong data-en="Growing Resources" data-ar="مصادر متجددة">Growing Resources</strong>
+        <span data-en="More subjects and materials over time"
+              data-ar="مواد وتخصصات إضافية مع التوسع">More subjects and materials over time</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="community">
+    <div class="container">
+      <div class="community-box">
+        <div>
+          <div class="eyebrow" data-en="STAY CONNECTED" data-ar="ابقَ على تواصل">STAY CONNECTED</div>
+          <h2 data-en="Join the Clinova Community"
+              data-ar="انضم إلى مجتمع Clinova">
+            Join the Clinova Community
+          </h2>
+          <p data-en="Follow our educational updates and contact us for assistance."
+             data-ar="تابع التحديثات التعليمية وتواصل معنا للحصول على المساعدة.">
+            Follow our educational updates and contact us for assistance.
+          </p>
+        </div>
+
+        <div class="community-actions">
+          <a class="btn btn-primary"
+             href="https://t.me/+Q2s9RUYDnKE0YzBk"
+             target="_blank" rel="noopener">
+            Telegram
+          </a>
+          <a class="btn btn-outline"
+             style="color:var(--navy);border-color:var(--border)"
+             href="https://wa.me/249115341820"
+             target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CATEGORY CONTENT VIEW -->
+
+<main id="categoryView" class="category-view">
+  <div class="container">
+    <div class="category-panel">
+      <button class="back-btn" onclick="showHome()"
+        data-en="← Back to Home" data-ar="العودة للرئيسية ←">
+        ← Back to Home
+      </button>
+
+      <div class="eyebrow">CLINOVA LEARNING HUB</div>
+      <h2 id="categoryTitle">Learning Resources</h2>
+      <p id="categoryDescription"></p>
+
+      <div class="category-notice" id="categoryNotice"></div>
+
+      <div style="margin-top:22px">
+        <a class="btn btn-primary"
+           href="https://t.me/+Q2s9RUYDnKE0YzBk"
+           target="_blank" rel="noopener"
+           data-en="Visit Clinova Telegram" data-ar="زيارة قناة Clinova">
+          Visit Clinova Telegram
+        </a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer>
- <span id="copyright">© 2026 Bilzavo. All rights reserved.</span><br>
- <span id="brand">Clinova is an educational brand by Bilzavo.</span>
+  <div class="container">
+    <strong>CLINOVA</strong>
+    <p>BY BILZAVO</p>
+
+    <div class="footer-links">
+      <a href="#specialties" data-en="Subjects" data-ar="المواد">Subjects</a>
+      <a href="#learning" data-en="Resources" data-ar="المصادر">Resources</a>
+      <a href="#community" data-en="Community" data-ar="المجتمع">Community</a>
+      <a href="https://t.me/+Q2s9RUYDnKE0YzBk" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/249115341820" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+
+    <p>© <span id="year"></span> Clinova by Bilzavo. All rights reserved.</p>
+    <p data-en="Educational purposes only. Not a substitute for professional medical advice."
+       data-ar="لأغراض تعليمية فقط، ولا يُعد بديلاً عن الاستشارة الطبية المتخصصة.">
+      Educational purposes only. Not a substitute for professional medical advice.
+    </p>
+  </div>
 </footer>
 
 <script>
-const translations = {
- en: {
-  button:"العربية",
-  tag:"Medical Learning Hub",
-  slogan:"Learn Smarter • Care Better",
-  welcome:"Welcome to Clinova",
-  intro:"Your gateway to smarter medical learning.",
-  flashTitle:"📚 Interactive Flashcards",
-  flashDesc:"Explore medical flashcards and study tools.",
-  courseTitle:"🎓 Medical Courses",
-  courseDesc:"Discover our educational courses.",
-  verifyTitle:"🛡️ Verify Your Product",
-  verifyDesc:"Check the authenticity of your Clinova product.",
-  communityTitle:"💬 Clinova Community",
-  communityDesc:"Join our Telegram learning community.",
-  supportTitle:"📞 WhatsApp Support",
-  supportDesc:"Contact our support team.",
-  copyright:"© 2026 Bilzavo. All rights reserved.",
-  brand:"Clinova is an educational brand by Bilzavo.",
-  soon:"This section is coming soon."
- },
- ar: {
-  button:"English",
-  tag:"منصة للتعليم الطبي",
-  slogan:"تعلّم بذكاء • مارس بثقة",
-  welcome:"مرحباً بك في Clinova",
-  intro:"بوابتك لتعلم الطب بطريقة أكثر ذكاءً وفاعلية.",
-  flashTitle:"📚 البطاقات التعليمية التفاعلية",
-  flashDesc:"اكتشف البطاقات الطبية وأدوات المراجعة.",
-  courseTitle:"🎓 الكورسات الطبية",
-  courseDesc:"اكتشف دوراتنا التعليمية.",
-  verifyTitle:"🛡️ التحقق من المنتج",
-  verifyDesc:"تحقق من أصالة منتج Clinova الخاص بك.",
-  communityTitle:"💬 مجتمع Clinova",
-  communityDesc:"انضم إلى مجتمعنا التعليمي على Telegram.",
-  supportTitle:"📞 الدعم عبر WhatsApp",
-  supportDesc:"تواصل مع فريق الدعم.",
-  copyright:"© 2026 Bilzavo. جميع الحقوق محفوظة.",
-  brand:"Clinova علامة تعليمية تابعة لـ Bilzavo.",
-  soon:"هذا القسم سيكون متاحاً قريباً."
- }
+/* LANGUAGE */
+
+let currentLanguage = localStorage.getItem("clinovaLanguage") || "en";
+
+function setLanguage(lang) {
+  currentLanguage = lang;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en][data-ar]").forEach(element => {
+    element.innerHTML = element.getAttribute("data-" + lang);
+  });
+
+  const button = document.getElementById("languageButton");
+  button.textContent = lang === "en" ? "العربية" : "English";
+
+  const search = document.getElementById("searchInput");
+  search.placeholder = lang === "en"
+    ? "Search specialties and learning resources..."
+    : "ابحث عن التخصصات والمصادر التعليمية...";
+
+  localStorage.setItem("clinovaLanguage", lang);
+}
+
+function toggleLanguage() {
+  setLanguage(currentLanguage === "en" ? "ar" : "en");
+}
+
+/* CATEGORY DATA */
+
+const categoryData = {
+  internal: {
+    en: ["Internal Medicine", "Explore internal medicine learning materials, clinical topics and revision resources."],
+    ar: ["الطب الباطني", "استكشف مواد الطب الباطني والموضوعات السريرية ومصادر المراجعة."]
+  },
+  surgery: {
+    en: ["Surgery", "Explore surgical principles, clinical topics and practical learning materials."],
+    ar: ["الجراحة", "استكشف مبادئ الجراحة والموضوعات السريرية والمواد التعليمية العملية."]
+  },
+  pediatrics: {
+    en: ["Pediatrics", "Explore child health, growth, development and pediatric clinical learning."],
+    ar: ["طب الأطفال", "استكشف صحة الطفل والنمو والتطور والتعلم السريري في طب الأطفال."]
+  },
+  obgyn: {
+    en: ["Obstetrics & Gynaecology", "Explore women's health, obstetrics and gynaecology learning resources."],
+    ar: ["النساء والتوليد", "استكشف مصادر تعلم صحة المرأة والتوليد وأمراض النساء."]
+  },
+  anatomy: {
+    en: ["Anatomy", "Explore human anatomy, body systems, diagrams and revision materials."],
+    ar: ["علم التشريح", "استكشف تشريح جسم الإنسان وأجهزة الجسم والرسومات ومواد المراجعة."]
+  },
+  physiology: {
+    en: ["Physiology", "Explore the mechanisms and functions of the human body."],
+    ar: ["علم وظائف الأعضاء", "استكشف آليات ووظائف أجهزة جسم الإنسان."]
+  },
+  biochemistry: {
+    en: ["Biochemistry", "Explore biochemical pathways, molecules and metabolic processes."],
+    ar: ["الكيمياء الحيوية", "استكشف المسارات الكيميائية الحيوية والجزيئات والعمليات الأيضية."]
+  },
+  pharmacology: {
+    en: ["Pharmacology", "Explore drug classes, mechanisms of action and clinical applications."],
+    ar: ["علم الأدوية", "استكشف مجموعات الأدوية وآليات عملها واستخداماتها السريرية."]
+  },
+  pathology: {
+    en: ["Pathology", "Explore disease mechanisms, pathological changes and diagnosis."],
+    ar: ["علم الأمراض", "استكشف آليات الأمراض والتغيرات المرضية والتشخيص."]
+  },
+  microbiology: {
+    en: ["Microbiology", "Explore microorganisms, infectious diseases and laboratory concepts."],
+    ar: ["علم الأحياء الدقيقة", "استكشف الكائنات الدقيقة والأمراض المعدية والمفاهيم المخبرية."]
+  },
+  community: {
+    en: ["Community Medicine", "Explore epidemiology, prevention and public health."],
+    ar: ["طب المجتمع", "استكشف علم الوبائيات والوقاية والصحة العامة."]
+  },
+  emergency: {
+    en: ["Emergency Medicine", "Explore acute assessment, emergency care and clinical priorities."],
+    ar: ["طب الطوارئ", "استكشف التقييم العاجل والرعاية الطارئة والأولويات السريرية."]
+  },
+  flashcards: {
+    en: ["Digital Flashcards", "Explore interactive educational flashcards organized by medical subject."],
+    ar: ["البطاقات التعليمية التفاعلية", "استكشف البطاقات التعليمية التفاعلية المنظمة حسب المواد والتخصصات الطبية."]
+  },
+  courses: {
+    en: ["Medical Courses", "Explore structured courses and educational programs."],
+    ar: ["الكورسات الطبية", "استكشف الكورسات والبرامج التعليمية المنظمة."]
+  },
+  clinical: {
+    en: ["Clinical Skills", "Explore practical guides for history taking, examination and clinical procedures."],
+    ar: ["المهارات السريرية", "استكشف الأدلة العملية لأخذ التاريخ المرضي والفحص والإجراءات السريرية."]
+  },
+  osce: {
+    en: ["OSCE & Examination", "Explore OSCE stations, clinical checklists and examination preparation."],
+    ar: ["الأوسكي والامتحانات", "استكشف محطات الأوسكي وقوائم الفحص والاستعداد للامتحانات."]
+  },
+  library: {
+    en: ["Learning Library", "Explore educational summaries, diagrams and learning resources."],
+    ar: ["المكتبة التعليمية", "استكشف الملخصات والرسومات والمصادر التعليمية."]
+  },
+  verify: {
+    en: ["Product Verification", "For product verification, contact Clinova support and provide your product code."],
+    ar: ["التحقق من المنتجات", "للتحقق من المنتج، تواصل مع دعم Clinova وأرسل رمز المنتج."]
+  }
 };
 
-let language = localStorage.getItem("clinova-language") || "en";
+/* OPEN CATEGORY */
 
-function setLanguage(lang){
- language = lang;
- document.documentElement.lang = lang;
- document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+function openCategory(category) {
+  const data = categoryData[category];
 
- Object.keys(translations[lang]).forEach(key=>{
-  const element = document.getElementById(key);
-  if(element) element.textContent = translations[lang][key];
- });
+  if (!data) return;
 
- document.getElementById("langBtn").textContent = translations[lang].button;
- localStorage.setItem("clinova-language",lang);
+  const content = data[currentLanguage];
+
+  document.getElementById("homeView").style.display = "none";
+  document.getElementById("categoryView").style.display = "block";
+
+  document.getElementById("categoryTitle").textContent = content[0];
+  document.getElementById("categoryDescription").textContent = content[1];
+
+  const notice = currentLanguage === "en"
+    ? "This section is part of the Clinova learning hub. Educational materials will be added and organized here as the platform expands. For current materials and updates, visit our Telegram community."
+    : "هذا القسم جزء من منصة Clinova التعليمية. ستتم إضافة وتنظيم المواد التعليمية هنا مع توسع المنصة. للاطلاع على المواد والتحديثات المتاحة حالياً، يمكنك زيارة مجتمعنا على Telegram.";
+
+  document.getElementById("categoryNotice").textContent = notice;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  history.pushState({ category }, "", "?category=" + category);
 }
 
-function toggleLanguage(){
- setLanguage(language === "en" ? "ar" : "en");
+function showHome() {
+  document.getElementById("categoryView").style.display = "none";
+  document.getElementById("homeView").style.display = "block";
+
+  history.pushState({}, "", window.location.pathname);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function comingSoon(){
- alert(translations[language].soon);
+/* SPECIALTY BUTTONS */
+
+document.querySelectorAll(".specialty-card").forEach(card => {
+  card.addEventListener("click", () => {
+    openCategory(card.dataset.category);
+  });
+});
+
+/* SEARCH */
+
+function filterCards(query) {
+  const value = query.toLowerCase().trim();
+
+  document.querySelectorAll(".specialty-card").forEach(card => {
+    const searchableText = card.innerText.toLowerCase();
+    card.hidden = !searchableText.includes(value);
+  });
 }
 
-setLanguage(language);
+/* URL CATEGORY SUPPORT */
+
+function loadFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get("category");
+
+  if (category && categoryData[category]) {
+    openCategory(category);
+  }
+}
+
+window.addEventListener("popstate", () => {
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get("category");
+
+  if (category && categoryData[category]) {
+    openCategory(category);
+  } else {
+    document.getElementById("categoryView").style.display = "none";
+    document.getElementById("homeView").style.display = "block";
+  }
+});
+
+/* INITIALIZE */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+setLanguage(currentLanguage);
+loadFromURL();
 </script>
 
 </body>
