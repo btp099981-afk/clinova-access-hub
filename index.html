@@ -1014,11 +1014,12 @@ const categoryData = {
 /* OPEN CATEGORY */
 
 function openCategory(category) {
+  if (category === "flashcards") {
+    window.location.href = "flashcards.html";
+    return;
+  }
+
   const data = categoryData[category];
-
-  if (!data) return;
-
-  const content = data[currentLanguage];
 
   document.getElementById("homeView").style.display = "none";
   document.getElementById("categoryView").style.display = "block";
