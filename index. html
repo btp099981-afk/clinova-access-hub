@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082B55">
+<title>Clinova by Bilzavo</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f7fa;color:#18324b;
+}
+header{
+ background:#082B55;color:white;text-align:center;
+ padding:42px 18px 35px;
+}
+.logo{font-size:34px;font-weight:800;letter-spacing:2px}
+header p{color:#bcefeb;margin:10px 0}
+main{max-width:720px;margin:28px auto;padding:0 16px}
+.intro{text-align:center;margin-bottom:25px}
+h2{color:#082B55}
+.card{
+ display:block;background:white;padding:19px;
+ margin:13px 0;border-radius:14px;
+ text-decoration:none;color:#082B55;
+ border:1px solid #e0e9ef;
+ box-shadow:0 3px 12px #082b5510;
+}
+.card strong{font-size:17px}
+.card p{margin:7px 0 0;color:#62788b;font-size:14px}
+.card:hover{border-color:#159DAD}
+.tag{
+ display:inline-block;background:#e0f5f3;
+ color:#087f83;padding:5px 10px;
+ border-radius:20px;font-size:12px;
+}
+footer{text-align:center;padding:28px;color:#718294;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">CLINOVA</div>
+ <p>by Bilzavo</p>
+ <span class="tag">Medical Learning Hub</span>
+ <p>Learn Smarter • Care Better</p>
+</header>
+
+<main>
+ <div class="intro">
+  <h2>Welcome to Clinova</h2>
+  <p>Your gateway to smarter medical learning.</p>
+ </div>
+
+ <a class="card" href="#" onclick="alert('Interactive flashcards coming soon');return false;">
+  <strong>📚 Interactive Flashcards</strong>
+  <p>Explore medical flashcards and study tools.</p>
+ </a>
+
+ <a class="card" href="#" onclick="alert('Courses coming soon');return false;">
+  <strong>🎓 Medical Courses</strong>
+  <p>Discover our educational courses.</p>
+ </a>
+
+ <a class="card" href="#" onclick="alert('Product verification coming soon');return false;">
+  <strong>🛡️ Verify Your Product</strong>
+  <p>Check the authenticity of your Clinova product.</p>
+ </a>
+
+ <a class="card" href="https://t.me/+Q2s9RUYDnKE0YzBk">
+  <strong>💬 Clinova Community</strong>
+  <p>Join our Telegram learning community.</p>
+ </a>
+
+ <a class="card" href="https://wa.me/249115341820">
+  <strong>📞 WhatsApp Support</strong>
+  <p>Contact our support team.</p>
+ </a>
+</main>
+
+<footer>
+ © 2026 Bilzavo. All rights reserved.<br>
+Clinova is an educational brand by Bilzavo.
+</footer>
+
+</body>
+</html>
