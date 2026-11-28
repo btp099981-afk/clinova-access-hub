@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082B55">
+<title>Clinova | Digital Flashcards</title>
+
+<style>
+:root{
+  --navy:#082B55;
+  --navy2:#103D68;
+  --teal:#11A6A0;
+  --gold:#D7AD55;
+  --bg:#F3F7FA;
+  --white:#fff;
+  --text:#203247;
+  --muted:#718096;
+  --border:#E1E9F0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.container{width:min(900px,92%);margin:auto}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 0;
+}
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
+.brand small{
+  display:block;
+  font-size:10px;
+  color:#B8D4E8;
+  letter-spacing:2px;
+}
+.header-actions{display:flex;gap:8px}
+.header button{
+  background:transparent;
+  color:white;
+  border:1px solid #6E91B1;
+  border-radius:8px;
+  padding:8px 12px;
+}
+main{padding:30px 0 55px}
+.breadcrumb{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.intro{margin-bottom:22px}
+.eyebrow{
+  color:var(--teal);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  margin-bottom:7px;
+}
+h1{color:var(--navy);font-size:clamp(24px,5vw,34px)}
+.subtitle{color:var(--muted);font-size:14px;margin-top:7px}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:17px 0;
+}
+.pill{
+  background:#E5F5F3;
+  color:#087D78;
+  padding:6px 11px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:bold;
+}
+.pill.code{background:#E9EEF5;color:var(--navy)}
+.progress-area{margin:22px 0}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.progress{
+  height:7px;
+  border-radius:10px;
+  background:#DDE6ED;
+  overflow:hidden;
+}
+.progress-fill{
+  width:8.33%;
+  height:100%;
+  background:var(--teal);
+  transition:width .25s;
+}
+
+/* FLASHCARD */
+
+.card-stage{perspective:1200px;margin:25px 0}
+.flashcard{
+  width:100%;
+  min-height:330px;
+  position:relative;
+  cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .55s;
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute;
+  inset:0;
+  min-height:330px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:20px;
+  padding:26px;
+  box-shadow:0 12px 35px rgba(8,43,85,.12);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.front{
+  background:linear-gradient(145deg,#fff,#F2F8FA);
+  border:1px solid var(--border);
+}
+.back{
+  background:linear-gradient(145deg,#082B55,#104B70);
+  color:white;
+  transform:rotateY(180deg);
+}
+.face-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.face-label{
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  color:var(--teal);
+}
+.back .face-label{color:#6BE0D4}
+.card-number{
+  font-size:12px;
+  color:var(--muted);
+}
+.back .card-number{color:#C2D6E5}
+.question{
+  color:var(--navy);
+  font-size:clamp(23px,4vw,32px);
+  font-weight:800;
+  line-height:1.35;
+  text-align:center;
+  max-width:700px;
+  margin:auto;
+}
+.answer{
+  color:white;
+  font-size:clamp(19px,3.5vw,26px);
+  font-weight:600;
+  line-height:1.55;
+  text-align:center;
+  max-width:700px;
+  margin:auto;
+}
+.tap-hint{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.back .tap-hint{color:#C2D6E5}
+.card-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:20px 0;
+}
+.btn{
+  border:none;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:bold;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--teal);color:white}
+.secondary{background:white;color:var(--navy);border:1px solid var(--border)}
+.dark{background:var(--navy);color:white}
+.utility{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.utility button{
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--muted);
+  padding:9px 13px;
+  font-size:12px;
+}
+.deck-info{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin-top:28px;
+}
+.deck-info h3{color:var(--navy);font-size:15px;margin-bottom:8px}
+.deck-info p{font-size:13px;color:var(--muted);line-height:1.7}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:25px 0;
+}
+.footer strong{color:var(--navy)}
+@media(max-width:520px){
+  main{padding-top:22px}
+  .face{padding:20px;min-height:300px}
+  .flashcard{min-height:300px}
+  .btn{padding:11px 14px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header">
+    <a href="index.html" style="color:white;text-decoration:none">
+      <div class="brand">CLINOVA<small>BY BILZAVO</small></div>
+    </a>
+    <div class="header-actions">
+      <button onclick="toggleLanguage()" id="langBtn">العربية</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+    /
+    <a href="index.html#learning" data-en="Learning Resources" data-ar="المصادر التعليمية">Learning Resources</a>
+    /
+    <span data-en="Digital Flashcards" data-ar="البطاقات الرقمية">Digital Flashcards</span>
+  </div>
+
+  <div class="intro">
+    <div class="eyebrow">CLINOVA DIGITAL LEARNING</div>
+    <h1 data-en="Surgical History Taking" data-ar="أخذ التاريخ المرضي الجراحي">
+      Surgical History Taking
+    </h1>
+    <p class="subtitle"
+       data-en="Test your knowledge. Recall the steps. Build clinical confidence."
+       data-ar="اختبر معلوماتك، واسترجع الخطوات، وطوّر ثقتك السريرية.">
+      Test your knowledge. Recall the steps. Build clinical confidence.
+    </p>
+
+    <div class="meta">
+      <span class="pill" data-en="SURGERY" data-ar="الجراحة">SURGERY</span>
+      <span class="pill" data-en="CLINICAL SKILLS" data-ar="المهارات السريرية">CLINICAL SKILLS</span>
+      <span class="pill code">CH-02-001</span>
+      <span class="pill" data-en="12 CARDS" data-ar="12 بطاقة">12 CARDS</span>
+    </div>
+  </div>
+
+  <div class="progress-area">
+    <div class="progress-label">
+      <span id="progressText">Card 1 of 12</span>
+      <span id="progressPercent">8%</span>
+    </div>
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="card-stage">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+
+      <div class="face front">
+        <div class="face-top">
+          <span class="face-label" data-en="QUESTION" data-ar="السؤال">QUESTION</span>
+          <span class="card-number" id="frontNumber">01 / 12</span>
+        </div>
+        <div class="question" id="question"></div>
+        <div class="tap-hint" data-en="↻ Tap the card to reveal the answer"
+             data-ar="↻ اضغط على البطاقة لإظهار الإجابة">
+          ↻ Tap the card to reveal the answer
+        </div>
+      </div>
+
+      <div class="face back">
+        <div class="face-top">
+          <span class="face-label" data-en="ANSWER" data-ar="الإجابة">ANSWER</span>
+          <span class="card-number" id="backNumber">01 / 12</span>
+        </div>
+        <div class="answer" id="answer"></div>
+        <div class="tap-hint" data-en="↻ Tap to return to the question"
+             data-ar="↻ اضغط للعودة إلى السؤال">
+          ↻ Tap to return to the question
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card-controls">
+    <button class="btn secondary" onclick="previousCard()"
+      data-en="← Previous" data-ar="السابق →">← Previous</button>
+
+    <button class="btn primary" onclick="flipCard()"
+      data-en="Reveal Answer" data-ar="أظهر الإجابة">Reveal Answer</button>
+
+    <button class="btn dark" onclick="nextCard()"
+      data-en="Next →" data-ar="← التالي">Next →</button>
+  </div>
+
+  <div class="utility">
+    <button onclick="shuffleCards()" data-en="⇄ Shuffle Cards" data-ar="⇄ خلط البطاقات">⇄ Shuffle Cards</button>
+    <button onclick="restartDeck()" data-en="↺ Restart Deck" data-ar="↺ إعادة المجموعة">↺ Restart Deck</button>
+  </div>
+
+  <div class="deck-info">
+    <h3 data-en="About this deck" data-ar="عن هذه المجموعة">About this deck</h3>
+    <p data-en="A practical revision deck covering the opening of a surgical history, presenting complaint, associated symptoms, relevant medical history, trauma mechanism and AMPLE. Use active recall before revealing each answer."
+       data-ar="مجموعة مراجعة عملية تغطي بداية أخذ التاريخ الجراحي، والشكوى الحالية، والأعراض المصاحبة، والتاريخ المرضي، وآلية الإصابة واختصار AMPLE. حاول استرجاع الإجابة قبل إظهارها.">
+      A practical revision deck covering the opening of a surgical history, presenting complaint, associated symptoms, relevant medical history, trauma mechanism and AMPLE. Use active recall before revealing each answer.
+    </p>
+  </div>
+</main>
+
+<div class="container footer">
+  <strong>CLINOVA</strong> BY BILZAVO
+  <p>LEARN • RECALL • MASTER</p>
+</div>
+
+<script>
+const cards = [
+{
+q:"What should you do before starting the history?",
+a:"Introduce yourself and confirm the patient's name and date of birth.",
+arq:"ماذا تفعل قبل البدء في أخذ التاريخ المرضي؟",
+ara:"عرّف بنفسك، وتأكد من اسم المريض وتاريخ ميلاده."
+},
+{
+q:"What should you explain before taking the history?",
+a:"Explain the process, obtain verbal consent and ensure comfort.",
+arq:"ماذا تشرح للمريض قبل أخذ التاريخ المرضي؟",
+ara:"اشرح الخطوات، واحصل على الموافقة الشفهية، وتأكد من راحة المريض."
+},
+{
+q:"How should you begin asking about the presenting complaint?",
+a:"Use an open-ended question; let the patient explain in their own words.",
+arq:"كيف تبدأ السؤال عن الشكوى الرئيسية؟",
+ara:"ابدأ بسؤال مفتوح، واترك المريض يشرح المشكلة بكلماته."
+},
+{
+q:"What should you ask about the patient's expectations?",
+a:"Ask what they hope to gain from the interview.",
+arq:"ماذا تسأل عن توقعات المريض؟",
+ara:"اسأل المريض عمّا يتوقعه أو يأمل الحصول عليه من المقابلة."
+},
+{
+q:"What are the three Ws in the presenting history?",
+a:"When did it start? What were you doing? Was the onset sudden or gradual?",
+arq:"ما الأسئلة الثلاثة المهمة (Three Ws) عند استكشاف بداية الشكوى؟",
+ara:"متى بدأت؟ ماذا كنت تفعل عند بدايتها؟ وهل كان ظهورها مفاجئاً أم تدريجياً؟"
+},
+{
+q:"Which associated symptoms are important in musculoskeletal history?",
+a:"Pain, swelling, instability, mechanical symptoms, weakness and altered sensation.",
+arq:"ما الأعراض المصاحبة المهمة في تاريخ الجهاز العضلي الهيكلي؟",
+ara:"الألم، والتورم، وعدم الثبات، والأعراض الميكانيكية، والضعف، وتغير الإحساس."
+},
+{
+q:"What additional domain should be assessed in musculoskeletal history?",
+a:"Functional impairment: how the problem affects daily activities and function.",
+arq:"ما الجانب الإضافي الذي يجب تقييمه في التاريخ العضلي الهيكلي؟",
+ara:"التأثير الوظيفي: كيف تؤثر المشكلة على الأنشطة اليومية وقدرة المريض على الحركة والعمل."
+},
+{
+q:"In trauma, what two details about the injury are important?",
+a:"The mechanism of injury and the amount of force involved.",
+arq:"ما المعلومتان الأساسيتان عند أخذ تاريخ الإصابة؟",
+ara:"آلية حدوث الإصابة ومقدار القوة المؤثرة."
+},
+{
+q:"What does AMPLE stand for?",
+a:"A: Allergies. M: Medications. P: Past medical and surgical history. L: Last oral intake. E: Events leading to injury.",
+arq:"ماذا يعني اختصار AMPLE في تاريخ الإصابات؟",
+ara:"A الحساسية، M الأدوية، P التاريخ المرضي والجراحي، L آخر تناول للطعام أو الشراب، E الأحداث المؤدية للإصابة."
+},
+{
+q:"Which medications are particularly important in trauma history?",
+a:"Anticoagulants, antiplatelets, corticosteroids and immunosuppressants.",
+arq:"ما الأدوية المهمة بشكل خاص عند أخذ تاريخ الإصابات؟",
+ara:"مضادات التخثر، ومضادات الصفائح، والكورتيكوستيرويدات، ومثبطات المناعة."
+},
+{
+q:"What should you ask under P in AMPLE?",
+a:"Past medical and surgical history, including previous anaesthetic complications.",
+arq:"ما الذي تسأل عنه تحت حرف P في AMPLE؟",
+ara:"التاريخ المرضي والجراحي السابق، بما في ذلك مضاعفات التخدير السابقة."
+},
+{
+q:"When is collateral history especially important in trauma?",
+a:"In multiple injuries or altered consciousness; seek information from pre-hospital personnel when appropriate.",
+arq:"متى تصبح المعلومات من مصدر آخر مهمة بشكل خاص في الإصابات؟",
+ara:"عند وجود إصابات متعددة أو اضطراب الوعي؛ ويمكن الاستعانة بفريق ما قبل المستشفى عند الحاجة."
+}
+];
+
+let index = 0;
+let flipped = false;
+let shuffled = false;
+let currentLanguage = localStorage.getItem("clinovaLanguage") || "en";
+let deck = [...cards];
+
+function setLanguage(lang){
+  currentLanguage = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en][data-ar]").forEach(el=>{
+    el.innerHTML = el.getAttribute("data-" + lang);
+  });
+
+  document.getElementById("langBtn").textContent =
+    lang === "en" ? "العربية" : "English";
+
+  localStorage.setItem("clinovaLanguage",lang);
+  renderCard();
+}
+
+function toggleLanguage(){
+  setLanguage(currentLanguage === "en" ? "ar" : "en");
+}
+
+function renderCard(){
+  const card = deck[index];
+
+  document.getElementById("question").textContent =
+    currentLanguage === "en" ? card.q : card.arq;
+
+  document.getElementById("answer").textContent =
+    currentLanguage === "en" ? card.a : card.ara;
+
+  const number = String(index+1).padStart(2,"0") + " / " + deck.length;
+
+  document.getElementById("frontNumber").textContent = number;
+  document.getElementById("backNumber").textContent = number;
+
+  document.getElementById("progressText").textContent =
+    currentLanguage === "en"
+      ? `Card ${index+1} of ${deck.length}`
+      : `البطاقة ${index+1} من ${deck.length}`;
+
+  const percent = Math.round(((index+1)/deck.length)*100);
+  document.getElementById("progressPercent").textContent = percent + "%";
+  document.getElementById("progressFill").style.width = percent + "%";
+}
+
+function flipCard(){
+  flipped = !flipped;
+  document.getElementById("flashcard").classList.toggle("flipped",flipped);
+}
+
+function resetFlip(){
+  flipped = false;
+  document.getElementById("flashcard").classList.remove("flipped");
+}
+
+function nextCard(){
+  if(index < deck.length-1){
+    index++;
+    resetFlip();
+    renderCard();
+  }else{
+    alert(currentLanguage === "en"
+      ? "You have reached the end of this deck."
+      : "لقد وصلت إلى نهاية هذه المجموعة.");
+  }
+}
+
+function previousCard(){
+  if(index > 0){
+    index--;
+    resetFlip();
+    renderCard();
+  }
+}
+
+function restartDeck(){
+  deck = shuffled ? [...deck] : [...cards];
+  index = 0;
+  shuffled = false;
+  resetFlip();
+  renderCard();
+}
+
+function shuffleCards(){
+  deck = [...cards];
+  for(let i=deck.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  index=0;
+  shuffled=true;
+  resetFlip();
+  renderCard();
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") nextCard();
+  if(e.key==="ArrowLeft") previousCard();
+  if(e.key===" "){
+    e.preventDefault();
+    flipCard();
+  }
+});
+
+setLanguage(currentLanguage);
+</script>
+
+</body>
+</html>
