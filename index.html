@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#082B55">
 <title>Clinova by Bilzavo</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -14,76 +15,156 @@ body{
 }
 header{
  background:#082B55;color:white;text-align:center;
- padding:42px 18px 35px;
+ padding:35px 18px;
 }
 .logo{font-size:34px;font-weight:800;letter-spacing:2px}
 header p{color:#bcefeb;margin:10px 0}
+.lang{
+ background:#fff;color:#082B55;border:0;
+ border-radius:20px;padding:9px 17px;
+ font-weight:bold;cursor:pointer;margin-bottom:20px;
+}
+.tag{
+ display:inline-block;background:#e0f5f3;
+ color:#087f83;padding:6px 12px;
+ border-radius:20px;font-size:13px;
+}
 main{max-width:720px;margin:28px auto;padding:0 16px}
 .intro{text-align:center;margin-bottom:25px}
 h2{color:#082B55}
 .card{
- display:block;background:white;padding:19px;
- margin:13px 0;border-radius:14px;
+ display:block;background:white;padding:20px;
+ margin:13px 0;border-radius:16px;
  text-decoration:none;color:#082B55;
  border:1px solid #e0e9ef;
  box-shadow:0 3px 12px #082b5510;
 }
-.card strong{font-size:17px}
-.card p{margin:7px 0 0;color:#62788b;font-size:14px}
-.card:hover{border-color:#159DAD}
-.tag{
- display:inline-block;background:#e0f5f3;
- color:#087f83;padding:5px 10px;
- border-radius:20px;font-size:12px;
-}
-footer{text-align:center;padding:28px;color:#718294;font-size:13px}
+.card strong{font-size:18px}
+.card p{margin:8px 0 0;color:#62788b;font-size:15px;line-height:1.5}
+footer{text-align:center;padding:30px 15px;color:#718294;font-size:13px}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] header,[dir="rtl"] footer,[dir="rtl"] .intro{text-align:center}
+[dir="rtl"] .card{direction:rtl}
 </style>
 </head>
+
 <body>
 
 <header>
+ <button class="lang" onclick="toggleLanguage()" id="langBtn">العربية</button>
  <div class="logo">CLINOVA</div>
  <p>by Bilzavo</p>
- <span class="tag">Medical Learning Hub</span>
- <p>Learn Smarter • Care Better</p>
+ <span class="tag" id="tag">Medical Learning Hub</span>
+ <p id="slogan">Learn Smarter • Care Better</p>
 </header>
 
 <main>
  <div class="intro">
-  <h2>Welcome to Clinova</h2>
-  <p>Your gateway to smarter medical learning.</p>
+  <h2 id="welcome">Welcome to Clinova</h2>
+  <p id="intro">Your gateway to smarter medical learning.</p>
  </div>
 
- <a class="card" href="#" onclick="alert('Interactive flashcards coming soon');return false;">
-  <strong>📚 Interactive Flashcards</strong>
-  <p>Explore medical flashcards and study tools.</p>
+ <a class="card" href="#" onclick="comingSoon();return false;">
+  <strong id="flashTitle">📚 Interactive Flashcards</strong>
+  <p id="flashDesc">Explore medical flashcards and study tools.</p>
  </a>
 
- <a class="card" href="#" onclick="alert('Courses coming soon');return false;">
-  <strong>🎓 Medical Courses</strong>
-  <p>Discover our educational courses.</p>
+ <a class="card" href="#" onclick="comingSoon();return false;">
+  <strong id="courseTitle">🎓 Medical Courses</strong>
+  <p id="courseDesc">Discover our educational courses.</p>
  </a>
 
- <a class="card" href="#" onclick="alert('Product verification coming soon');return false;">
-  <strong>🛡️ Verify Your Product</strong>
-  <p>Check the authenticity of your Clinova product.</p>
+ <a class="card" href="#" onclick="comingSoon();return false;">
+  <strong id="verifyTitle">🛡️ Verify Your Product</strong>
+  <p id="verifyDesc">Check the authenticity of your Clinova product.</p>
  </a>
 
  <a class="card" href="https://t.me/+Q2s9RUYDnKE0YzBk">
-  <strong>💬 Clinova Community</strong>
-  <p>Join our Telegram learning community.</p>
+  <strong id="communityTitle">💬 Clinova Community</strong>
+  <p id="communityDesc">Join our Telegram learning community.</p>
  </a>
 
  <a class="card" href="https://wa.me/249115341820">
-  <strong>📞 WhatsApp Support</strong>
-  <p>Contact our support team.</p>
+  <strong id="supportTitle">📞 WhatsApp Support</strong>
+  <p id="supportDesc">Contact our support team.</p>
  </a>
 </main>
 
 <footer>
- © 2026 Bilzavo. All rights reserved.<br>
-Clinova is an educational brand by Bilzavo.
+ <span id="copyright">© 2026 Bilzavo. All rights reserved.</span><br>
+ <span id="brand">Clinova is an educational brand by Bilzavo.</span>
 </footer>
+
+<script>
+const translations = {
+ en: {
+  button:"العربية",
+  tag:"Medical Learning Hub",
+  slogan:"Learn Smarter • Care Better",
+  welcome:"Welcome to Clinova",
+  intro:"Your gateway to smarter medical learning.",
+  flashTitle:"📚 Interactive Flashcards",
+  flashDesc:"Explore medical flashcards and study tools.",
+  courseTitle:"🎓 Medical Courses",
+  courseDesc:"Discover our educational courses.",
+  verifyTitle:"🛡️ Verify Your Product",
+  verifyDesc:"Check the authenticity of your Clinova product.",
+  communityTitle:"💬 Clinova Community",
+  communityDesc:"Join our Telegram learning community.",
+  supportTitle:"📞 WhatsApp Support",
+  supportDesc:"Contact our support team.",
+  copyright:"© 2026 Bilzavo. All rights reserved.",
+  brand:"Clinova is an educational brand by Bilzavo.",
+  soon:"This section is coming soon."
+ },
+ ar: {
+  button:"English",
+  tag:"منصة للتعليم الطبي",
+  slogan:"تعلّم بذكاء • مارس بثقة",
+  welcome:"مرحباً بك في Clinova",
+  intro:"بوابتك لتعلم الطب بطريقة أكثر ذكاءً وفاعلية.",
+  flashTitle:"📚 البطاقات التعليمية التفاعلية",
+  flashDesc:"اكتشف البطاقات الطبية وأدوات المراجعة.",
+  courseTitle:"🎓 الكورسات الطبية",
+  courseDesc:"اكتشف دوراتنا التعليمية.",
+  verifyTitle:"🛡️ التحقق من المنتج",
+  verifyDesc:"تحقق من أصالة منتج Clinova الخاص بك.",
+  communityTitle:"💬 مجتمع Clinova",
+  communityDesc:"انضم إلى مجتمعنا التعليمي على Telegram.",
+  supportTitle:"📞 الدعم عبر WhatsApp",
+  supportDesc:"تواصل مع فريق الدعم.",
+  copyright:"© 2026 Bilzavo. جميع الحقوق محفوظة.",
+  brand:"Clinova علامة تعليمية تابعة لـ Bilzavo.",
+  soon:"هذا القسم سيكون متاحاً قريباً."
+ }
+};
+
+let language = localStorage.getItem("clinova-language") || "en";
+
+function setLanguage(lang){
+ language = lang;
+ document.documentElement.lang = lang;
+ document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+ Object.keys(translations[lang]).forEach(key=>{
+  const element = document.getElementById(key);
+  if(element) element.textContent = translations[lang][key];
+ });
+
+ document.getElementById("langBtn").textContent = translations[lang].button;
+ localStorage.setItem("clinova-language",lang);
+}
+
+function toggleLanguage(){
+ setLanguage(language === "en" ? "ar" : "en");
+}
+
+function comingSoon(){
+ alert(translations[language].soon);
+}
+
+setLanguage(language);
+</script>
 
 </body>
 </html>
