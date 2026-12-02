@@ -47,7 +47,7 @@
 </section>
 <section id="internal-medicine" class="hidden">
  <p class="crumb"><button onclick="showSection('home')" id="internalHomeCrumb">Home</button> / Medical History Taking</p>
- <div class="cardhead"><span class="code">CH-03-001</span><h2 id="internalPageTitle">Medical History Taking</h2><p id="internalPageSub">Internal Medicine product area.</p></div>
+ <div class="cardhead"><span class="code">CH-01-001</span><h2 id="internalPageTitle">Medical History Taking</h2><p id="internalPageSub">Internal Medicine product area.</p></div>
  <div class="panel">
   <strong id="internalComingTitle">Product registered successfully</strong>
   <p id="internalComingText">This product area is registered for code-system testing. Its learning cards will be added later.</p>
@@ -179,5 +179,6 @@ $('productCode').addEventListener('keydown',e=>{if(e.key==='Enter')lookupProduct
 const params=new URLSearchParams(location.search);const cardParam=(params.get('card')||'').toUpperCase();if(cardParam==='A'||cardParam==='B')openCard(cardParam);else if(location.hash==='#surgical-history')showSection('surgical-history');
 </script>
 </body></html>
+ 
  
  
