@@ -60,236 +60,33 @@
  <div class="actions"><button class="action alt" onclick="showSection('surgical-history')" id="backCards">All surgical cards</button><a class="action" href="https://wa.me/249115341820" target="_blank" rel="noopener">WhatsApp Support</a></div>
  <p class="note" id="sourceNote">Educational guide. Core surgical/trauma points are aligned with Bailey & Love, 27th edition where applicable. Adapt to local protocols and the patient's condition.</p>
 </section>
+
+<section id="dynamic-product-view" class="hidden">
+  <p class="crumb"><button type="button" onclick="clinovaBackHome()" id="dynamicHome">Home</button> / <span id="dynamicProductCrumb"></span></p>
+  <div class="cardhead"><span class="code" id="dynamicProductCode"></span><h2 id="dynamicProductTitle"></h2><p id="dynamicProductDesc"></p></div>
+  <div id="dynamicCardList" class="grid"></div>
+  <div id="dynamicCardStage" class="panel hidden">
+    <div class="face-tabs">
+      <button class="tab active" id="dynamicFrontTab" type="button">Front</button>
+      <button class="tab" id="dynamicBackTab" type="button">Back</button>
+    </div>
+    <div id="dynamicFront" class="face active"></div>
+    <div id="dynamicBack" class="face"></div>
+    <div class="actions">
+      <button class="action alt" id="dynamicPrev" type="button">Previous card</button>
+      <button class="action" id="dynamicNext" type="button">Next card</button>
+    </div>
+    <p class="note" id="dynamicCounter"></p>
+  </div>
+  <div class="actions"><button class="action alt" type="button" onclick="clinovaBackHome()">Back to home</button></div>
+</section>
+
 </main>
 <footer style="padding:25px 15px;text-align:center;color:var(--muted);font-size:13px">© 2026 Bilzavo. All rights reserved.<br>Clinova is an educational brand by Bilzavo.<br><a href="https://t.me/+Q2s9RUYDnKE0YzBk">Telegram</a> · <a href="https://wa.me/249115341820">WhatsApp: 0115341820</a></footer>
 <script>
 const $=id=>document.getElementById(id);let language=localStorage.getItem('clinova-language')||'en';let currentCard='A';let activeArea=null;
-const AREAS=[
-  {
-    "id": "01",
-    "en": "General Medicine",
-    "ar": "الطب الباطني والطب العام",
-    "icon": "🩺",
-    "class": "Specialty"
-  },
-  {
-    "id": "02",
-    "en": "Surgery",
-    "ar": "الجراحة",
-    "icon": "🏥",
-    "class": "Specialty"
-  },
-  {
-    "id": "03",
-    "en": "Pediatrics",
-    "ar": "طب الأطفال",
-    "icon": "🧒",
-    "class": "Specialty"
-  },
-  {
-    "id": "04",
-    "en": "Obstetrics & Gynaecology",
-    "ar": "النساء والتوليد",
-    "icon": "🤰",
-    "class": "Specialty"
-  },
-  {
-    "id": "05",
-    "en": "Cardiology",
-    "ar": "أمراض القلب",
-    "icon": "❤️",
-    "class": "Specialty"
-  },
-  {
-    "id": "06",
-    "en": "Respiratory Medicine",
-    "ar": "طب الجهاز التنفسي",
-    "icon": "🫁",
-    "class": "Specialty"
-  },
-  {
-    "id": "07",
-    "en": "Gastroenterology",
-    "ar": "أمراض الجهاز الهضمي",
-    "icon": "🍽️",
-    "class": "Specialty"
-  },
-  {
-    "id": "08",
-    "en": "Neurology",
-    "ar": "طب الأعصاب",
-    "icon": "🧠",
-    "class": "Specialty"
-  },
-  {
-    "id": "09",
-    "en": "Renal Medicine",
-    "ar": "طب الكلى",
-    "icon": "🫘",
-    "class": "Specialty"
-  },
-  {
-    "id": "10",
-    "en": "Endocrinology",
-    "ar": "الغدد الصماء",
-    "icon": "🧬",
-    "class": "Specialty"
-  },
-  {
-    "id": "11",
-    "en": "Haematology",
-    "ar": "أمراض الدم",
-    "icon": "🩸",
-    "class": "Specialty"
-  },
-  {
-    "id": "12",
-    "en": "Rheumatology",
-    "ar": "الروماتيزم والمناعة الذاتية",
-    "icon": "🦴",
-    "class": "Specialty"
-  },
-  {
-    "id": "13",
-    "en": "Dermatology",
-    "ar": "الأمراض الجلدية",
-    "icon": "🧴",
-    "class": "Specialty"
-  },
-  {
-    "id": "14",
-    "en": "Orthopaedics",
-    "ar": "جراحة العظام",
-    "icon": "🦴",
-    "class": "Specialty"
-  },
-  {
-    "id": "15",
-    "en": "Emergency Medicine",
-    "ar": "طب الطوارئ",
-    "icon": "🚑",
-    "class": "Specialty"
-  },
-  {
-    "id": "16",
-    "en": "Oncology",
-    "ar": "طب الأورام",
-    "icon": "🎗️",
-    "class": "Specialty"
-  },
-  {
-    "id": "17",
-    "en": "Infectious & Tropical Medicine",
-    "ar": "الأمراض المعدية والطب الاستوائي",
-    "icon": "🦠",
-    "class": "Specialty"
-  },
-  {
-    "id": "18",
-    "en": "ENT",
-    "ar": "الأنف والأذن والحنجرة",
-    "icon": "👂",
-    "class": "Specialty"
-  },
-  {
-    "id": "19",
-    "en": "Ophthalmology",
-    "ar": "طب وجراحة العيون",
-    "icon": "👁️",
-    "class": "Specialty"
-  },
-  {
-    "id": "20",
-    "en": "Psychiatry",
-    "ar": "الطب النفسي",
-    "icon": "🧠",
-    "class": "Specialty"
-  },
-  {
-    "id": "21",
-    "en": "Cardiovascular System",
-    "ar": "الجهاز القلبي الوعائي",
-    "icon": "💓",
-    "class": "Body System"
-  },
-  {
-    "id": "22",
-    "en": "Respiratory System",
-    "ar": "الجهاز التنفسي",
-    "icon": "🫁",
-    "class": "Body System"
-  },
-  {
-    "id": "23",
-    "en": "Gastrointestinal System",
-    "ar": "الجهاز الهضمي",
-    "icon": "🥼",
-    "class": "Body System"
-  },
-  {
-    "id": "24",
-    "en": "Nervous System",
-    "ar": "الجهاز العصبي",
-    "icon": "🧠",
-    "class": "Body System"
-  },
-  {
-    "id": "25",
-    "en": "Renal & Urinary System",
-    "ar": "الجهاز الكلوي والبولي",
-    "icon": "🫘",
-    "class": "Body System"
-  },
-  {
-    "id": "26",
-    "en": "Endocrine System",
-    "ar": "جهاز الغدد الصماء",
-    "icon": "🧬",
-    "class": "Body System"
-  },
-  {
-    "id": "27",
-    "en": "Haematological & Lymphatic Systems",
-    "ar": "الجهاز الدموي واللمفاوي",
-    "icon": "🩸",
-    "class": "Body System"
-  },
-  {
-    "id": "28",
-    "en": "Musculoskeletal System",
-    "ar": "الجهاز العضلي الهيكلي",
-    "icon": "🦴",
-    "class": "Body System"
-  },
-  {
-    "id": "29",
-    "en": "Integumentary System",
-    "ar": "الجهاز اللحافي (الجلد)",
-    "icon": "🧴",
-    "class": "Body System"
-  },
-  {
-    "id": "30",
-    "en": "Reproductive System",
-    "ar": "الجهاز التناسلي",
-    "icon": "⚕️",
-    "class": "Body System"
-  },
-  {
-    "id": "31",
-    "en": "Immune System",
-    "ar": "الجهاز المناعي",
-    "icon": "🛡️",
-    "class": "Body System"
-  },
-  {
-    "id": "32",
-    "en": "Multisystem / General",
-    "ar": "موضوعات عامة ومتعددة الأجهزة",
-    "icon": "🔬",
-    "class": "Body System"
-  }
-];
+let AREAS=[];
+const areasReady=fetch('./areas.json?version=1').then(r=>{if(!r.ok)throw Error('areas.json unavailable');return r.json()}).then(data=>{if(!Array.isArray(data))throw Error('Invalid areas.json format');AREAS=data;renderAreas();return data});
 const words={
 en:{button:'العربية',tag:'Medical Learning Hub',heroTitle:'Learn Smarter • Care Better',heroDesc:'Clinical learning tools designed for students.',welcome:'Welcome to Clinova',intro:'Your gateway to smarter medical learning.',learnTitle:'Access your digital cards',codeLabel:'Enter the code printed on your Clinova card',codeButton:'Find product',codeHelp:'Enter the product code to open its interactive learning cards.',toolsTitle:'More learning services',courseTitle:'Medical Courses',courseDesc:'Structured courses and learning paths.',practiceTitle:'OSCE Practice',practiceDesc:'Practice clinical stations and communication.',verifyTitle:'Verify Your Product',verifyDesc:'Product verification service.',branchesTitle:'Explore medical branches',branchesNote:'All allocated specialties and body systems are listed below. Learning products will be added as they are developed.',connectTitle:'Connect with Clinova',communityTitle:'Clinova Community',communityDesc:'Join our Telegram learning community.',supportTitle:'WhatsApp Support',supportDesc:'Contact our support team.',homeCrumb:'Home',areaBack:'Back to all branches',areaReady:'This branch is registered in Clinova. Its courses, cards and learning resources will appear here as they are developed.',areaSubtitle:'Medical learning branch',internalPageTitle:'Medical History Taking',internalComingTitle:'Product registered successfully',internalComingText:'This product area is registered. Its learning cards will be added later.',surgPageTitle:'Surgical History Taking',surgPageSub:'A practical guide for the ward and OSCE.',cardATitle:'The Interview & Presenting Complaint',cardADesc:'Preparation, introduction, consent and focused history.',cardBTitle:'Completing the Surgical History',cardBDesc:'Relevant background, trauma history and closing.',frontTab:'Front',backTab:'Back',backCards:'All surgical cards',soon:'This section is coming soon.',sourceNote:'Educational guide. Core surgical/trauma points are aligned with Bailey & Love, 27th edition where applicable. Adapt to local protocols and the patient’s condition.'},
 ar:{button:'English',tag:'منصة للتعليم الطبي',heroTitle:'تعلّم بذكاء • مارس بثقة',heroDesc:'أدوات تعليم سريري مصممة لطلاب الطب.',welcome:'مرحباً بك في Clinova',intro:'بوابتك لتعلم الطب بطريقة أكثر ذكاءً وفاعلية.',learnTitle:'افتح بطاقاتك الرقمية',codeLabel:'أدخل الرمز الموجود على بطاقة Clinova',codeButton:'ابحث عن المنتج',codeHelp:'أدخل كود المنتج لفتح بطاقاته التعليمية التفاعلية.',toolsTitle:'خدمات تعليمية أخرى',courseTitle:'الكورسات الطبية',courseDesc:'دورات ومسارات تعليمية منظمة.',practiceTitle:'تدريب OSCE',practiceDesc:'تدرب على المحطات السريرية والتواصل.',verifyTitle:'التحقق من المنتج',verifyDesc:'خدمة التحقق من منتجات Clinova.',branchesTitle:'استكشف فروع الطب البشري',branchesNote:'تظهر هنا جميع التخصصات والأجهزة المعتمدة. ستضاف المنتجات التعليمية تدريجياً.',connectTitle:'تواصل مع Clinova',communityTitle:'مجتمع Clinova',communityDesc:'انضم إلى مجتمعنا التعليمي على Telegram.',supportTitle:'الدعم عبر WhatsApp',supportDesc:'تواصل مع فريق الدعم.',homeCrumb:'الرئيسية',areaBack:'العودة إلى جميع الفروع',areaReady:'هذا الفرع مسجل في Clinova. ستظهر هنا الكورسات والبطاقات والموارد التعليمية عند تجهيزها.',areaSubtitle:'فرع من فروع التعليم الطبي',internalPageTitle:'أخذ التاريخ المرضي الباطني',internalComingTitle:'تم تسجيل المنتج بنجاح',internalComingText:'تم تسجيل هذا المنتج، وستضاف بطاقاته التعليمية لاحقاً.',surgPageTitle:'أخذ التاريخ المرضي الجراحي',surgPageSub:'دليل عملي للعنبر وامتحان OSCE.',cardATitle:'المقابلة والشكوى الرئيسية',cardADesc:'التحضير والتعريف والموافقة واستكشاف الشكوى.',cardBTitle:'استكمال التاريخ المرضي الجراحي',cardBDesc:'التاريخ السابق والإصابة وإنهاء المقابلة.',frontTab:'الوجه الأمامي',backTab:'الوجه الخلفي',backCards:'كل البطاقات الجراحية',soon:'هذا القسم سيكون متاحاً قريباً.',sourceNote:'دليل تعليمي. النقاط الجراحية ونقاط الإصابات متوافقة مع Bailey & Love الطبعة 27 حيث ينطبق ذلك. اتبع البروتوكولات المحلية وحالة المريض.'}
@@ -298,7 +95,9 @@ function setLanguage(lang){language=lang;document.documentElement.lang=lang;docu
 function toggleLanguage(){setLanguage(language==='en'?'ar':'en')}
 function showSection(name){['home','area-view','surgical-history','internal-medicine','card-view'].forEach(id=>$(id).classList.toggle('hidden',id!==name));window.scrollTo({top:0,behavior:'smooth'});if(name==='home')history.replaceState(null,'',location.pathname);else history.replaceState(null,'','#'+name)}
 function renderAreas(){const grid=$('branchGrid');grid.innerHTML='';AREAS.forEach(a=>{const tile=document.createElement('a');tile.className='tile';tile.href='#area-'+a.id;tile.innerHTML='<span class="emoji">'+a.icon+'</span><span class="area-code">'+a.id+'</span><strong></strong><p></p><span class="arrow">'+(language==='ar'?'استكشف الفرع ←':'Explore branch →')+'</span>';tile.querySelector('strong').textContent=language==='ar'?a.ar:a.en;tile.querySelector('p').textContent=a.class+' • '+(language==='ar'?'منطقة تعليمية':'Learning area');tile.addEventListener('click',e=>{e.preventDefault();showArea(a.id)});grid.appendChild(tile)})}
-function showArea(id){activeArea=id;const a=AREAS.find(x=>x.id===id);if(!a)return;if(id==='02'){showSection('surgical-history');return}if(id==='01'){showSection('internal-medicine');return}showSection('area-view');$('areaCode').textContent='AREA '+a.id;$('areaTitle').textContent=language==='ar'?a.ar:a.en;$('areaCrumb').textContent=language==='ar'?a.ar:a.en;$('areaSubtitle').textContent=words[language].areaSubtitle;$('areaContent').textContent=words[language].areaReady}
+function showArea(id){activeArea=id;const a=AREAS.find(x=>x.id===id);if(!a)return;showSection('area-view');$('areaCode').textContent='AREA '+a.id;$('areaTitle').textContent=language==='ar'?a.ar:a.en;$('areaCrumb').textContent=language==='ar'?a.ar:a.en;$('areaSubtitle').textContent=words[language].areaSubtitle;renderAreaProducts(id)}
+function openRegisteredProduct(product){const section=product.section;if(section&&$(section)){showSection(section);return}const areaId=String(product.productCode||'').split('-')[1];showArea(areaId);}
+function renderAreaProducts(areaId){const box=$('areaContent');box.innerHTML='';const heading=document.createElement('h3');heading.textContent=language==='ar'?'المنتجات التعليمية في هذا الفرع':'Learning products in this branch';heading.style.marginTop='0';box.appendChild(heading);const list=document.createElement('div');list.className='grid';box.appendChild(list);productsReady.then(data=>{const products=Object.values(data).filter(p=>String(p.productCode||'').split('-')[1]===areaId);if(!products.length){const empty=document.createElement('p');empty.className='note';empty.textContent=language==='ar'?'لا توجد منتجات مسجلة في هذا الفرع حالياً. ستظهر المنتجات هنا تلقائياً عند إضافتها إلى products.json.':'No products are registered in this branch yet. New products will appear here automatically when added to products.json.';box.appendChild(empty);return}products.forEach(product=>{const tile=document.createElement('div');tile.className='tile';const code=document.createElement('span');code.className='area-code';code.textContent=product.productCode;const title=document.createElement('strong');title.textContent=product.title?.[language]||product.title?.en||product.productCode;const desc=document.createElement('p');desc.textContent=language==='ar'?'منتج تعليمي مسجل في Clinova':'Registered Clinova learning product';const btn=document.createElement('button');btn.className='action';btn.style.marginTop='12px';btn.textContent=language==='ar'?'فتح المنتج':'Open product';btn.addEventListener('click',()=>openRegisteredProduct(product));tile.append(code,title,desc,btn);list.appendChild(tile)})}).catch(()=>{const err=document.createElement('p');err.className='note';err.textContent=language==='ar'?'تعذر تحميل قائمة المنتجات. تحقق من ملف products.json.':'Could not load the product list. Check products.json.';box.appendChild(err)})}
 function openCard(letter){currentCard=letter;$('cardLetter').textContent=letter;$('crumbCard').textContent='Card '+letter;$('cardHeading').textContent=letter==='A'?words[language].cardATitle:words[language].cardBTitle;$('cardSubheading').textContent=letter==='A'?words[language].cardADesc:words[language].cardBDesc;setFace('front');showSection('card-view');history.replaceState(null,'','#card-'+letter.toLowerCase())}
 function setFace(face){['A-front','A-back','B-front','B-back'].forEach(id=>$(id).classList.remove('active'));$(currentCard+'-'+face).classList.add('active');$('frontTab').classList.toggle('active',face==='front');$('backTab').classList.toggle('active',face==='back')}
 const cardsReady=fetch('./cards.json').then(r=>{if(!r.ok)throw Error('cards.json unavailable');return r.json()}).then(data=>{const p=data['CH-02-001']||{};['A','B'].forEach(letter=>['front','back'].forEach(face=>{const el=$(letter+'-'+face),v=p[letter]?.[face+'Html'];if(el&&typeof v==='string')el.innerHTML=v}));return data});
@@ -308,6 +107,7 @@ function lookupProduct(){const code=$('productCode').value.toUpperCase().replace
 function applyClinovaPreviewLabels(){document.querySelectorAll('.grid a.tile[data-card-index]').forEach(t=>{const n=Number(t.dataset.cardIndex);const b=t.querySelector('.preview-badge');if(b)b.textContent=n<=5?(language==='ar'?'معاينة مجانية':'Free preview'):(language==='ar'?'يتطلب اشتراكاً':'Subscription required')})}
 function comingSoon(){alert(words[language].soon)}
 $('productCode').addEventListener('keydown',e=>{if(e.key==='Enter')lookupProduct()});
-setLanguage(language);cardsReady.catch(()=>message('error','Card content could not be loaded.','تعذر تحميل محتوى البطاقات.'));
+setLanguage(language);areasReady.catch(()=>{const grid=$('branchGrid');grid.textContent=language==='ar'?'تعذر تحميل الفروع من areas.json.':'Could not load branches from areas.json.'});cardsReady.catch(()=>message('error','Card content could not be loaded.','تعذر تحميل محتوى البطاقات.'));
 </script>
+<script src="./cards-ui.js"></script>
 </body></html> 
