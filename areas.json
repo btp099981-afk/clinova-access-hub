@@ -1,0 +1,226 @@
+[
+  {
+    "id": "01",
+    "en": "General Medicine",
+    "ar": "الطب الباطني والطب العام",
+    "icon": "🩺",
+    "class": "Specialty"
+  },
+  {
+    "id": "02",
+    "en": "Surgery",
+    "ar": "الجراحة",
+    "icon": "🏥",
+    "class": "Specialty"
+  },
+  {
+    "id": "03",
+    "en": "Pediatrics",
+    "ar": "طب الأطفال",
+    "icon": "🧒",
+    "class": "Specialty"
+  },
+  {
+    "id": "04",
+    "en": "Obstetrics & Gynaecology",
+    "ar": "النساء والتوليد",
+    "icon": "🤰",
+    "class": "Specialty"
+  },
+  {
+    "id": "05",
+    "en": "Cardiology",
+    "ar": "أمراض القلب",
+    "icon": "❤️",
+    "class": "Specialty"
+  },
+  {
+    "id": "06",
+    "en": "Respiratory Medicine",
+    "ar": "طب الجهاز التنفسي",
+    "icon": "🫁",
+    "class": "Specialty"
+  },
+  {
+    "id": "07",
+    "en": "Gastroenterology",
+    "ar": "أمراض الجهاز الهضمي",
+    "icon": "🍽️",
+    "class": "Specialty"
+  },
+  {
+    "id": "08",
+    "en": "Neurology",
+    "ar": "طب الأعصاب",
+    "icon": "🧠",
+    "class": "Specialty"
+  },
+  {
+    "id": "09",
+    "en": "Renal Medicine",
+    "ar": "طب الكلى",
+    "icon": "🫘",
+    "class": "Specialty"
+  },
+  {
+    "id": "10",
+    "en": "Endocrinology",
+    "ar": "الغدد الصماء",
+    "icon": "🧬",
+    "class": "Specialty"
+  },
+  {
+    "id": "11",
+    "en": "Haematology",
+    "ar": "أمراض الدم",
+    "icon": "🩸",
+    "class": "Specialty"
+  },
+  {
+    "id": "12",
+    "en": "Rheumatology",
+    "ar": "الروماتيزم والمناعة الذاتية",
+    "icon": "🦴",
+    "class": "Specialty"
+  },
+  {
+    "id": "13",
+    "en": "Dermatology",
+    "ar": "الأمراض الجلدية",
+    "icon": "🧴",
+    "class": "Specialty"
+  },
+  {
+    "id": "14",
+    "en": "Orthopaedics",
+    "ar": "جراحة العظام",
+    "icon": "🦴",
+    "class": "Specialty"
+  },
+  {
+    "id": "15",
+    "en": "Emergency Medicine",
+    "ar": "طب الطوارئ",
+    "icon": "🚑",
+    "class": "Specialty"
+  },
+  {
+    "id": "16",
+    "en": "Oncology",
+    "ar": "طب الأورام",
+    "icon": "🎗️",
+    "class": "Specialty"
+  },
+  {
+    "id": "17",
+    "en": "Infectious & Tropical Medicine",
+    "ar": "الأمراض المعدية والطب الاستوائي",
+    "icon": "🦠",
+    "class": "Specialty"
+  },
+  {
+    "id": "18",
+    "en": "ENT",
+    "ar": "الأنف والأذن والحنجرة",
+    "icon": "👂",
+    "class": "Specialty"
+  },
+  {
+    "id": "19",
+    "en": "Ophthalmology",
+    "ar": "طب وجراحة العيون",
+    "icon": "👁️",
+    "class": "Specialty"
+  },
+  {
+    "id": "20",
+    "en": "Psychiatry",
+    "ar": "الطب النفسي",
+    "icon": "🧠",
+    "class": "Specialty"
+  },
+  {
+    "id": "21",
+    "en": "Cardiovascular System",
+    "ar": "الجهاز القلبي الوعائي",
+    "icon": "💓",
+    "class": "Body System"
+  },
+  {
+    "id": "22",
+    "en": "Respiratory System",
+    "ar": "الجهاز التنفسي",
+    "icon": "🫁",
+    "class": "Body System"
+  },
+  {
+    "id": "23",
+    "en": "Gastrointestinal System",
+    "ar": "الجهاز الهضمي",
+    "icon": "🥼",
+    "class": "Body System"
+  },
+  {
+    "id": "24",
+    "en": "Nervous System",
+    "ar": "الجهاز العصبي",
+    "icon": "🧠",
+    "class": "Body System"
+  },
+  {
+    "id": "25",
+    "en": "Renal & Urinary System",
+    "ar": "الجهاز الكلوي والبولي",
+    "icon": "🫘",
+    "class": "Body System"
+  },
+  {
+    "id": "26",
+    "en": "Endocrine System",
+    "ar": "جهاز الغدد الصماء",
+    "icon": "🧬",
+    "class": "Body System"
+  },
+  {
+    "id": "27",
+    "en": "Haematological & Lymphatic Systems",
+    "ar": "الجهاز الدموي واللمفاوي",
+    "icon": "🩸",
+    "class": "Body System"
+  },
+  {
+    "id": "28",
+    "en": "Musculoskeletal System",
+    "ar": "الجهاز العضلي الهيكلي",
+    "icon": "🦴",
+    "class": "Body System"
+  },
+  {
+    "id": "29",
+    "en": "Integumentary System",
+    "ar": "الجهاز اللحافي (الجلد)",
+    "icon": "🧴",
+    "class": "Body System"
+  },
+  {
+    "id": "30",
+    "en": "Reproductive System",
+    "ar": "الجهاز التناسلي",
+    "icon": "⚕️",
+    "class": "Body System"
+  },
+  {
+    "id": "31",
+    "en": "Immune System",
+    "ar": "الجهاز المناعي",
+    "icon": "🛡️",
+    "class": "Body System"
+  },
+  {
+    "id": "32",
+    "en": "Multisystem / General",
+    "ar": "موضوعات عامة ومتعددة الأجهزة",
+    "icon": "🔬",
+    "class": "Body System"
+  }
+    ]
