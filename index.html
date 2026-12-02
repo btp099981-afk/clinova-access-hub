@@ -58,39 +58,10 @@
  <p class="crumb"><button onclick="showSection('surgical-history')" id="cardsCrumb">Surgical History Taking</button> / <span id="crumbCard">Card A</span></p>
  <div class="cardhead"><span class="code">CH-02-001</span><span id="cardLetter" style="float:right;font-size:30px;font-weight:900">A</span><h2 id="cardHeading">The Interview</h2><p id="cardSubheading">Start the consultation professionally.</p></div>
  <div class="face-tabs"><button class="tab active" id="frontTab" onclick="setFace('front')">Front — Steps 1–5</button><button class="tab" id="backTab" onclick="setFace('back')">Back — Focused questions</button></div>
- <div id="A-front" class="face active">
-  <h3 class="face-title" id="aFrontTitle">A — Front: Starting the interview</h3>
-  <div class="step"><h3><span class="num">1</span><span data-en="Prepare" data-ar="التحضير">Prepare</span></h3><p data-en="Ensure privacy, a quiet setting and patient comfort. Perform hand hygiene when appropriate." data-ar="وفّر الخصوصية والهدوء وراحة المريض. نظّف يديك عند الحاجة."></p></div>
-  <div class="step"><h3><span class="num">2</span><span data-en="Introduce & identify" data-ar="التعريف والتحقق من الهوية"></span></h3><p data-en="Introduce yourself and confirm the patient's full name and date of birth." data-ar="عرّف بنفسك وتأكد من الاسم الكامل للمريض وتاريخ ميلاده."></p><div class="say">“Hello, my name is … Could I confirm your name and date of birth?”</div></div>
-  <div class="step"><h3><span class="num">3</span><span data-en="Explain & obtain consent" data-ar="الشرح والحصول على الموافقة"></span></h3><p data-en="Explain that you would like to ask questions about their health. Obtain verbal consent and check comfort." data-ar="اشرح أنك ترغب في طرح أسئلة عن صحته. احصل على موافقته اللفظية وتأكد من راحته."></p><div class="say">“I’d like to ask you some questions to understand the problem. Is that okay?”</div></div>
-  <div class="step"><h3><span class="num">4</span><span data-en="Begin with an open question" data-ar="ابدأ بسؤال مفتوح"></span></h3><p data-en="Allow the patient to describe the problem in their own words. Listen without unnecessary interruption." data-ar="دع المريض يشرح المشكلة بكلماته، واستمع دون مقاطعة غير ضرورية."></p><div class="say">“What brought you here today?”</div></div>
-  <div class="step"><h3><span class="num">5</span><span data-en="Identify the presenting complaint" data-ar="حدّد الشكوى الرئيسية"></span></h3><p data-en="Clarify the main problem, when it began, and what concerns the patient most." data-ar="حدّد المشكلة الأساسية ومتى بدأت وما أكثر ما يقلق المريض."></p></div>
-  <div class="tip"><strong id="aTipTitle">Clinical tip</strong><br><span data-en="Start open → listen → clarify → summarize." data-ar="ابدأ بسؤال مفتوح ← استمع ← وضّح ← لخّص."></span></div>
- </div>
- <div id="A-back" class="face">
-  <h3 class="face-title" id="aBackTitle">A — Back: Explore the presenting complaint</h3>
-  <p id="aBackIntro">Choose questions according to the patient's actual symptom; do not force every question onto every complaint.</p>
-  <div class="step"><h3>Focused symptom exploration</h3><ul class="list"><li><b>Onset:</b> When did it start?</li><li><b>Duration:</b> How long has it been present?</li><li><b>Progression:</b> Is it getting better, worse or unchanged?</li><li><b>Site:</b> Where is it?</li><li><b>Character:</b> How would you describe it?</li><li><b>Severity:</b> How severe is it?</li><li><b>Radiation:</b> Does it spread anywhere?</li><li><b>Aggravating/relieving factors:</b> What makes it worse or better?</li></ul></div>
-  <div class="step"><h3>If the presenting complaint is pain — SOCRATES</h3><p><span class="pill">S — Site</span><span class="pill">O — Onset</span><span class="pill">C — Character</span><span class="pill">R — Radiation</span><span class="pill">A — Associated symptoms</span><span class="pill">T — Timing</span><span class="pill">E — Exacerbating/relieving factors</span><span class="pill">S — Severity</span></p></div>
-  <div class="step"><h3>Patient's ideas, concerns & expectations</h3><div class="say">“What do you think may be causing this?”</div><div class="say">“Is there anything in particular you are worried about?”</div><div class="say">“What were you hoping we could do for you today?”</div></div>
-  <div class="tip"><strong>Remember:</strong> The three Ws described in the cited Bailey & Love section are: When did you first notice it? What were you doing? Did it start suddenly or gradually?</div>
- </div>
- <div id="B-front" class="face">
-  <h3 class="face-title" id="bFrontTitle">B — Front: Complete the history</h3>
-  <div class="step"><h3><span class="num">8</span>Associated symptoms</h3><p>Ask about symptoms relevant to the presenting problem. In musculoskeletal history, consider pain, swelling, instability, mechanical symptoms, weakness and altered sensation.</p></div>
-  <div class="step"><h3><span class="num">9</span>Functional impact</h3><p>Explore how the problem affects walking, work, sleep and daily activities, as relevant.</p><div class="say">“How has this problem affected your usual daily activities?”</div></div>
-  <div class="step"><h3><span class="num">10</span>Past medical & surgical history</h3><p>Ask about significant medical conditions, previous operations and relevant anaesthetic complications.</p></div>
-  <div class="step"><h3><span class="num">11</span>Drug history & allergies</h3><p>Record current medicines, including dose when relevant, and ask about allergies and the reaction experienced.</p></div>
-  <div class="tip"><strong>Clinical reminder:</strong> Tailor the depth of each section to the presenting complaint and clinical context.</div>
- </div>
- <div id="B-back" class="face">
-  <h3 class="face-title" id="bBackTitle">B — Back: Background, trauma & closing</h3>
-  <div class="step"><h3><span class="num">12</span>Family & social history</h3><p>Ask about relevant family diseases, occupation, living circumstances, smoking and other habits where appropriate.</p></div>
-  <div class="step"><h3><span class="num">13</span>Relevant systems review</h3><p>Screen for important symptoms in other systems guided by the case; do not use an indiscriminate checklist when it is not relevant.</p></div>
-  <div class="step"><h3><span class="num">14</span>Trauma history — if injured</h3><p>Establish the mechanism of injury and the amount of force involved. For a trauma history, use AMPLE:</p><ul class="list"><li><b>A — Allergies</b></li><li><b>M — Medications</b> (especially anticoagulants, antiplatelets, corticosteroids and immunosuppressants)</li><li><b>P — Past medical and surgical history</b>, including previous anaesthetic complications</li><li><b>L — Last oral intake</b></li><li><b>E — Events</b> leading to the injury</li></ul><p>Consider collateral history in multiple injuries or altered consciousness; pre-hospital personnel may provide useful information.</p></div>
-  <div class="step"><h3><span class="num">15</span>Summarize & close</h3><p>Summarize the key points, check accuracy, invite additional concerns, explain the next step when appropriate and thank the patient.</p><div class="say">“Let me make sure I’ve understood everything correctly…”</div></div>
-  <div class="tip"><strong>Key point:</strong> Be systematic, respectful and patient-centred.</div>
- </div>
+ <div id="A-front" class="face active"></div>
+ <div id="A-back" class="face"></div>
+ <div id="B-front" class="face"></div>
+ <div id="B-back" class="face"></div>
  <div class="actions"><button class="action alt" onclick="showSection('surgical-history')" id="backCards">All surgical cards</button><a class="action" href="https://wa.me/249115341820" target="_blank" rel="noopener">WhatsApp Support</a></div>
  <p class="note" id="sourceNote">Educational guide. Core surgical/trauma points are aligned with Bailey & Love, 27th edition where applicable; general interview prompts are complementary clinical practice guidance. Adapt to local protocols and the patient's condition.</p>
 </section>
@@ -104,6 +75,21 @@ function toggleLanguage(){setLanguage(language==='en'?'ar':'en')}
 function showSection(name){['home','surgical-history','internal-medicine','card-view'].forEach(id=>$(id).classList.toggle('hidden',id!==name));window.scrollTo({top:0,behavior:'smooth'});if(name==='home')history.replaceState(null,'',location.pathname);else if(name==='surgical-history')history.replaceState(null,'','#surgical-history')}
 function openCard(letter){currentCard=letter;$('cardLetter').textContent=letter;$('crumbCard').textContent='Card '+letter;$('cardHeading').textContent=letter==='A'?'The Interview':'Completing the Surgical History';$('cardSubheading').textContent=letter==='A'?'Start the consultation professionally.':'Complete the clinical history safely and systematically.';setFace('front');showSection('card-view');history.replaceState(null,'','#card-'+letter.toLowerCase())}
 function setFace(face){['A-front','A-back','B-front','B-back'].forEach(id=>$(id).classList.remove('active'));$(currentCard+'-'+face).classList.add('active');$('frontTab').classList.toggle('active',face==='front');$('backTab').classList.toggle('active',face==='back')}
+const cardsReady = fetch('./cards.json')
+ .then(response=>{if(!response.ok)throw new Error('Could not load cards.json');return response.json();})
+ .then(data=>{
+  const productCards=data['CH-02-001']||{};
+  ['A','B'].forEach(letter=>{
+   ['front','back'].forEach(face=>{
+    const target=$(letter+'-'+face);
+    const html=productCards[letter]?.[face+'Html'];
+    if(target && typeof html==='string') target.innerHTML=html;
+   });
+  });
+  setLanguage(language);
+  return data;
+ });
+
 const CLINOVA_PREVIEW_LIMIT = 5;
 let CLINOVA_PRODUCTS = {};
 const productsReady = fetch('./products.json')
@@ -188,8 +174,10 @@ function applyClinovaPreviewLabels(){
 
 function comingSoon(){alert(words[language].soon)}
 setLanguage(language);
+cardsReady.catch(()=>{showCodeMessage('error',{en:'Card content could not be loaded. Please refresh the page.',ar:'تعذر تحميل محتوى البطاقات. حدّث الصفحة من فضلك.'});});
 $('productCode').addEventListener('keydown',e=>{if(e.key==='Enter')lookupProduct()});
 const params=new URLSearchParams(location.search);const cardParam=(params.get('card')||'').toUpperCase();if(cardParam==='A'||cardParam==='B')openCard(cardParam);else if(location.hash==='#surgical-history')showSection('surgical-history');
 </script>
 </body></html>
+ 
  
