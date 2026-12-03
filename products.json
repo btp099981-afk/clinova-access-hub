@@ -5,7 +5,13 @@
       "en": "Medical History Taking",
       "ar": "أخذ التاريخ المرضي الباطني"
     },
-    "productCode": "CH-01-001"
+    "productCode": "CH-01-001",
+    "contentType": "flashcards",
+    "dataFile": "cards.json",
+    "freePreviewLimit": 5,
+    "ownerId": "clinova",
+    "publisherId": "clinova",
+    "licenseType": "owned"
   },
   "CH-02": {
     "section": "surgical-history",
@@ -13,6 +19,12 @@
       "en": "Surgical History Taking",
       "ar": "أخذ التاريخ المرضي الجراحي"
     },
-    "productCode": "CH-02-001"
+    "productCode": "CH-02-001",
+    "contentType": "flashcards",
+    "dataFile": "cards.json",
+    "freePreviewLimit": 5,
+    "ownerId": "clinova",
+    "publisherId": "clinova",
+    "licenseType": "owned"
   }
 }
