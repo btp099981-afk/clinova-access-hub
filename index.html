@@ -1,298 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#082B55"><meta name="description" content="Clinova by Bilzavo — medical learning hub and digital clinical cards.">
-<title>Clinova by Bilzavo</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092b4c">
+<meta name="description" content="Clinova by Bilzavo — medical learning and clinical training.">
+<title>Clinova | Medical Learning</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#082b55;--navy2:#0d3d70;--teal:#12b8b5;--pale:#eaf5fb;--ink:#17324d;--muted:#61778b;--line:#dce8f0;--white:#fff;--gold:#f2c65c;--shadow:0 10px 30px #082b5512}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7fa;color:var(--ink);line-height:1.55}button,a{font:inherit}.top{background:linear-gradient(135deg,var(--navy),#104a7d);color:white;padding:25px 16px 32px;text-align:center}.topbar{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand small{display:block;font-size:12px;letter-spacing:1px;color:#bcefeb;font-weight:600}.lang,.back{border:1px solid #ffffff55;background:#ffffff16;color:white;border-radius:24px;padding:9px 15px;cursor:pointer;font-weight:700}.hero{max-width:780px;margin:25px auto 0}.hero h1{font-size:clamp(27px,5vw,42px);margin:8px 0}.hero p{color:#d5e8f5;margin:5px}.tag{display:inline-block;background:#dff7f5;color:#087f83;border-radius:30px;padding:5px 13px;font-size:13px;font-weight:700}main{max-width:900px;margin:28px auto;padding:0 16px 35px}.intro{text-align:center;margin-bottom:24px}.intro h2{color:var(--navy);margin-bottom:4px}.intro p{color:var(--muted);margin-top:0}.section-title{color:var(--navy);font-size:20px;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile,.panel,.step{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.tile{padding:19px;text-decoration:none;color:var(--navy);display:block;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:#9bcbd8}.tile .emoji{font-size:26px}.tile strong{display:block;font-size:18px;margin:5px 0}.tile p{margin:0;color:var(--muted);font-size:14px}.tile .arrow{color:#078e91;font-weight:800;display:block;margin-top:12px}.panel{padding:20px;margin:14px 0}.hidden{display:none!important}.crumb{color:var(--muted);font-size:13px;margin:0 0 12px}.crumb button{border:0;background:none;color:#087f83;font-weight:700;cursor:pointer;padding:0}.cardhead{background:linear-gradient(120deg,var(--navy),#12558a);color:white;padding:20px;border-radius:17px;margin-bottom:16px}.cardhead .code{display:inline-block;background:var(--teal);color:#042d4b;border-radius:20px;padding:4px 12px;font-weight:900;font-size:13px}.cardhead h2{color:white;margin:10px 0 3px;font-size:27px}.cardhead p{margin:0;color:#d7eaf5}.face-tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:white;color:var(--navy);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:800}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}.face{display:none}.face.active{display:block}.face-title{font-size:21px;color:var(--navy);margin:0 0 12px}.step{padding:14px 16px;margin:10px 0;box-shadow:none}.step h3{font-size:16px;color:var(--navy);margin:0 0 5px}.step p{margin:4px 0;color:#40596f}.say{background:#eaf7f6;border-left:4px solid var(--teal);border-radius:9px;padding:10px 12px;margin:8px 0;font-weight:700;color:#075d67}.rtl .say{border-left:0;border-right:4px solid var(--teal)}.num{display:inline-grid;place-items:center;background:#e4f4f7;color:#087f83;border-radius:50%;width:28px;height:28px;margin-right:7px;font-weight:900}.rtl .num{margin-right:0;margin-left:7px}.tip{background:#fff7df;border:1px solid #f2d47d;border-radius:14px;padding:14px;margin-top:14px}.tip strong{color:#785500}.list{padding-left:22px;margin:7px 0}.rtl .list{padding-left:0;padding-right:22px}.pill{display:inline-block;background:#e8f5fb;color:#14517d;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800;margin:2px}.footer{padding:25px 15px;text-align:center;color:var(--muted);font-size:13px}.footer a{color:#087f83;text-decoration:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.action{background:var(--navy);color:white;text-decoration:none;border:0;border-radius:12px;padding:11px 15px;font-weight:700}.action.alt{background:#e4f5f3;color:#087f83}.note{font-size:12px;color:var(--muted)}@media(max-width:520px){.topbar{align-items:flex-start}.brand{font-size:21px}.top{padding-top:18px}.panel{padding:14px}.cardhead h2{font-size:23px}}
-
-#accountPanel label{display:block;font-weight:700;color:var(--navy);font-size:14px}
-#accountPanel input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
-#authStatus{min-height:20px;margin-bottom:0}
-
+:root{--navy:#092b4c;--navy2:#123f65;--teal:#0c9995;--ink:#182f43;--muted:#647789;--line:#dce5eb;--bg:#f4f7f9;--white:#fff;--gold:#c9a45c;--shadow:0 8px 28px #092b4c0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}.nav{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:2px;font-size:23px}.brand small{display:block;font-size:10px;letter-spacing:1.7px;color:#b7d5df;font-weight:600}.navright{display:flex;align-items:center;gap:10px}.lang,.profile{border:1px solid #ffffff45;background:#ffffff12;color:#fff;border-radius:8px;padding:8px 12px}.profile{display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#d8eeeb;color:var(--navy);font-weight:800;font-size:12px}.hero{max-width:1120px;margin:auto;padding:42px 22px 48px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a8d6d6;font-weight:750}.hero h1{font-size:clamp(29px,5vw,46px);line-height:1.12;letter-spacing:-1px;margin:12px 0;max-width:700px}.hero p{color:#d0dce6;max-width:620px;margin:0;font-size:16px}
+main{max-width:1120px;margin:30px auto;padding:0 22px 60px}.account{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:32px;box-shadow:var(--shadow)}.accounthead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.account h2{margin:0;color:var(--navy);font-size:18px}.muted{color:var(--muted)}.authgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.field label{display:block;font-size:12px;font-weight:700;color:#3e5365;margin-bottom:5px}.field input{width:100%;padding:11px 12px;border:1px solid #ccd8e0;border-radius:7px;background:#fff;color:var(--ink)}.field input:focus{outline:2px solid #8dcac5;border-color:var(--teal)}.btn{border:1px solid var(--navy);border-radius:7px;background:var(--navy);color:#fff;padding:10px 15px;font-weight:700}.btn.secondary{background:#fff;color:var(--navy)}.btn.text{background:transparent;border-color:transparent;color:var(--teal);padding-inline:5px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;align-items:center}.status{font-size:13px;min-height:20px;margin:10px 0 0}.accountdetails{display:flex;align-items:center;gap:12px}.accountdetails .avatar{width:42px;height:42px;font-size:14px}.accountdetails strong{display:block;color:var(--navy)}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.sectionhead h2{font-size:20px;color:var(--navy);margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tile{display:block;text-align:left;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;min-height:165px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}.tile:hover{border-color:#8bbfbd;transform:translateY(-2px)}.tile .icon{color:var(--teal);font-size:22px}.tile h3{margin:13px 0 5px;font-size:16px;color:var(--navy)}.tile p{margin:0;color:var(--muted);font-size:13px}.tile .go{display:block;color:var(--teal);font-size:12px;font-weight:750;margin-top:15px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:22px;box-shadow:var(--shadow)}.crumb{font-size:12px;color:var(--muted);margin:0 0 16px}.crumb button{border:0;background:none;color:var(--teal);font-weight:700}.pagehead{background:var(--navy);color:#fff;padding:25px;border-radius:10px;margin-bottom:18px;border-left:4px solid var(--gold)}.pagehead .code{font-size:11px;color:#a8d6d6;letter-spacing:1px;font-weight:800}.pagehead h2{margin:6px 0 2px;font-size:25px}.pagehead p{margin:0;color:#d1dce6}.productgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:#fff;border:1px solid var(--line);border-radius:9px;padding:17px;text-align:left;color:var(--ink);width:100%}.product:hover{border-color:var(--teal)}.product small{color:var(--teal);font-weight:800;letter-spacing:.8px}.product strong{display:block;color:var(--navy);margin:5px 0}.product span{font-size:13px;color:var(--muted)}.cardbody{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;min-height:250px}.cardbody h3{color:var(--navy);margin-top:0}.cardbody li{margin:8px 0}.cardcontrols{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}.badge{display:inline-block;border-radius:20px;background:#edf5f5;color:#087875;padding:4px 10px;font-size:11px;font-weight:800}.footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.authgrid{grid-template-columns:1fr 1fr}.authgrid .field:first-child{grid-column:1/-1}}
+@media(max-width:560px){.nav{padding:13px 16px}.hero{padding:32px 17px 38px}main{padding:0 15px 45px}.grid,.productgrid,.authgrid{grid-template-columns:1fr}.authgrid .field:first-child{grid-column:auto}.tile{min-height:0}.account{padding:17px}.sectionhead{align-items:flex-start;flex-direction:column}.profile .profilemail{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topbar"><div class="brand">CLINOVA<small>by Bilzavo</small></div><button class="lang" id="langBtn" onclick="toggleLanguage()">العربية</button></div><div class="hero"><span class="tag" id="tag">Medical Learning Hub</span><h1 id="heroTitle">Learn Smarter • Care Better</h1><p id="heroDesc">Clinical learning tools designed for students.</p></div></header>
+<header>
+ <div class="nav">
+  <div class="brand">CLINOVA<small>BY BILZAVO</small></div>
+  <div class="navright"><div id="navProfile" class="profile hidden"><span class="avatar" id="navAvatar">CL</span><span class="profilemail" id="navName">Student</span></div><button class="lang" id="langBtn" onclick="toggleLanguage()">العربية</button></div>
+ </div>
+ <div class="hero"><div class="eyebrow" id="eyebrow">MEDICAL LEARNING & CLINICAL DEVELOPMENT</div><h1 id="heroTitle">Build clinical knowledge. Develop clinical confidence.</h1><p id="heroDesc">A focused learning environment for medical students — from core sciences to clinical practice.</p></div>
+</header>
 <main>
-<section id="home">
- <section class="panel" id="accountPanel" aria-labelledby="accountTitle">
-  <h2 class="section-title" id="accountTitle" style="margin-top:0">Student Account</h2>
-  <p id="accountIntro" style="color:var(--muted);margin-top:0">Create an account or sign in to Clinova.</p>
+ <section class="account" id="accountPanel">
+  <div class="accounthead"><div><h2 id="accountTitle">Student account</h2><div class="muted" id="accountIntro">Sign in or create your Clinova learning profile.</div></div><span class="badge">CLINOVA ID</span></div>
   <div id="authForm">
-   <label id="authNameLabel" for="authName">Full name (for new accounts)</label>
-   <input id="authName" type="text" autocomplete="name" placeholder="Your full name"
-    style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px">
-   <label id="authEmailLabel" for="authEmail">Email address</label>
-   <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"
-    style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px">
-   <label id="authPasswordLabel" for="authPassword">Password</label>
-   <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"
-    style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px">
-   <div class="actions">
-    <button class="action" id="authLogin" type="button">Sign in</button>
-    <button class="action alt" id="authSignup" type="button">Create account</button>
-    <button class="action alt" id="authReset" type="button">Forgot password?</button>
-    <button class="action alt hidden" id="authLogout" type="button">Sign out</button>
+   <div class="authgrid">
+    <div class="field"><label id="nameLabel" for="authName">Full name</label><input id="authName" autocomplete="name" placeholder="Your full name"></div>
+    <div class="field"><label id="emailLabel" for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+    <div class="field"><label id="passwordLabel" for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
    </div>
-   <p id="authStatus" role="status" aria-live="polite" class="note"></p>
+   <div class="actions"><button class="btn" id="authLogin">Sign in</button><button class="btn secondary" id="authSignup">Create account</button><button class="btn text" id="authReset">Forgot password?</button></div>
+   <p class="status" id="authStatus" role="status" aria-live="polite"></p>
   </div>
   <div id="authSession" class="hidden">
-   <p id="authWelcome"></p>
-   <p id="authEmailShown" class="note"></p>
+   <div class="accountdetails"><span class="avatar" id="accountAvatar">ST</span><div><strong id="studentDisplayName">Student</strong><span class="muted" id="authEmailShown"></span></div></div>
+   <div class="actions"><button class="btn secondary" id="authLogout">Sign out</button></div><p class="status" id="sessionStatus"></p>
   </div>
  </section>
-
- <div class="intro"><h2 id="welcome">Welcome to Clinova</h2><p id="intro">Your gateway to smarter medical learning.</p></div>
- <h2 class="section-title" id="learnTitle">Explore Clinova</h2>
- <div class="grid" id="mainPortals">
-  <a class="tile" href="#medical-courses" onclick="openPortal('courses');return false"><span class="emoji">🎓</span><strong id="courseTitle">Medical Courses</strong><p id="courseDesc">Courses across all medical disciplines.</p><span class="arrow" id="courseOpen">Explore courses →</span></a>
-  <a class="tile" href="#clinical-training" onclick="openPortal('training');return false"><span class="emoji">🩺</span><strong id="trainingTitle">Clinical Training</strong><p id="trainingDesc">OSCE, OSPE, OSCP and practical clinical skills.</p><span class="arrow" id="trainingOpen">Explore training →</span></a>
-  <a class="tile" href="#medical-flashcards" onclick="openPortal('flashcards');return false"><span class="emoji">🗂️</span><strong id="flashTitle">Medical Flashcards</strong><p id="flashDesc">Digital cards across medical subjects.</p><span class="arrow" id="flashOpen">Browse flashcards →</span></a>
-  <a class="tile" href="#assessments" onclick="openPortal('assessments');return false"><span class="emoji">📝</span><strong id="assessmentTitle">Assessments & Practice</strong><p id="assessmentDesc">MCQs, mock exams and clinical scenarios.</p><span class="arrow" id="assessmentOpen">Explore practice →</span></a>
+ <div id="homeView">
+  <div class="sectionhead"><div><h2 id="exploreTitle">Explore Clinova</h2><p id="exploreSub">Four connected spaces for learning, practice and assessment.</p></div></div>
+  <div class="grid" id="mainPortals">
+   <button class="tile" onclick="openPortal('courses')"><span class="icon">01 / ACADEMY</span><h3 id="courseTitle">Medical Courses</h3><p id="courseDesc">Core and clinical disciplines across the medical curriculum.</p><span class="go" id="courseGo">Explore courses →</span></button>
+   <button class="tile" onclick="openPortal('training')"><span class="icon">02 / CLINICAL</span><h3 id="trainingTitle">Clinical Training</h3><p id="trainingDesc">OSCE, OSPE, OSCP and practical clinical skills in one place.</p><span class="go" id="trainingGo">Explore training →</span></button>
+   <button class="tile" onclick="openPortal('flashcards')"><span class="icon">03 / STUDY TOOLS</span><h3 id="flashTitle">Medical Flashcards</h3><p id="flashDesc">Structured digital cards across medical subjects.</p><span class="go" id="flashGo">Browse flashcards →</span></button>
+   <button class="tile" onclick="openPortal('assessments')"><span class="icon">04 / PRACTICE</span><h3 id="assessmentTitle">Assessments & Practice</h3><p id="assessmentDesc">MCQs, mock exams and clinical scenarios.</p><span class="go" id="assessmentGo">Explore practice →</span></button>
+  </div>
+  <div class="sectionhead"><div><h2 id="communityHeading">Connect with Clinova</h2><p id="communitySub">Learning support and community.</p></div></div>
+  <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <a class="tile" href="https://t.me/+Q2s9RUYDnKE0YzBk" target="_blank" rel="noopener"><span class="icon">COMMUNITY</span><h3>Telegram</h3><p id="telegramDesc">Join the Clinova learning community.</p></a>
+   <a class="tile" href="https://wa.me/249115341820" target="_blank" rel="noopener"><span class="icon">SUPPORT</span><h3>WhatsApp</h3><p id="whatsappDesc">Contact Clinova support.</p></a>
+  </div>
  </div>
- <h2 class="section-title" id="connectTitle">Connect with Clinova</h2>
- <div class="grid">
-  <a class="tile" href="https://t.me/+Q2s9RUYDnKE0YzBk" target="_blank" rel="noopener"><span class="emoji">💬</span><strong id="communityTitle">Clinova Community</strong><p id="communityDesc">Join our Telegram learning community.</p></a>
-  <a class="tile" href="https://wa.me/249115341820" target="_blank" rel="noopener"><span class="emoji">📞</span><strong id="supportTitle">WhatsApp Support</strong><p id="supportDesc">Contact our support team.</p></a>
- </div>
-</section>
-<section id="portal-view" class="hidden">
- <p class="crumb"><button onclick="showSection('home')" id="portalHome">Home</button> / <span id="portalCrumb">Clinova</span></p>
- <div class="cardhead"><h2 id="portalHeading">Explore Clinova</h2><p id="portalSubheading">Choose a learning area.</p></div>
- <div class="grid" id="portalItems"></div>
- <div class="actions"><button class="action" onclick="showSection('home')" id="portalBack">Back to home</button></div>
-</section>
-<section id="surgical-history" class="hidden">
- <p class="crumb"><button onclick="showSection('home')" id="homeCrumb">Home</button> / Surgical History Taking</p>
- <div class="cardhead"><span class="code">CH-02-001</span><h2 id="surgPageTitle">Surgical History Taking</h2><p id="surgPageSub">A practical guide for the ward and OSCE.</p></div>
- <div class="grid">
-  <a class="tile" href="#card-a" onclick="openCard('A');return true"><span class="pill">CARD A</span><strong id="cardATitle">The Interview & Presenting Complaint</strong><p id="cardADesc">Preparation, introduction, consent and focused history.</p><span class="arrow" id="openA">Open Card A →</span></a>
-  <a class="tile" href="#card-b" onclick="openCard('B');return true"><span class="pill">CARD B</span><strong id="cardBTitle">Completing the Surgical History</strong><p id="cardBDesc">Relevant background, trauma history and closing.</p><span class="arrow" id="openB">Open Card B →</span></a>
- </div>
- <div class="actions"><a class="action alt" href="https://wa.me/249115341820" target="_blank" rel="noopener" id="askSupport">Ask Clinova on WhatsApp</a><button class="action" onclick="showSection('home')" id="backHome">Back to home</button></div>
-</section>
-<section id="card-view" class="hidden">
- <p class="crumb"><button onclick="showSection('surgical-history')" id="cardsCrumb">Surgical History Taking</button> / <span id="crumbCard">Card A</span></p>
- <div class="cardhead"><span class="code">CH-02-001</span><span id="cardLetter" style="float:right;font-size:30px;font-weight:900">A</span><h2 id="cardHeading">The Interview</h2><p id="cardSubheading">Start the consultation professionally.</p></div>
- <div class="face-tabs"><button class="tab active" id="frontTab" onclick="setFace('front')">Front — Steps 1–5</button><button class="tab" id="backTab" onclick="setFace('back')">Back — Focused questions</button></div>
- <div id="A-front" class="face active">
-  <h3 class="face-title" id="aFrontTitle">A — Front: Starting the interview</h3>
-  <div class="step"><h3><span class="num">1</span><span data-en="Prepare" data-ar="التحضير">Prepare</span></h3><p data-en="Ensure privacy, a quiet setting and patient comfort. Perform hand hygiene when appropriate." data-ar="وفّر الخصوصية والهدوء وراحة المريض. نظّف يديك عند الحاجة."></p></div>
-  <div class="step"><h3><span class="num">2</span><span data-en="Introduce & identify" data-ar="التعريف والتحقق من الهوية"></span></h3><p data-en="Introduce yourself and confirm the patient's full name and date of birth." data-ar="عرّف بنفسك وتأكد من الاسم الكامل للمريض وتاريخ ميلاده."></p><div class="say">“Hello, my name is … Could I confirm your name and date of birth?”</div></div>
-  <div class="step"><h3><span class="num">3</span><span data-en="Explain & obtain consent" data-ar="الشرح والحصول على الموافقة"></span></h3><p data-en="Explain that you would like to ask questions about their health. Obtain verbal consent and check comfort." data-ar="اشرح أنك ترغب في طرح أسئلة عن صحته. احصل على موافقته اللفظية وتأكد من راحته."></p><div class="say">“I’d like to ask you some questions to understand the problem. Is that okay?”</div></div>
-  <div class="step"><h3><span class="num">4</span><span data-en="Begin with an open question" data-ar="ابدأ بسؤال مفتوح"></span></h3><p data-en="Allow the patient to describe the problem in their own words. Listen without unnecessary interruption." data-ar="دع المريض يشرح المشكلة بكلماته، واستمع دون مقاطعة غير ضرورية."></p><div class="say">“What brought you here today?”</div></div>
-  <div class="step"><h3><span class="num">5</span><span data-en="Identify the presenting complaint" data-ar="حدّد الشكوى الرئيسية"></span></h3><p data-en="Clarify the main problem, when it began, and what concerns the patient most." data-ar="حدّد المشكلة الأساسية ومتى بدأت وما أكثر ما يقلق المريض."></p></div>
-  <div class="tip"><strong id="aTipTitle">Clinical tip</strong><br><span data-en="Start open → listen → clarify → summarize." data-ar="ابدأ بسؤال مفتوح ← استمع ← وضّح ← لخّص."></span></div>
- </div>
- <div id="A-back" class="face">
-  <h3 class="face-title" id="aBackTitle">A — Back: Explore the presenting complaint</h3>
-  <p id="aBackIntro">Choose questions according to the patient's actual symptom; do not force every question onto every complaint.</p>
-  <div class="step"><h3>Focused symptom exploration</h3><ul class="list"><li><b>Onset:</b> When did it start?</li><li><b>Duration:</b> How long has it been present?</li><li><b>Progression:</b> Is it getting better, worse or unchanged?</li><li><b>Site:</b> Where is it?</li><li><b>Character:</b> How would you describe it?</li><li><b>Severity:</b> How severe is it?</li><li><b>Radiation:</b> Does it spread anywhere?</li><li><b>Aggravating/relieving factors:</b> What makes it worse or better?</li></ul></div>
-  <div class="step"><h3>If the presenting complaint is pain — SOCRATES</h3><p><span class="pill">S — Site</span><span class="pill">O — Onset</span><span class="pill">C — Character</span><span class="pill">R — Radiation</span><span class="pill">A — Associated symptoms</span><span class="pill">T — Timing</span><span class="pill">E — Exacerbating/relieving factors</span><span class="pill">S — Severity</span></p></div>
-  <div class="step"><h3>Patient's ideas, concerns & expectations</h3><div class="say">“What do you think may be causing this?”</div><div class="say">“Is there anything in particular you are worried about?”</div><div class="say">“What were you hoping we could do for you today?”</div></div>
-  <div class="tip"><strong>Remember:</strong> The three Ws described in the cited Bailey & Love section are: When did you first notice it? What were you doing? Did it start suddenly or gradually?</div>
- </div>
- <div id="B-front" class="face">
-  <h3 class="face-title" id="bFrontTitle">B — Front: Complete the history</h3>
-  <div class="step"><h3><span class="num">8</span>Associated symptoms</h3><p>Ask about symptoms relevant to the presenting problem. In musculoskeletal history, consider pain, swelling, instability, mechanical symptoms, weakness and altered sensation.</p></div>
-  <div class="step"><h3><span class="num">9</span>Functional impact</h3><p>Explore how the problem affects walking, work, sleep and daily activities, as relevant.</p><div class="say">“How has this problem affected your usual daily activities?”</div></div>
-  <div class="step"><h3><span class="num">10</span>Past medical & surgical history</h3><p>Ask about significant medical conditions, previous operations and relevant anaesthetic complications.</p></div>
-  <div class="step"><h3><span class="num">11</span>Drug history & allergies</h3><p>Record current medicines, including dose when relevant, and ask about allergies and the reaction experienced.</p></div>
-  <div class="tip"><strong>Clinical reminder:</strong> Tailor the depth of each section to the presenting complaint and clinical context.</div>
- </div>
- <div id="B-back" class="face">
-  <h3 class="face-title" id="bBackTitle">B — Back: Background, trauma & closing</h3>
-  <div class="step"><h3><span class="num">12</span>Family & social history</h3><p>Ask about relevant family diseases, occupation, living circumstances, smoking and other habits where appropriate.</p></div>
-  <div class="step"><h3><span class="num">13</span>Relevant systems review</h3><p>Screen for important symptoms in other systems guided by the case; do not use an indiscriminate checklist when it is not relevant.</p></div>
-  <div class="step"><h3><span class="num">14</span>Trauma history — if injured</h3><p>Establish the mechanism of injury and the amount of force involved. For a trauma history, use AMPLE:</p><ul class="list"><li><b>A — Allergies</b></li><li><b>M — Medications</b> (especially anticoagulants, antiplatelets, corticosteroids and immunosuppressants)</li><li><b>P — Past medical and surgical history</b>, including previous anaesthetic complications</li><li><b>L — Last oral intake</b></li><li><b>E — Events</b> leading to the injury</li></ul><p>Consider collateral history in multiple injuries or altered consciousness; pre-hospital personnel may provide useful information.</p></div>
-  <div class="step"><h3><span class="num">15</span>Summarize & close</h3><p>Summarize the key points, check accuracy, invite additional concerns, explain the next step when appropriate and thank the patient.</p><div class="say">“Let me make sure I’ve understood everything correctly…”</div></div>
-  <div class="tip"><strong>Key point:</strong> Be systematic, respectful and patient-centred.</div>
- </div>
- <div class="actions"><button class="action alt" onclick="showSection('surgical-history')" id="backCards">All surgical cards</button><a class="action" href="https://wa.me/249115341820" target="_blank" rel="noopener">WhatsApp Support</a></div>
- <p class="note" id="sourceNote">Educational guide. Core surgical/trauma points are aligned with Bailey & Love, 27th edition where applicable; general interview prompts are complementary clinical practice guidance. Adapt to local protocols and the patient's condition.</p>
-</section>
+ <section id="detailView" class="hidden">
+  <p class="crumb"><button onclick="goHome()" id="homeCrumb">Home</button> / <span id="crumbTitle"></span></p>
+  <div class="pagehead"><div class="code" id="pageCode">CLINOVA LEARNING</div><h2 id="pageTitle"></h2><p id="pageDesc"></p></div>
+  <div class="productgrid" id="detailItems"></div>
+ </section>
+ <section id="cardsView" class="hidden">
+  <p class="crumb"><button onclick="openPortal('flashcards')" id="cardsBack">Medical Flashcards</button> / <span id="cardsCrumbTitle"></span></p>
+  <div class="pagehead"><div class="code" id="cardsCode"></div><h2 id="cardsTitle"></h2><p id="cardsSubtitle"></p></div>
+  <div class="productgrid" id="cardList"></div>
+ </section>
+ <section id="singleCardView" class="hidden">
+  <p class="crumb"><button onclick="backToCards()" id="backToDeck">Back to cards</button> / <span id="singleCrumb"></span></p>
+  <div class="pagehead"><div class="code" id="singleCode"></div><h2 id="singleTitle"></h2><p id="singleSubtitle"></p></div>
+  <article class="cardbody" id="singleBody"></article>
+  <div class="cardcontrols"><button class="btn secondary" onclick="backToCards()" id="returnDeck">All cards</button><span class="badge" id="cardCounter"></span><button class="btn" onclick="nextCard()" id="nextCardBtn">Next card →</button></div>
+ </section>
 </main>
-<footer class="footer"><span id="copyright">© 2026 Bilzavo. All rights reserved.</span><br><span id="brandNote">Clinova is an educational brand by Bilzavo.</span><br><a href="https://t.me/+Q2s9RUYDnKE0YzBk">Telegram</a> · <a href="https://wa.me/249115341820">WhatsApp: 0115341820</a></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer class="footer">© 2026 Bilzavo · Clinova Medical Learning</footer>
 <script>
-/* Clinova student authentication — publishable key is intended for browser use. */
-const CLINOVA_SUPABASE_URL = "https://ovuorbmfyzunjibnnmoh.supabase.co";
-const CLINOVA_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J";
-let clinovaSupabase = null;
-let clinovaCurrentUser = null;
-
-const authWords = {
- en: {
-  title:"Student Account", intro:"Create an account or sign in to Clinova.",
-  name:"Full name (for new accounts)", namePlaceholder:"Your full name",
-  email:"Email address", emailPlaceholder:"name@example.com",
-  password:"Password", passwordPlaceholder:"At least 6 characters",
-  login:"Sign in", signup:"Create account", reset:"Forgot password?", logout:"Sign out",
-  welcome:"You are signed in to Clinova.", signedOut:"You are not signed in.",
-  enter:"Please enter your email address and password.",
-  enterName:"Please enter your full name to create an account.",
-  invalidEmail:"Please enter a valid email address.",
-  shortPassword:"Password must be at least 6 characters.",
-  signingIn:"Signing in…", creating:"Creating your account…",
-  loginOk:"Signed in successfully.", signupOk:"Account created. Check your email for a confirmation link if email confirmation is enabled.",
-  resetOk:"If an account exists for this email, a password-reset email will be sent.",
-  logoutOk:"You have signed out.", error:"Something went wrong: ",
-  noClient:"Account service could not load. Check your internet connection and refresh the page.",
-  session:"Signed in as:"
- },
- ar: {
-  title:"حساب الطالب", intro:"أنشئ حساباً جديداً أو سجّل الدخول إلى Clinova.",
-  name:"الاسم الكامل (للحساب الجديد)", namePlaceholder:"اكتب اسمك الكامل",
-  email:"البريد الإلكتروني", emailPlaceholder:"name@example.com",
-  password:"كلمة المرور", passwordPlaceholder:"ستة أحرف على الأقل",
-  login:"تسجيل الدخول", signup:"إنشاء حساب جديد", reset:"نسيت كلمة المرور؟", logout:"تسجيل الخروج",
-  welcome:"تم تسجيل دخولك إلى Clinova.", signedOut:"لم تسجل الدخول بعد.",
-  enter:"أدخل البريد الإلكتروني وكلمة المرور.",
-  enterName:"أدخل اسمك الكامل لإنشاء الحساب.",
-  invalidEmail:"أدخل بريداً إلكترونياً صحيحاً.",
-  shortPassword:"يجب ألا تقل كلمة المرور عن 6 أحرف.",
-  signingIn:"جارٍ تسجيل الدخول…", creating:"جارٍ إنشاء الحساب…",
-  loginOk:"تم تسجيل الدخول بنجاح.", signupOk:"تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد الحساب إذا كان تأكيد البريد مفعّلاً.",
-  resetOk:"إذا كان البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور.",
-  logoutOk:"تم تسجيل الخروج.", error:"حدث خطأ: ",
-  noClient:"تعذر تحميل خدمة الحسابات. تحقق من الإنترنت ثم حدّث الصفحة.",
-  session:"تم تسجيل الدخول باستخدام:"
- }
+const SUPABASE_URL="https://ovuorbmfyzunjibnnmoh.supabase.co";
+const SUPABASE_KEY="sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J";
+let sb=null,user=null,lang=localStorage.getItem("clinova-language")||"en",activeDeck="",activeIndex=0;
+const $=id=>document.getElementById(id);
+const copy={
+en:{button:"العربية",eyebrow:"MEDICAL LEARNING & CLINICAL DEVELOPMENT",heroTitle:"Build clinical knowledge. Develop clinical confidence.",heroDesc:"A focused learning environment for medical students — from core sciences to clinical practice.",accountTitle:"Student account",accountIntro:"Sign in or create your Clinova learning profile.",name:"Full name",email:"Email address",password:"Password",login:"Sign in",signup:"Create account",reset:"Forgot password?",logout:"Sign out",explore:"Explore Clinova",exploreSub:"Four connected spaces for learning, practice and assessment.",course:"Medical Courses",courseDesc:"Core and clinical disciplines across the medical curriculum.",training:"Clinical Training",trainingDesc:"OSCE, OSPE, OSCP and practical clinical skills in one place.",flash:"Medical Flashcards",flashDesc:"Structured digital cards across medical subjects.",assessment:"Assessments & Practice",assessmentDesc:"MCQs, mock exams and clinical scenarios.",goCourses:"Explore courses →",goTraining:"Explore training →",goFlash:"Browse flashcards →",goAssessment:"Explore practice →",community:"Connect with Clinova",communitySub:"Learning support and community.",telegram:"Join the Clinova learning community.",whatsapp:"Contact Clinova support.",home:"Home",cards:"Medical Flashcards",next:"Next card →",all:"All cards",signed:"Signed in",enter:"Enter your email and password.",needName:"Enter your full name to create an account.",badEmail:"Enter a valid email address.",shortPass:"Password must be at least 6 characters.",working:"Please wait…",signupOk:"Account created. Check your email if confirmation is enabled.",resetOk:"If the email is registered, a reset link will be sent.",logoutOk:"Signed out.",err:"Error: ",soon:"Content is being prepared."},
+ar:{button:"English",eyebrow:"التعليم الطبي والتطوير السريري",heroTitle:"ابنِ معرفتك الطبية وطوّر ثقتك السريرية.",heroDesc:"بيئة تعليمية منظمة لطلاب الطب، من العلوم الأساسية إلى الممارسة السريرية.",accountTitle:"حساب الطالب",accountIntro:"سجّل الدخول أو أنشئ ملفك التعليمي في Clinova.",name:"الاسم الكامل",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",signup:"إنشاء حساب",reset:"نسيت كلمة المرور؟",logout:"تسجيل الخروج",explore:"استكشف Clinova",exploreSub:"أربع بوابات مترابطة للتعلم والتدريب والتقييم.",course:"الكورسات الطبية",courseDesc:"العلوم الأساسية والتخصصات السريرية في المنهج الطبي.",training:"التدريب السريري",trainingDesc:"OSCE وOSPE وOSCP والمهارات السريرية في بوابة واحدة.",flash:"البطاقات الطبية",flashDesc:"بطاقات رقمية منظمة في مختلف المواد الطبية.",assessment:"الاختبارات والتدريب",assessmentDesc:"MCQ وامتحانات تجريبية وسيناريوهات سريرية.",goCourses:"استكشف الكورسات ←",goTraining:"استكشف التدريب ←",goFlash:"تصفح البطاقات ←",goAssessment:"استكشف الاختبارات ←",community:"تواصل مع Clinova",communitySub:"الدعم والمجتمع التعليمي.",telegram:"انضم إلى مجتمع Clinova التعليمي.",whatsapp:"تواصل مع دعم Clinova.",home:"الرئيسية",cards:"البطاقات الطبية",next:"البطاقة التالية ←",all:"كل البطاقات",signed:"تم تسجيل الدخول",enter:"أدخل البريد الإلكتروني وكلمة المرور.",needName:"أدخل اسمك الكامل لإنشاء الحساب.",badEmail:"أدخل بريداً إلكترونياً صحيحاً.",shortPass:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.",working:"يرجى الانتظار…",signupOk:"تم إنشاء الحساب. تحقق من بريدك إذا كان التأكيد مفعلاً.",resetOk:"إذا كان البريد مسجلاً فستصلك رسالة إعادة التعيين.",logoutOk:"تم تسجيل الخروج.",err:"خطأ: ",soon:"يجري إعداد المحتوى."}
 };
-
-function authT(key){
- const lang = (typeof language !== "undefined" && language === "ar") ? "ar" : "en";
- return authWords[lang][key] || authWords.en[key] || key;
-}
-function authStatus(message, isError=false){
- const el=document.getElementById("authStatus");
- if(el){el.textContent=message;el.style.color=isError?"#b42318":"#087f83";}
-}
-function authRefreshText(){
- const ids = {
-  accountTitle:"title", accountIntro:"intro", authNameLabel:"name",
-  authEmailLabel:"email", authPasswordLabel:"password",
-  authLogin:"login", authSignup:"signup", authReset:"reset", authLogout:"logout"
- };
- Object.entries(ids).forEach(([id,key])=>{
-  const el=document.getElementById(id);
-  if(el) el.textContent=authT(key);
- });
- const name=document.getElementById("authName");
- const email=document.getElementById("authEmail");
- const password=document.getElementById("authPassword");
- if(name) name.placeholder=authT("namePlaceholder");
- if(email) email.placeholder=authT("emailPlaceholder");
- if(password) password.placeholder=authT("passwordPlaceholder");
-}
-function authShowSession(user){
- const form=document.getElementById("authForm");
- const session=document.getElementById("authSession");
- const logout=document.getElementById("authLogout");
- const login=document.getElementById("authLogin");
- const signup=document.getElementById("authSignup");
- const reset=document.getElementById("authReset");
- if(user){
-  clinovaCurrentUser=user;
-  form.classList.add("hidden");
-  session.classList.remove("hidden");
-  logout.classList.remove("hidden");
-  document.getElementById("authWelcome").textContent=authT("welcome");
-  document.getElementById("authEmailShown").textContent=authT("session")+" "+(user.email||"");
- }else{
-  clinovaCurrentUser=null;
-  form.classList.remove("hidden");
-  session.classList.add("hidden");
-  logout.classList.add("hidden");
-  login.classList.remove("hidden");
-  signup.classList.remove("hidden");
-  reset.classList.remove("hidden");
- }
-}
-async function authInit(){
- authRefreshText();
- if(!window.supabase || !window.supabase.createClient){
-  authStatus(authT("noClient"),true);
-  return;
- }
- clinovaSupabase=window.supabase.createClient(
-  CLINOVA_SUPABASE_URL,CLINOVA_SUPABASE_PUBLISHABLE_KEY
- );
- const {data:{session}}=await clinovaSupabase.auth.getSession();
- authShowSession(session?.user||null);
- clinovaSupabase.auth.onAuthStateChange((_event,session)=>{
-  authShowSession(session?.user||null);
- });
- document.getElementById("authLogin").addEventListener("click",authLogin);
- document.getElementById("authSignup").addEventListener("click",authSignup);
- document.getElementById("authReset").addEventListener("click",authResetPassword);
- document.getElementById("authLogout").addEventListener("click",authLogout);
-}
-async function authLogin(){
- const email=document.getElementById("authEmail").value.trim();
- const password=document.getElementById("authPassword").value;
- if(!email||!password){authStatus(authT("enter"),true);return;}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authStatus(authT("invalidEmail"),true);return;}
- authStatus(authT("signingIn"));
- const {error}=await clinovaSupabase.auth.signInWithPassword({email,password});
- if(error) authStatus(authT("error")+error.message,true);
- else authStatus(authT("loginOk"));
-}
-async function authSignup(){
- const name=document.getElementById("authName").value.trim();
- const email=document.getElementById("authEmail").value.trim();
- const password=document.getElementById("authPassword").value;
- if(!name){authStatus(authT("enterName"),true);return;}
- if(!email||!password){authStatus(authT("enter"),true);return;}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authStatus(authT("invalidEmail"),true);return;}
- if(password.length<6){authStatus(authT("shortPassword"),true);return;}
- authStatus(authT("creating"));
- const {data,error}=await clinovaSupabase.auth.signUp({
-  email,password,
-  options:{
-   data:{full_name:name},
-   emailRedirectTo:location.origin+location.pathname
-  }
- });
- if(error){authStatus(authT("error")+error.message,true);return;}
- if(data.session) authShowSession(data.session.user);
- authStatus(authT("signupOk"));
-}
-async function authResetPassword(){
- const email=document.getElementById("authEmail").value.trim();
- if(!email){authStatus(authT("invalidEmail"),true);return;}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authStatus(authT("invalidEmail"),true);return;}
- const {error}=await clinovaSupabase.auth.resetPasswordForEmail(email,{
-  redirectTo:location.origin+location.pathname
- });
- if(error) authStatus(authT("error")+error.message,true);
- else authStatus(authT("resetOk"));
-}
-async function authLogout(){
- const {error}=await clinovaSupabase.auth.signOut();
- if(error) authStatus(authT("error")+error.message,true);
- else authStatus(authT("logoutOk"));
-}
-document.addEventListener("DOMContentLoaded",authInit);
+const textMap={accountTitle:"accountTitle",accountIntro:"accountIntro",nameLabel:"name",emailLabel:"email",passwordLabel:"password",authLogin:"login",authSignup:"signup",authReset:"reset",authLogout:"logout",exploreTitle:"explore",exploreSub:"exploreSub",courseTitle:"course",courseDesc:"courseDesc",trainingTitle:"training",trainingDesc:"trainingDesc",flashTitle:"flash",flashDesc:"flashDesc",assessmentTitle:"assessment",assessmentDesc:"assessmentDesc",courseGo:"goCourses",trainingGo:"goTraining",flashGo:"goFlash",assessmentGo:"goAssessment",communityHeading:"community",communitySub:"communitySub",telegramDesc:"telegram",whatsappDesc:"whatsapp",homeCrumb:"home",cardsBack:"cards",backToDeck:"all",returnDeck:"all",nextCardBtn:"next"};
+function t(k){return copy[lang][k]||copy.en[k]||k}
+function setLang(v){lang=v;document.documentElement.lang=v;document.documentElement.dir=v==="ar"?"rtl":"ltr";$("langBtn").textContent=t("button");$("eyebrow").textContent=t("eyebrow");$("heroTitle").textContent=t("heroTitle");$("heroDesc").textContent=t("heroDesc");Object.entries(textMap).forEach(([id,k])=>{if($(id))$(id).textContent=t(k)});localStorage.setItem("clinova-language",v);if(user)renderUser(user)}
+function toggleLanguage(){setLang(lang==="en"?"ar":"en")}
+function initials(str){return (str||"").trim().split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"ST"}
+function displayName(u){const meta=u?.user_metadata||{};return meta.full_name||meta.name||(u?.email||"student").split("@")[0]}
+function renderUser(u){user=u;const logged=!!u;$("authForm").classList.toggle("hidden",logged);$("authSession").classList.toggle("hidden",!logged);$("navProfile").classList.toggle("hidden",!logged);if(logged){const name=displayName(u),mark=initials(name);$("studentDisplayName").textContent=name;$("navName").textContent=name;$("authEmailShown").textContent=u.email||"";$("accountAvatar").textContent=mark;$("navAvatar").textContent=mark}}
+function status(msg,bad=false){$("authStatus").textContent=msg;$("authStatus").style.color=bad?"#b42318":"#087f83"}
+async function initAuth(){if(!window.supabase){status("Account service unavailable.",true);return}sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data}=await sb.auth.getSession();renderUser(data.session?.user||null);sb.auth.onAuthStateChange((_e,s)=>renderUser(s?.user||null));$("authLogin").onclick=login;$("authSignup").onclick=signup;$("authReset").onclick=resetPass;$("authLogout").onclick=logout}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+async function login(){const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password)return status(t("enter"),true);if(!validEmail(email))return status(t("badEmail"),true);status(t("working"));const {error}=await sb.auth.signInWithPassword({email,password});if(error)status(t("err")+error.message,true)}
+async function signup(){const name=$("authName").value.trim(),email=$("authEmail").value.trim(),password=$("authPassword").value;if(!name)return status(t("needName"),true);if(!validEmail(email))return status(t("badEmail"),true);if(password.length<6)return status(t("shortPass"),true);status(t("working"));const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)return status(t("err")+error.message,true);if(data.session)renderUser(data.session.user);status(t("signupOk"))}
+async function resetPass(){const email=$("authEmail").value.trim();if(!validEmail(email))return status(t("badEmail"),true);const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});status(error?t("err")+error.message:t("resetOk"),!!error)}
+async function logout(){const {error}=await sb.auth.signOut();if(error)status(t("err")+error.message,true)}
+const portals={
+courses:{title:{en:"Medical Courses",ar:"الكورسات الطبية"},desc:{en:"Explore the medical curriculum by discipline.",ar:"استكشف المنهج الطبي حسب التخصص."},items:[
+["Basic Medical Sciences","Anatomy, Physiology, Biochemistry, Histology, Embryology, Pathology, Pharmacology, Microbiology and Parasitology.","العلوم الطبية الأساسية","التشريح ووظائف الأعضاء والكيمياء الحيوية والأنسجة والأجنة والأمراض والأدوية والأحياء الدقيقة والطفيليات."],
+["Internal Medicine","Cardiology, Respiratory, Gastroenterology, Renal, Endocrinology, Neurology, Haematology, Rheumatology and Infectious Diseases.","الطب الباطني","القلب والتنفس والجهاز الهضمي والكلى والغدد والأعصاب والدم والروماتيزم والأمراض المعدية."],
+["Surgery","General Surgery, Orthopaedics, Urology, Neurosurgery, Cardiothoracic Surgery and Anaesthesia.","الجراحة","الجراحة العامة والعظام والمسالك وجراحة الأعصاب والقلب والصدر والتخدير."],
+["Paediatrics","Neonatology, growth and development, nutrition and paediatric medicine.","طب الأطفال","حديثو الولادة والنمو والتطور والتغذية وطب الأطفال."],
+["Obstetrics & Gynaecology","Obstetrics, gynaecology and maternal-fetal health.","النساء والتوليد","التوليد وأمراض النساء وصحة الأم والجنين."],
+["Community Medicine & Public Health","Epidemiology, biostatistics, environmental and primary health care.","طب المجتمع والصحة العامة","الوبائيات والإحصاء الحيوي والصحة البيئية والرعاية الصحية الأولية."],
+["Other Clinical Disciplines","ENT, Ophthalmology, Dermatology, Psychiatry, Forensic Medicine, Radiology, Emergency and Family Medicine.","تخصصات سريرية أخرى","الأنف والأذن والحنجرة والعيون والجلدية والنفسية والطب الشرعي والأشعة والطوارئ وطب الأسرة."]
+]},
+training:{title:{en:"Clinical Training",ar:"التدريب السريري"},desc:{en:"All clinical and practical training formats in one portal.",ar:"جميع أشكال التدريب السريري والعملي داخل بوابة واحدة."},items:[
+["OSCE","Structured clinical stations, history, examination and communication.","OSCE","محطات سريرية منظمة وأخذ التاريخ والفحص والتواصل."],
+["OSPE","Objective structured practical examinations.","OSPE","الامتحانات العملية الموضوعية المنظمة."],
+["OSCP","Clinical and practical skills training.","OSCP","التدريب على المهارات السريرية والعملية."],
+["History Taking","System-based patient interviews.","أخذ التاريخ المرضي","مقابلات المرضى حسب الأجهزة والتخصصات."],
+["Clinical Examination","General and system-specific physical examination.","الفحص السريري","الفحص العام وفحص أجهزة الجسم."],
+["Clinical Procedures","Procedural skills, preparation and patient safety.","الإجراءات الطبية","المهارات الإجرائية والتحضير وسلامة المريض."],
+["Communication Skills","Counselling, consent and professional communication.","مهارات التواصل","المشورة والموافقة والتواصل المهني."],
+["Clinical Cases","Case-based reasoning and management.","الحالات السريرية","الاستدلال والتدبير المبنيان على الحالات."]
+]},
+assessments:{title:{en:"Assessments & Practice",ar:"الاختبارات والتدريب"},desc:{en:"Apply knowledge and assess your progress.",ar:"طبّق معلوماتك وقيّم تقدمك."},items:[
+["MCQs","Topic-based and system-based multiple-choice questions.","أسئلة MCQ","أسئلة اختيار من متعدد حسب الموضوع والأجهزة."],
+["Mock Exams","Timed examination practice.","امتحانات تجريبية","تدريب على الامتحانات بوقت محدد."],
+["Clinical Scenarios","Applied case-based questions.","سيناريوهات سريرية","أسئلة تطبيقية مبنية على الحالات."],
+["Self-assessment","Identify strengths and knowledge gaps.","التقييم الذاتي","تحديد نقاط القوة والفجوات المعرفية."]
+]}
+};
+function showOnly(id){["homeView","detailView","cardsView","singleCardView"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){showOnly("homeView")}
+function openPortal(key){const p=portals[key];$("pageCode").textContent="CLINOVA / "+key.toUpperCase();$("pageTitle").textContent=p.title[lang];$("pageDesc").textContent=p.desc[lang];$("crumbTitle").textContent=p.title[lang];$("detailItems").innerHTML=p.items.map(x=>`<article class="product"><small>${key.toUpperCase()}</small><strong>${lang==="ar"?x[2]:x[0]}</strong><span>${lang==="ar"?x[3]:x[1]}</span></article>`).join("");showOnly("detailView")}
+const decks={
+surgical:{code:"CH-02-001",title:{en:"Surgical History Taking",ar:"أخذ التاريخ المرضي الجراحي"},cards:[
+{title:"Interview opening & presenting complaint",ar:"بداية المقابلة والشكوى الرئيسية",front:"Introduce yourself and your role. Confirm identity, ensure privacy and comfort, explain the interview and obtain consent. Begin with: “What brought you here today?”",back:"Record the main complaint in the patient's own words and its duration. Let the patient tell the story before using focused questions. Clarify onset, progression and the patient's main concern."},
+{title:"Explore the presenting complaint",ar:"استكشاف الشكوى الحالية",front:"Explore the symptom systematically: onset, duration, progression, site, character, severity, radiation, timing and aggravating or relieving factors.",back:"For pain, use SOCRATES. Ask about associated symptoms and functional impact. In musculoskeletal presentations consider swelling, instability, locking, weakness and altered sensation."},
+{title:"Past medical & surgical history",ar:"التاريخ المرضي والجراحي السابق",front:"Ask about previous illnesses, admissions, operations, outcomes and complications. Ask specifically about previous anaesthetic problems.",back:"Clarify important comorbidities and previous procedures relevant to the current problem or planned treatment. Summarise and verify key details."},
+{title:"Medication & allergy history",ar:"التاريخ الدوائي والحساسية",front:"Record current and recent medicines, including dose and adherence when relevant. Ask about prescribed, over-the-counter and complementary medicines.",back:"Specifically identify anticoagulants, antiplatelets, corticosteroids and immunosuppressants when relevant. Record each allergy and the actual reaction, not just the word “allergy”."},
+{title:"Family, social & trauma history",ar:"التاريخ العائلي والاجتماعي والإصابات",front:"Ask about relevant family history, occupation, living circumstances, smoking and functional independence. Review other systems according to the case.",back:"For trauma, clarify mechanism and force. Use AMPLE: Allergies, Medications, Past medical/surgical history, Last oral intake, Events. Seek collateral history if the patient cannot provide a reliable account."}
+]},
+medical:{code:"CH-01-001",title:{en:"Medical History Taking",ar:"أخذ التاريخ المرضي الباطني"},cards:[
+{title:"Preparation, introduction & presenting complaint",ar:"التحضير والتعريف والشكوى الرئيسية",front:"Ensure privacy, hand hygiene and comfort. Introduce yourself, confirm identity, explain the purpose and obtain consent. Ask an open question: “What brought you in today?”",back:"List the presenting complaints in the patient's own words and record duration. Let the patient speak freely, then clarify the main concern and establish the order of symptoms."},
+{title:"History of presenting complaint",ar:"تفاصيل الشكوى الحالية",front:"Explore each symptom using a structured approach. For pain use SOCRATES: Site, Onset, Character, Radiation, Associated symptoms, Timing, Exacerbating/relieving factors and Severity.",back:"Clarify chronology, progression, previous episodes, treatment already tried and response. Ask relevant positive and negative symptoms that help narrow the differential diagnosis."},
+{title:"Past medical & drug history",ar:"التاريخ المرضي والدوائي السابق",front:"Ask about chronic illnesses, previous admissions, operations, transfusions and significant infections. Establish current medications, dose, adherence and recent changes.",back:"Ask about allergies and the reaction. Check important medication risks and interactions. Explore relevant previous diagnoses and treatment complications."},
+{title:"Family, personal & social history",ar:"التاريخ العائلي والشخصي والاجتماعي",front:"Ask about diseases in close relatives, age and cause of death when relevant, and hereditary conditions. Explore occupation, home circumstances and available support.",back:"Ask sensitively about smoking, alcohol or other substances where clinically relevant, diet, activity, sleep and functional status. Consider relevant sexual and reproductive history with consent and privacy."},
+{title:"Systems review, ideas & summary",ar:"مراجعة الأجهزة وأفكار المريض والتلخيص",front:"Perform a focused review of systems guided by the presenting complaint: cardiovascular, respiratory, gastrointestinal, genitourinary, neurological, musculoskeletal, endocrine and constitutional symptoms.",back:"Explore the patient's Ideas, Concerns and Expectations (ICE). Summarise the history, check accuracy, invite additional information and explain the next step."}
+]}
+};
+function openDeck(key){activeDeck=key;activeIndex=0;const d=decks[key];$("cardsCode").textContent=d.code;$("cardsTitle").textContent=d.title[lang];$("cardsSubtitle").textContent=lang==="ar"?"خمس بطاقات تعليمية تفاعلية — كل بطاقة بوجهين.":"Five interactive learning cards — each with a front and a back."; $("cardsCrumbTitle").textContent=d.title[lang];$("cardList").innerHTML=d.cards.map((c,i)=>`<button class="product" onclick="openStudyCard(${i})"><small>CARD ${String(i+1).padStart(2,"0")}</small><strong>${lang==="ar"?c.ar:c.title}</strong><span>${lang==="ar"?"افتح البطاقة":"Open card"} →</span></button>`).join("");showOnly("cardsView")}
+function openStudyCard(i){activeIndex=i;renderStudyCard();showOnly("singleCardView")}
+function renderStudyCard(){const d=decks[activeDeck],c=d.cards[activeIndex];$("singleCode").textContent=d.code+" · CARD "+(activeIndex+1)+"/5";$("singleTitle").textContent=lang==="ar"?c.ar:c.title;$("singleSubtitle").textContent=lang==="ar"?"راجع الوجه الأمامي ثم اكشف الوجه الخلفي.":"Review the prompt, then reveal the reverse."; $("singleCrumb").textContent=(activeIndex+1)+"/5";$("singleBody").innerHTML=`<span class="badge">${lang==="ar"?"الوجه الأمامي":"FRONT"}</span><h3>${lang==="ar"?"المحور الأساسي":"Key learning points"}</h3><p>${lang==="ar"?c.front:c.front}</p><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><span class="badge">${lang==="ar"?"الوجه الخلفي":"BACK"}</span><p>${c.back}</p>`;$("cardCounter").textContent=(activeIndex+1)+" / 5";$("nextCardBtn").textContent=activeIndex===4?(lang==="ar"?"العودة للبطاقات":"Back to cards"):t("next")}
+function nextCard(){if(activeIndex>=4)return backToCards();activeIndex++;renderStudyCard()}
+function backToCards(){openDeck(activeDeck)}
+function openFlashcards(){const d={title:{en:"Medical Flashcards",ar:"البطاقات الطبية"}};$("pageTitle").textContent=d.title[lang];$("pageDesc").textContent=lang==="ar"?"اختر مجموعة البطاقات التي تريد دراستها.":"Choose a flashcard deck to study.";$("crumbTitle").textContent=d.title[lang];$("detailItems").innerHTML="";showOnly("detailView");$("detailItems").innerHTML=`<button class="product" onclick="openDeck('medical')"><small>CH-01-001 · INTERNAL MEDICINE</small><strong>${lang==="ar"?"أخذ التاريخ المرضي الباطني":"Medical History Taking"}</strong><span>${lang==="ar"?"5 بطاقات تعليمية":"5 learning cards"} →</span></button><button class="product" onclick="openDeck('surgical')"><small>CH-02-001 · SURGERY</small><strong>${lang==="ar"?"أخذ التاريخ المرضي الجراحي":"Surgical History Taking"}</strong><span>${lang==="ar"?"5 بطاقات تعليمية":"5 learning cards"} →</span></button>`}
+$("flashTitle").closest("button").onclick=openFlashcards;
+function refreshVisible(){if(!$("cardsView").classList.contains("hidden"))openDeck(activeDeck);else if(!$("singleCardView").classList.contains("hidden"))renderStudyCard()}
+setLang(lang);initAuth();
 </script>
-
-<script>
-const $=id=>document.getElementById(id);let language=localStorage.getItem('clinova-language')||'en';let currentCard='A';
-const words={en:{button:'العربية',tag:'Medical Learning Hub',heroTitle:'Learn Smarter • Care Better',heroDesc:'Clinical learning tools designed for students.',welcome:'Welcome to Clinova',intro:'Your gateway to smarter medical learning.',learnTitle:'Explore Clinova',courseOpen:'Explore courses →',trainingTitle:'Clinical Training',trainingDesc:'OSCE, OSPE, OSCP and practical clinical skills.',trainingOpen:'Explore training →',flashTitle:'Medical Flashcards',flashDesc:'Digital cards across medical subjects.',flashOpen:'Browse flashcards →',assessmentTitle:'Assessments & Practice',assessmentDesc:'MCQs, mock exams and clinical scenarios.',assessmentOpen:'Explore practice →',portalHome:'Home',portalBack:'Back to home',surgTitle:'Surgical History Taking',surgDesc:'Step-by-step digital clinical cards.',openCards:'Open digital cards →',connectTitle:'Connect with Clinova',communityTitle:'Clinova Community',communityDesc:'Join our Telegram learning community.',supportTitle:'WhatsApp Support',supportDesc:'Contact our support team.',homeCrumb:'Home',surgPageTitle:'Surgical History Taking',surgPageSub:'A practical guide for the ward and OSCE.',cardATitle:'The Interview & Presenting Complaint',cardADesc:'Preparation, introduction, consent and focused history.',cardBTitle:'Completing the Surgical History',cardBDesc:'Relevant background, trauma history and closing.',openA:'Open Card A →',openB:'Open Card B →',askSupport:'Ask Clinova on WhatsApp',backHome:'Back to home',cardsCrumb:'Surgical History Taking',frontTab:'Front — Steps 1–5',backTab:'Back — Focused questions',aFrontTitle:'A — Front: Starting the interview',aBackTitle:'A — Back: Explore the presenting complaint',aBackIntro:'Choose questions according to the actual symptom; do not force every question onto every complaint.',bFrontTitle:'B — Front: Complete the history',bBackTitle:'B — Back: Background, trauma & closing',aTipTitle:'Clinical tip',backCards:'All surgical cards',copyright:'© 2026 Bilzavo. All rights reserved.',brandNote:'Clinova is an educational brand by Bilzavo.',sourceNote:'Educational guide. Core surgical/trauma points are aligned with Bailey & Love, 27th edition where applicable; general interview prompts are complementary clinical practice guidance. Adapt to local protocols and the patient’s condition.',soon:'This section is coming soon.'},ar:{button:'English',tag:'منصة للتعليم الطبي',heroTitle:'تعلّم بذكاء • مارس بثقة',heroDesc:'أدوات تعليم سريري مصممة لطلاب الطب.',welcome:'مرحباً بك في Clinova',intro:'بوابتك لتعلم الطب بطريقة أكثر ذكاءً وفاعلية.',learnTitle:'استكشف Clinova',courseOpen:'استكشف الكورسات ←',trainingTitle:'التدريب السريري',trainingDesc:'OSCE وOSPE وOSCP والمهارات السريرية العملية.',trainingOpen:'استكشف التدريب ←',flashTitle:'البطاقات الطبية',flashDesc:'بطاقات رقمية في مختلف المواد الطبية.',flashOpen:'تصفح البطاقات ←',assessmentTitle:'الاختبارات والتدريب',assessmentDesc:'MCQ وامتحانات تجريبية وسيناريوهات سريرية.',assessmentOpen:'استكشف التدريب ←',portalHome:'الرئيسية',portalBack:'العودة للرئيسية',surgTitle:'أخذ التاريخ المرضي الجراحي',surgDesc:'بطاقات سريرية رقمية ترشدك خطوة بخطوة.',openCards:'افتح البطاقات الرقمية ←',connectTitle:'تواصل مع Clinova',communityTitle:'مجتمع Clinova',communityDesc:'انضم إلى مجتمعنا التعليمي على Telegram.',supportTitle:'الدعم عبر WhatsApp',supportDesc:'تواصل مع فريق الدعم.',homeCrumb:'الرئيسية',surgPageTitle:'أخذ التاريخ المرضي الجراحي',surgPageSub:'دليل عملي للعنبر وامتحان OSCE.',cardATitle:'المقابلة والشكوى الرئيسية',cardADesc:'التحضير والتعريف والموافقة واستكشاف الشكوى.',cardBTitle:'استكمال التاريخ المرضي الجراحي',cardBDesc:'التاريخ السابق والإصابة وإنهاء المقابلة.',openA:'افتح البطاقة A ←',openB:'افتح البطاقة B ←',askSupport:'تواصل مع Clinova عبر WhatsApp',backHome:'العودة للرئيسية',cardsCrumb:'أخذ التاريخ المرضي الجراحي',frontTab:'الوجه الأمامي — الخطوات 1–5',backTab:'الوجه الخلفي — الأسئلة التفصيلية',aFrontTitle:'A — الوجه الأمامي: بداية المقابلة',aBackTitle:'A — الوجه الخلفي: استكشاف الشكوى',aBackIntro:'اختر الأسئلة المناسبة للعرض المرضي؛ لا يلزم طرح كل سؤال على كل مريض.',bFrontTitle:'B — الوجه الأمامي: استكمال التاريخ',bBackTitle:'B — الوجه الخلفي: التاريخ السابق والإصابات والإنهاء',aTipTitle:'نصيحة سريرية',backCards:'كل البطاقات الجراحية',copyright:'© 2026 Bilzavo. جميع الحقوق محفوظة.',brandNote:'Clinova علامة تعليمية تابعة لـ Bilzavo.',sourceNote:'دليل تعليمي. النقاط الجراحية ونقاط الإصابات متوافقة مع Bailey & Love الطبعة 27 حيث ينطبق ذلك؛ أما أسئلة المقابلة العامة فهي إرشادات سريرية مكملة. اتبع البروتوكولات المحلية وحالة المريض.',soon:'هذا القسم سيكون متاحاً قريباً.'}};
-function setLanguage(lang){language=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('rtl',lang==='ar');Object.keys(words[lang]).forEach(k=>{if($(k))$(k).textContent=words[lang][k]});document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('langBtn').textContent=words[lang].button;localStorage.setItem('clinova-language',lang)}
-function toggleLanguage(){setLanguage(language==='en'?'ar':'en');if(typeof authRefreshText==='function')authRefreshText()}
-function showSection(name){['home','portal-view','surgical-history','card-view'].forEach(id=>$(id).classList.toggle('hidden',id!==name));window.scrollTo({top:0,behavior:'smooth'});if(name==='home')history.replaceState(null,'',location.pathname);else if(name==='surgical-history')history.replaceState(null,'','#surgical-history')}
-const portalData={en:{courses:{title:'Medical Courses',sub:'Structured learning across the full medical curriculum.',items:[['Basic Medical Sciences','Anatomy, Physiology, Biochemistry, Histology, Embryology, Pathology, Pharmacology and Microbiology.'],['Internal Medicine','Cardiology, Respiratory, Gastroenterology, Renal, Endocrinology, Neurology, Haematology, Rheumatology and Infectious Diseases.'],['Surgery','General Surgery, Orthopaedics, Urology, Neurosurgery, Cardiothoracic Surgery, Anaesthesia and related fields.'],['Paediatrics','Neonatology, Growth and Development, Nutrition and Paediatric Medicine.'],['Obstetrics & Gynaecology','Obstetrics, Gynaecology and maternal-fetal health.'],['Other Medical Disciplines','Community Medicine, Public Health, ENT, Ophthalmology, Dermatology, Psychiatry, Radiology, Emergency and Family Medicine.']]},training:{title:'Clinical Training',sub:'All practical and clinical examination formats are gathered inside this one training portal.',items:[['OSCE','Structured clinical stations, examination skills and communication.'],['OSPE','Practical and objective structured laboratory or clinical examinations.'],['OSCP','Clinical/practical training and assessment resources.'],['History Taking','System-based history taking and patient interviews.'],['Clinical Examination','General and system-specific physical examination.'],['Clinical Procedures','Step-by-step procedural skills and safety.'],['Communication Skills','Patient communication, counselling and professional practice.'],['Clinical Cases','Case-based learning, clinical reasoning and management.']]},flashcards:{title:'Medical Flashcards',sub:'Digital flashcard products across medical subjects and clinical skills.',items:[['Surgical History Taking','Existing Clinova digital flashcards.','surgical'],['Medical History Taking','Internal medicine history-taking cards.'],['Clinical Examination Cards','Examination steps and clinical signs.'],['Basic Sciences Cards','Anatomy, physiology, pathology, pharmacology and more.'],['Diagnostic & Management Cards','Investigations, interpretation and management.']]},assessments:{title:'Assessments & Practice',sub:'Test knowledge and apply it to clinical situations.',items:[['MCQs','Topic-based and system-based multiple-choice questions.'],['Mock Exams','Timed examination practice.'],['Clinical Scenarios','Applied case-based questions and decisions.'],['Self-assessment','Track learning and identify knowledge gaps.']] }},ar:{courses:{title:'الكورسات الطبية',sub:'مسارات تعليمية منظمة تغطي المنهج الطبي بالكامل.',items:[['العلوم الطبية الأساسية','التشريح، وظائف الأعضاء، الكيمياء الحيوية، الأنسجة، الأجنة، الأمراض، الأدوية والأحياء الدقيقة.'],['الطب الباطني','القلب، الجهاز التنفسي، الهضمي، الكلى، الغدد، الأعصاب، الدم، الروماتيزم والأمراض المعدية.'],['الجراحة','الجراحة العامة، العظام، المسالك البولية، جراحة الأعصاب، القلب والصدر، التخدير وغيرها.'],['طب الأطفال','حديثو الولادة، النمو والتطور، التغذية وطب الأطفال.'],['النساء والتوليد','التوليد، أمراض النساء وصحة الأم والجنين.'],['التخصصات الطبية الأخرى','طب المجتمع، الصحة العامة، الأنف والأذن والحنجرة، العيون، الجلدية، الطب النفسي، الأشعة، الطوارئ وطب الأسرة.']]},training:{title:'التدريب السريري',sub:'جميع أشكال التدريب والامتحانات العملية داخل بوابة تدريب واحدة.',items:[['OSCE','محطات سريرية منظمة، مهارات الفحص والتواصل.'],['OSPE','الامتحانات العملية الموضوعية المنظمة.'],['OSCP','موارد التدريب والتقييم السريري والعملي.'],['أخذ التاريخ المرضي','أخذ التاريخ المرضي حسب الأجهزة ومقابلة المريض.'],['الفحص السريري','الفحص العام وفحص أجهزة الجسم.'],['الإجراءات الطبية','المهارات الإجرائية خطوة بخطوة والسلامة.'],['مهارات التواصل','التواصل مع المرضى، المشورة والممارسة المهنية.'],['الحالات السريرية','التعلم بالحالات والاستدلال والتدبير السريري.']]},flashcards:{title:'البطاقات الطبية',sub:'منتجات بطاقات رقمية في مختلف المواد والمهارات الطبية.',items:[['أخذ التاريخ المرضي الجراحي','بطاقات Clinova الرقمية المتاحة حالياً.','surgical'],['أخذ التاريخ المرضي الباطني','بطاقات التاريخ المرضي للطب الباطني.'],['بطاقات الفحص السريري','خطوات الفحص والعلامات السريرية.'],['بطاقات العلوم الأساسية','التشريح والفيزيولوجيا والأمراض والأدوية وغيرها.'],['بطاقات التشخيص والتدبير','الفحوصات والتفسير والتدبير العلاجي.']]},assessments:{title:'الاختبارات والتدريب',sub:'اختبر معلوماتك وطبّقها على الحالات السريرية.',items:[['أسئلة MCQ','أسئلة اختيار من متعدد حسب الموضوع والأجهزة.'],['امتحانات تجريبية','تدريب على الامتحانات بوقت محدد.'],['سيناريوهات سريرية','أسئلة تطبيقية مبنية على الحالات.'],['التقييم الذاتي','تابع تقدمك وحدد نقاط الضعف.']]}}};
-function openPortal(key){const d=portalData[language][key];$('portalHeading').textContent=d.title;$('portalCrumb').textContent=d.title;$('portalSubheading').textContent=d.sub;$('portalItems').innerHTML=d.items.map((it)=>{const action=it[2]==='surgical'?"showSection('surgical-history')":"comingSoon()";const arrow=it[2]==='surgical'?(language==='ar'?'افتح البطاقات ←':'Open flashcards →'):(language==='ar'?'قريباً':'Coming soon');return `<a class="tile" href="#" onclick="${action};return false"><strong>${it[0]}</strong><p>${it[1]}</p><span class="arrow">${arrow}</span></a>`}).join('');showSection('portal-view');history.replaceState(null,'','#'+key)}
-function openCard(letter){currentCard=letter;$('cardLetter').textContent=letter;$('crumbCard').textContent='Card '+letter;$('cardHeading').textContent=letter==='A'?'The Interview':'Completing the Surgical History';$('cardSubheading').textContent=letter==='A'?'Start the consultation professionally.':'Complete the clinical history safely and systematically.';setFace('front');showSection('card-view');history.replaceState(null,'','#card-'+letter.toLowerCase())}
-function setFace(face){['A-front','A-back','B-front','B-back'].forEach(id=>$(id).classList.remove('active'));$(currentCard+'-'+face).classList.add('active');$('frontTab').classList.toggle('active',face==='front');$('backTab').classList.toggle('active',face==='back')}
-function comingSoon(){alert(words[language].soon)}
-setLanguage(language);
-if(typeof authRefreshText==='function')authRefreshText();
-const params=new URLSearchParams(location.search);const cardParam=(params.get('card')||'').toUpperCase();if(cardParam==='A'||cardParam==='B')openCard(cardParam);else if(location.hash==='#surgical-history')showSection('surgical-history');
-</script>
-</body></html>
+</body></html> 
