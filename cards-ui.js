@@ -1,6 +1,8 @@
 (() => {
   "use strict";
-  const FREE_PREVIEW_LIMIT = 5;
+  // Product-specific preview limits are read from products.json; 5 is the fallback.
+  const DEFAULT_FREE_PREVIEW_LIMIT = 5;
+  let currentPreviewLimit = DEFAULT_FREE_PREVIEW_LIMIT;
   const $ = (id) => document.getElementById(id);
   let currentProduct = null;
   let productCards = [];
@@ -64,7 +66,7 @@
     }
 
     productCards.forEach((card, index) => {
-      const locked = index >= FREE_PREVIEW_LIMIT;
+      const locked = index >= currentPreviewLimit;
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "tile";
@@ -114,7 +116,7 @@
   }
 
   function openCardAt(index) {
-    if (index < 0 || index >= Math.min(productCards.length, FREE_PREVIEW_LIMIT)) return;
+    if (index < 0 || index >= Math.min(productCards.length, currentPreviewLimit)) return;
     currentIndex = index;
     const card = productCards[index];
     $("dynamicFront").innerHTML = cardFace(card, "front");
@@ -122,19 +124,26 @@
     $("dynamicCardStage").classList.remove("hidden");
     setDynamicFace("front");
     $("dynamicPrev").disabled = index === 0;
-    $("dynamicNext").disabled = index >= Math.min(productCards.length, FREE_PREVIEW_LIMIT) - 1;
+    $("dynamicNext").disabled = index >= Math.min(productCards.length, currentPreviewLimit) - 1;
     $("dynamicPrev").style.opacity = $("dynamicPrev").disabled ? ".45" : "1";
     $("dynamicNext").style.opacity = $("dynamicNext").disabled ? ".45" : "1";
     $("dynamicCounter").textContent =
       label("Card ", "البطاقة ") + (index + 1) + " / " + productCards.length +
-      (productCards.length > FREE_PREVIEW_LIMIT ? " • " + label(FREE_PREVIEW_LIMIT + " free preview cards", FREE_PREVIEW_LIMIT + " بطاقات مجانية للمعاينة") : "");
+      (productCards.length > currentPreviewLimit ? " • " + label(currentPreviewLimit + " free preview cards", currentPreviewLimit + " بطاقات مجانية للمعاينة") : "");
     $("dynamicCardStage").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   async function openProduct(product) {
     currentProduct = product;
     const code = product.productCode;
-    const allCards = await loadJSON("cards.json");
+    const dataFile = product.dataFile || "cards.json";
+    if (!/^[a-z0-9_-]+\.json$/i.test(dataFile)) {
+      throw new Error("Invalid product dataFile");
+    }
+    currentPreviewLimit = Number.isInteger(Number(product.freePreviewLimit)) && Number(product.freePreviewLimit) >= 0
+      ? Number(product.freePreviewLimit)
+      : DEFAULT_FREE_PREVIEW_LIMIT;
+    const allCards = await loadJSON(dataFile);
     productCards = normalizeCards(allCards[code]);
     $("dynamicProductCode").textContent = code || "";
     $("dynamicProductTitle").textContent =
