@@ -171,6 +171,55 @@ html[dir="rtl"] body{font-family:Tajawal,Cairo,Tahoma,Arial,sans-serif}
 html[dir="ltr"] body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 @media(max-width:700px){.top-actions{gap:5px}.theme-select{min-width:70px;padding:7px 4px;font-size:11px}.font-btn{min-width:31px;padding:7px 5px}.user-chip{display:none}}
 
+
+
+/* Clinova appearance + responsive recovery */
+:root{--reading-scale:1}
+html[data-theme="light"] body{background:#f4f7fb!important;color:#172b42!important}
+html[data-theme="light"] .topbar{background:#ffffff!important;color:#17324d!important;border-bottom:1px solid #dce5ef}
+html[data-theme="light"] .sidebar{background:#ffffff!important;color:#243b53!important;border-color:#dce5ef}
+html[data-theme="light"] .main{background:#f4f7fb!important;color:#172b42!important}
+html[data-theme="light"] .panel,html[data-theme="light"] .tile,html[data-theme="light"] .card,html[data-theme="light"] .learning-module,html[data-theme="light"] .learning-lesson{background:#ffffff!important;color:#243b53!important;border-color:#dce5ef!important}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4,html[data-theme="light"] p,html[data-theme="light"] label{color:inherit}
+html[data-theme="light"] .navitem{color:#31465c!important}
+html[data-theme="light"] .navitem.active{background:#e8f4fb!important;color:#075985!important}
+html[data-theme="light"] .top-btn{background:#f3f7fb!important;color:#17324d!important;border-color:#d4e0eb!important}
+html[data-theme="light"] .learning-lessons,html[data-theme="light"] .learning-workspace,html[data-theme="light"] .flash-wrap{color:#243b53!important}
+html[data-theme="light"] .learning-lessons .panel,html[data-theme="light"] .learning-lessons .tile{background:#fff!important;color:#243b53!important;border-color:#dce5ef!important}
+html[data-theme="light"] .learning-lesson .lesson-body{color:#294456!important}
+html[data-theme="dark"] body,html[data-theme="dark"] .main{background:#071321!important;color:#e5edf5!important}
+html[data-theme="dark"] .sidebar,html[data-theme="dark"] .topbar{background:#0b1b2b!important;color:#e5edf5!important;border-color:#294158!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .tile,html[data-theme="dark"] .card,html[data-theme="dark"] .learning-module,html[data-theme="dark"] .learning-lesson{background:#10263a!important;color:#e5edf5!important;border-color:#29465f!important}
+html[data-theme="dark"] .navitem{color:#d2deea!important}
+html[data-theme="dark"] .navitem.active{background:#173b53!important;color:#8edcff!important}
+html[data-theme="dark"] .top-btn{background:#142b40!important;color:#e5edf5!important;border-color:#35536c!important}
+html[data-theme="dark"] .learning-lesson .lesson-body{color:#d6e4ef!important}
+html[data-theme="light"] .learning-lesson h4,html[data-theme="light"] .lesson-subheading{color:#173b5b!important}
+html[data-theme="dark"] .learning-lesson h4,html[data-theme="dark"] .lesson-subheading{color:#9bdfff!important}
+/* Apply the reader scale to learning content, not navigation or controls. */
+.learning-lesson,.lesson-body,.learning-workspace,.flash-wrap,.content-reader,.knowledge-detail{font-size:calc(1em * var(--reading-scale,1))}
+/* Small screens: keep all controls reachable and prevent header overflow. */
+.topbar{min-width:0;flex-wrap:wrap;gap:8px;padding:9px 12px}
+.brand{flex:0 0 auto}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 100%;min-width:0;flex-wrap:wrap}
+.top-actions>*{max-width:100%}
+.theme-select{min-width:112px;max-width:150px}
+@media(max-width:700px){
+ .topbar{align-items:center;padding:8px 10px}
+ .brandname{font-size:14px}
+ .top-actions{justify-content:flex-start;overflow:visible}
+ .top-actions .top-btn{font-size:11px;min-height:34px}
+ .theme-select{min-width:104px;flex:0 1 auto}
+ .font-tools{display:flex;gap:4px}
+ .layout{min-width:0;width:100%;overflow-x:hidden}
+ .main{min-width:0;width:100%;padding:12px 10px 90px!important;overflow-x:hidden}
+ .sidebar{max-width:100%;overflow-x:auto}
+ .page,.page.active{min-width:0;max-width:100%}
+ .grid,.cards,.course-grid,.feature-grid{grid-template-columns:minmax(0,1fr)!important}
+ img,video,canvas,iframe{max-width:100%}
+}
+@media(max-width:390px){.top-actions{gap:4px}.top-actions .top-btn{padding:6px 7px}.theme-select{min-width:96px}}
+
 </style></head>
 <body><div class="shell">
 <header class="topbar"><a class="brand" href="#" onclick="go('home');return false"><span class="brandmark">C</span><span class="brandname">CLINOVA<small>BY BILZAVO</small></span></a><div class="top-actions"><button class="top-btn" onclick="goBack()" id="backBtn">← Back</button><label class="sr-only" for="themeSelect">Appearance</label><select class="top-btn theme-select" id="themeSelect" aria-label="Choose appearance" title="Appearance" onchange="clinovaSetTheme(this.value)"><option value="system">System · حسب الجهاز</option><option value="light">Light · فاتح</option><option value="dark">Dark · داكن</option></select><div class="font-tools" aria-label="Reading text size"><button class="top-btn font-btn" type="button" onclick="clinovaFont(-1)" aria-label="Decrease reading text size" title="Decrease text size">A−</button><button class="top-btn font-btn" type="button" onclick="clinovaFont(1)" aria-label="Increase reading text size" title="Increase text size">A+</button></div><button class="top-btn" onclick="toggleLang()" id="langBtn">العربية</button><div class="user-chip" id="userChip"><span class="avatar" id="userAvatar">G</span><span id="userLabel">Guest</span></div><button class="top-btn" id="accountBtn" onclick="openAuth()">Sign in</button></div></header>
@@ -653,6 +702,7 @@ const cxOriginalShowPage=showPage;showPage=function(page){const ok=cxOriginalSho
 </script>
 
 
+<script>
 /* User-controlled theme and reading size; stored locally on this device. */
 (function(){
   const root=document.documentElement;
@@ -676,4 +726,5 @@ const cxOriginalShowPage=showPage;showPage=function(page){const ok=cxOriginalSho
   document.addEventListener('DOMContentLoaded',()=>{const sel=document.getElementById('themeSelect');if(sel)sel.value=saved});
 })();
 
+</script>
 </body></html>
