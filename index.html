@@ -464,7 +464,69 @@ button.cv-user-profile:focus-visible{outline:2px solid #74e5df;outline-offset:5p
 .cv-profile-menu>button:hover,.cv-profile-menu>button:focus-visible{background:#203e70;color:#fff;outline:none}
 .cv-profile-menu>button.cv-profile-signout{margin-top:6px;border-top:1px solid #2b4775;border-radius:0 0 10px 10px;color:#82e7dc}
 @media(max-width:700px){.cv-profile-wrap{display:none!important}}
-</style></head>
+</style><style id="clinova-2040-visual-upgrade">
+
+/* CLINOVA 2040 — cinematic medical interface and real 3D anatomy */
+:root{--c40-bg:#061321;--c40-panel:#0b2032;--c40-line:#21445b;--c40-cyan:#5de9ed;--c40-mint:#65f4d4;--c40-text:#effaff}
+body{background:radial-gradient(ellipse at 78% 8%,#103c51 0,transparent 34%),radial-gradient(ellipse at 12% 45%,#102b48 0,transparent 36%),#061321;color:var(--c40-text)}
+.topbar.cv-ref-topbar{background:linear-gradient(105deg,#03101dF2,#09263af2 62%,#0a3947f2);border-bottom:1px solid #4bd8df38;box-shadow:0 15px 50px #0008}
+.cv-brandmark{box-shadow:0 0 0 5px #42e4d31a,0 0 35px #42e4d34d}
+.cv-ref-sidebar{background:linear-gradient(180deg,#081b2bF5,#061522F8)!important;border-right:1px solid #25475a!important;box-shadow:12px 0 45px #0004}
+.cv-ref-sidebar .navitem{color:#b9d2df;border:1px solid transparent}
+.cv-ref-sidebar .navitem.active,.cv-ref-sidebar .navitem:hover{background:linear-gradient(100deg,#103e50,#102c42);border-color:#3cd9d044;color:#8af5ed;box-shadow:inset 3px 0 #53e8db,0 8px 28px #00101d}
+.cv-ref-sidebar .side-label{color:#6e9caf}
+.main{color:#eaf7fc}
+.cv-dashboard-hero{min-height:390px;margin:0 -24px 18px;padding:28px clamp(22px,3.3vw,52px);grid-template-columns:minmax(270px,1.05fr) minmax(270px,.95fr) minmax(185px,.62fr);gap:16px;background:radial-gradient(ellipse at 61% 45%,#0c6074 0,#103956 28%,#081c32 66%,#061321 100%);border:1px solid #5de9ed30;border-radius:0 0 28px 28px;box-shadow:0 30px 90px #0008,inset 0 1px #ffffff12}
+.cv-dashboard-hero:before{opacity:.42;background-size:28px 28px}
+.cv-dashboard-hero:after{content:"";position:absolute;width:520px;height:520px;right:16%;top:-280px;border:1px solid #6ef6e733;border-radius:50%;box-shadow:0 0 0 35px #6ef6e70a,0 0 0 75px #6ef6e707,0 0 100px #25c9e51a;pointer-events:none}
+.cv-hero-copy h1{font-size:clamp(34px,4.2vw,58px);letter-spacing:-2px;text-shadow:0 12px 40px #0008}
+.cv-hero-copy h2{font-size:clamp(18px,2vw,27px);color:#a4eff0}
+.cv-hero-copy p{color:#c8e2ed}
+.cv-primary-btn{background:linear-gradient(120deg,#7bfff0,#32d9d0 55%,#21aeb9);color:#042334;border:1px solid #c2fff8;box-shadow:0 12px 34px #36ded44a}
+.cv-outline-btn{background:#ffffff0b;border-color:#78dfe366;backdrop-filter:blur(12px)}
+.cv-human-visual{height:340px;overflow:visible}
+.cv-human-visual .cv-medical-grid{inset:0;background-size:23px 23px;opacity:.26}
+.cv-body-glow{width:280px;height:300px;background:#13d8e655;filter:blur(55px)}
+.cv-human-visual .cv-anatomy-render{height:112%;width:100%;max-width:390px;object-fit:contain;position:relative;z-index:2;mix-blend-mode:screen;filter:drop-shadow(0 0 24px #4bdde8aa) drop-shadow(0 24px 35px #0008);animation:cvAnatomyFloat 8s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes cvAnatomyFloat{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-10px) rotateY(5deg)}}
+.cv-organ-label{padding:6px 9px;border:1px solid #75f0e84a;border-radius:30px;background:#062438a8;backdrop-filter:blur(8px);font-size:8px;box-shadow:0 0 20px #27d9d322}
+.cv-label-brain{top:10%;right:4%}.cv-label-heart{top:48%;right:-3%}.cv-label-lungs{top:36%;left:-2%}.cv-label-gut{bottom:10%;right:7%}
+.cv-hero-stats{gap:10px}
+.cv-progress-mini,.cv-stat-tile{background:linear-gradient(145deg,#12374bdc,#0a2035eF);border:1px solid #67dce33d;box-shadow:0 16px 35px #0005;backdrop-filter:blur(14px)}
+.cv-ring{box-shadow:0 0 22px #45e5d633}
+.cv-feature-row{gap:14px;margin:18px 0}
+.cv-feature-card{min-height:185px;border:1px solid #69e9e33d;border-radius:20px;box-shadow:0 20px 44px #0006;isolation:isolate;transform:translateZ(0)}
+.cv-feature-card:before{content:"";position:absolute;inset:0;z-index:0;opacity:.24;background:linear-gradient(135deg,#ffffff38,transparent 45%,#050d1b88);pointer-events:none}
+.cv-feature-card:after{content:"";position:absolute;inset:auto -15% -60% 25%;height:150px;border-radius:50%;background:#5ae7e955;filter:blur(36px);z-index:0}
+.cv-human-card{background:radial-gradient(circle at 80% 20%,#6d61d7,#18265a 50%,#081b34)}
+.cv-ecg-card{background:radial-gradient(circle at 80% 20%,#0d9da4,#0b3c54 55%,#071d30)}
+.cv-drug-card{background:radial-gradient(circle at 80% 20%,#c47a37,#633c32 55%,#241d2d)}
+.cv-games-card{background:radial-gradient(circle at 80% 20%,#2d8cc8,#124c76 55%,#071f3c)}
+.cv-feature-art{font-size:clamp(54px,5vw,82px);right:15px;bottom:14px;filter:drop-shadow(0 14px 20px #0009);transform:rotate(-9deg);opacity:.92}
+.cv-ecg-art{font-size:84px}
+.cv-dashboard-grid{gap:14px}
+.cv-dash-panel{background:linear-gradient(145deg,#102b40,#091d2e)!important;border:1px solid #2b5369!important;border-radius:19px;box-shadow:0 18px 45px #0005!important;color:#e9f8ff!important}
+.cv-panel-heading h2{color:#effaff!important}.cv-panel-heading small{color:#9db9c9!important}
+.cv-panel-heading>button{color:#6fe7e1!important}
+.cv-course-mini{background:linear-gradient(145deg,#17394d,#0b2235)!important;border-color:#315a70!important;color:#f2fbff!important}
+.cv-course-mini img{height:112px;filter:saturate(1.2) contrast(1.08)}
+.cv-course-mini b{color:#f0fbff!important}.cv-course-mini small{color:#a5bfcc!important}.cv-course-mini em{color:#6ee9df!important}
+.cv-games-mini-grid button{background:#102d43!important;border-color:#31576b!important;color:#f0fbff!important}
+.cv-games-mini-grid button span{background:linear-gradient(145deg,#1a5063,#122b4b)!important;box-shadow:inset 0 1px #ffffff22;color:#8af4eb}
+.cv-journey-content ul{color:#c7dce6!important}.cv-journey-ring{color:#75eee3!important;border-color:#50d9cf!important;border-right-color:#526b9c!important}
+.cv-knowledge-tabs button{background:#15384c!important;border-color:#31576b!important;color:#d7f6f5!important}
+.cv-knowledge-images button{background:#0e3349!important}
+.cv-premium-panel{background:radial-gradient(circle at 90% 20%,#8150bd,#34205e 55%,#101c3b)!important}
+.cv-home-footer{color:#7798ac}
+.cv-post,.cv-community{background:linear-gradient(145deg,#102b40,#081c2d)!important;border-color:#2a5268!important;color:#eaf8ff!important}
+.cv-post h3,.cv-community h2{color:#f2fbff!important}.cv-post p,.cv-community p{color:#b6ccd8!important}
+@media(max-width:1100px){.cv-dashboard-hero{grid-template-columns:minmax(0,1fr) minmax(240px,.9fr)!important}.cv-hero-stats{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr))}.cv-progress-mini{grid-column:span 1;grid-template-columns:1fr;text-align:center}.cv-ring{margin:0 auto;grid-row:auto}}
+@media(max-width:700px){.cv-dashboard-hero{margin:0 -12px 12px!important;padding:22px 15px 16px!important;border-radius:0 0 20px 20px;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(125px,.72fr)!important;gap:8px!important}.cv-hero-copy{grid-column:1/-1}.cv-hero-copy h1{font-size:clamp(30px,8vw,40px)!important}.cv-human-visual{height:235px!important;grid-column:1/-1!important;grid-row:2!important;max-width:330px;margin:auto}.cv-human-visual .cv-anatomy-render{height:110%;width:100%}.cv-hero-stats{grid-column:1/-1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.cv-progress-mini{grid-column:span 2!important;display:grid!important;grid-template-columns:48px 1fr!important;text-align:left}.cv-ring{margin:0!important;grid-row:span 2!important}.cv-feature-card{min-height:150px!important}.cv-feature-art{font-size:48px!important}.cv-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cv-dash-panel{padding:11px!important}}
+@media(max-width:420px){.cv-dashboard-hero{grid-template-columns:1fr!important}.cv-hero-copy{grid-column:1!important}.cv-human-visual{grid-row:auto!important;height:220px!important}.cv-dashboard-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.cv-human-visual .cv-anatomy-render{animation:none!important}}
+
+</style>
+</head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
 <button class="cv-menu-toggle" id="cvMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="cvToggleDrawer()"><span></span><span></span><span></span></button>
@@ -1101,68 +1163,7 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
  function download(name,data){const blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
  window.cvExportTable=function(btn){const w=btn.closest('.cv-export-wrap'),t=w?.querySelector('table');if(t)download((t.dataset.exportName||'clinova-admin-table')+'.csv',csv(t))};
  window.cvExportAllTables=function(){const ts=[...document.querySelectorAll('#page-dashboard table')];if(!ts.length){alert('No administration tables are loaded. Refresh the sections first.');return}ts.forEach((t,i)=>download((t.dataset.exportName||'clinova-admin-'+(i+1))+'.csv',csv(t)));const s=document.getElementById('cvExportStatus');if(s)s.innerHTML='<small>Exported '+ts.length+' loaded table(s). Your browser may ask permission for multiple downloads.</small>'};
- window.cvPrintAdminSummary=function(){const el=document.getElementById('page-dashboard');if(!el)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style><style id="clinova-2040-visual-upgrade">
-
-/* CLINOVA 2040 — cinematic medical interface and real 3D anatomy */
-:root{--c40-bg:#061321;--c40-panel:#0b2032;--c40-line:#21445b;--c40-cyan:#5de9ed;--c40-mint:#65f4d4;--c40-text:#effaff}
-body{background:radial-gradient(ellipse at 78% 8%,#103c51 0,transparent 34%),radial-gradient(ellipse at 12% 45%,#102b48 0,transparent 36%),#061321;color:var(--c40-text)}
-.topbar.cv-ref-topbar{background:linear-gradient(105deg,#03101dF2,#09263af2 62%,#0a3947f2);border-bottom:1px solid #4bd8df38;box-shadow:0 15px 50px #0008}
-.cv-brandmark{box-shadow:0 0 0 5px #42e4d31a,0 0 35px #42e4d34d}
-.cv-ref-sidebar{background:linear-gradient(180deg,#081b2bF5,#061522F8)!important;border-right:1px solid #25475a!important;box-shadow:12px 0 45px #0004}
-.cv-ref-sidebar .navitem{color:#b9d2df;border:1px solid transparent}
-.cv-ref-sidebar .navitem.active,.cv-ref-sidebar .navitem:hover{background:linear-gradient(100deg,#103e50,#102c42);border-color:#3cd9d044;color:#8af5ed;box-shadow:inset 3px 0 #53e8db,0 8px 28px #00101d}
-.cv-ref-sidebar .side-label{color:#6e9caf}
-.main{color:#eaf7fc}
-.cv-dashboard-hero{min-height:390px;margin:0 -24px 18px;padding:28px clamp(22px,3.3vw,52px);grid-template-columns:minmax(270px,1.05fr) minmax(270px,.95fr) minmax(185px,.62fr);gap:16px;background:radial-gradient(ellipse at 61% 45%,#0c6074 0,#103956 28%,#081c32 66%,#061321 100%);border:1px solid #5de9ed30;border-radius:0 0 28px 28px;box-shadow:0 30px 90px #0008,inset 0 1px #ffffff12}
-.cv-dashboard-hero:before{opacity:.42;background-size:28px 28px}
-.cv-dashboard-hero:after{content:"";position:absolute;width:520px;height:520px;right:16%;top:-280px;border:1px solid #6ef6e733;border-radius:50%;box-shadow:0 0 0 35px #6ef6e70a,0 0 0 75px #6ef6e707,0 0 100px #25c9e51a;pointer-events:none}
-.cv-hero-copy h1{font-size:clamp(34px,4.2vw,58px);letter-spacing:-2px;text-shadow:0 12px 40px #0008}
-.cv-hero-copy h2{font-size:clamp(18px,2vw,27px);color:#a4eff0}
-.cv-hero-copy p{color:#c8e2ed}
-.cv-primary-btn{background:linear-gradient(120deg,#7bfff0,#32d9d0 55%,#21aeb9);color:#042334;border:1px solid #c2fff8;box-shadow:0 12px 34px #36ded44a}
-.cv-outline-btn{background:#ffffff0b;border-color:#78dfe366;backdrop-filter:blur(12px)}
-.cv-human-visual{height:340px;overflow:visible}
-.cv-human-visual .cv-medical-grid{inset:0;background-size:23px 23px;opacity:.26}
-.cv-body-glow{width:280px;height:300px;background:#13d8e655;filter:blur(55px)}
-.cv-human-visual .cv-anatomy-render{height:112%;width:100%;max-width:390px;object-fit:contain;position:relative;z-index:2;mix-blend-mode:screen;filter:drop-shadow(0 0 24px #4bdde8aa) drop-shadow(0 24px 35px #0008);animation:cvAnatomyFloat 8s ease-in-out infinite;transform-origin:50% 55%}
-@keyframes cvAnatomyFloat{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-10px) rotateY(5deg)}}
-.cv-organ-label{padding:6px 9px;border:1px solid #75f0e84a;border-radius:30px;background:#062438a8;backdrop-filter:blur(8px);font-size:8px;box-shadow:0 0 20px #27d9d322}
-.cv-label-brain{top:10%;right:4%}.cv-label-heart{top:48%;right:-3%}.cv-label-lungs{top:36%;left:-2%}.cv-label-gut{bottom:10%;right:7%}
-.cv-hero-stats{gap:10px}
-.cv-progress-mini,.cv-stat-tile{background:linear-gradient(145deg,#12374bdc,#0a2035eF);border:1px solid #67dce33d;box-shadow:0 16px 35px #0005;backdrop-filter:blur(14px)}
-.cv-ring{box-shadow:0 0 22px #45e5d633}
-.cv-feature-row{gap:14px;margin:18px 0}
-.cv-feature-card{min-height:185px;border:1px solid #69e9e33d;border-radius:20px;box-shadow:0 20px 44px #0006;isolation:isolate;transform:translateZ(0)}
-.cv-feature-card:before{content:"";position:absolute;inset:0;z-index:0;opacity:.24;background:linear-gradient(135deg,#ffffff38,transparent 45%,#050d1b88);pointer-events:none}
-.cv-feature-card:after{content:"";position:absolute;inset:auto -15% -60% 25%;height:150px;border-radius:50%;background:#5ae7e955;filter:blur(36px);z-index:0}
-.cv-human-card{background:radial-gradient(circle at 80% 20%,#6d61d7,#18265a 50%,#081b34)}
-.cv-ecg-card{background:radial-gradient(circle at 80% 20%,#0d9da4,#0b3c54 55%,#071d30)}
-.cv-drug-card{background:radial-gradient(circle at 80% 20%,#c47a37,#633c32 55%,#241d2d)}
-.cv-games-card{background:radial-gradient(circle at 80% 20%,#2d8cc8,#124c76 55%,#071f3c)}
-.cv-feature-art{font-size:clamp(54px,5vw,82px);right:15px;bottom:14px;filter:drop-shadow(0 14px 20px #0009);transform:rotate(-9deg);opacity:.92}
-.cv-ecg-art{font-size:84px}
-.cv-dashboard-grid{gap:14px}
-.cv-dash-panel{background:linear-gradient(145deg,#102b40,#091d2e)!important;border:1px solid #2b5369!important;border-radius:19px;box-shadow:0 18px 45px #0005!important;color:#e9f8ff!important}
-.cv-panel-heading h2{color:#effaff!important}.cv-panel-heading small{color:#9db9c9!important}
-.cv-panel-heading>button{color:#6fe7e1!important}
-.cv-course-mini{background:linear-gradient(145deg,#17394d,#0b2235)!important;border-color:#315a70!important;color:#f2fbff!important}
-.cv-course-mini img{height:112px;filter:saturate(1.2) contrast(1.08)}
-.cv-course-mini b{color:#f0fbff!important}.cv-course-mini small{color:#a5bfcc!important}.cv-course-mini em{color:#6ee9df!important}
-.cv-games-mini-grid button{background:#102d43!important;border-color:#31576b!important;color:#f0fbff!important}
-.cv-games-mini-grid button span{background:linear-gradient(145deg,#1a5063,#122b4b)!important;box-shadow:inset 0 1px #ffffff22;color:#8af4eb}
-.cv-journey-content ul{color:#c7dce6!important}.cv-journey-ring{color:#75eee3!important;border-color:#50d9cf!important;border-right-color:#526b9c!important}
-.cv-knowledge-tabs button{background:#15384c!important;border-color:#31576b!important;color:#d7f6f5!important}
-.cv-knowledge-images button{background:#0e3349!important}
-.cv-premium-panel{background:radial-gradient(circle at 90% 20%,#8150bd,#34205e 55%,#101c3b)!important}
-.cv-home-footer{color:#7798ac}
-.cv-post,.cv-community{background:linear-gradient(145deg,#102b40,#081c2d)!important;border-color:#2a5268!important;color:#eaf8ff!important}
-.cv-post h3,.cv-community h2{color:#f2fbff!important}.cv-post p,.cv-community p{color:#b6ccd8!important}
-@media(max-width:1100px){.cv-dashboard-hero{grid-template-columns:minmax(0,1fr) minmax(240px,.9fr)!important}.cv-hero-stats{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr))}.cv-progress-mini{grid-column:span 1;grid-template-columns:1fr;text-align:center}.cv-ring{margin:0 auto;grid-row:auto}}
-@media(max-width:700px){.cv-dashboard-hero{margin:0 -12px 12px!important;padding:22px 15px 16px!important;border-radius:0 0 20px 20px;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(125px,.72fr)!important;gap:8px!important}.cv-hero-copy{grid-column:1/-1}.cv-hero-copy h1{font-size:clamp(30px,8vw,40px)!important}.cv-human-visual{height:235px!important;grid-column:1/-1!important;grid-row:2!important;max-width:330px;margin:auto}.cv-human-visual .cv-anatomy-render{height:110%;width:100%}.cv-hero-stats{grid-column:1/-1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.cv-progress-mini{grid-column:span 2!important;display:grid!important;grid-template-columns:48px 1fr!important;text-align:left}.cv-ring{margin:0!important;grid-row:span 2!important}.cv-feature-card{min-height:150px!important}.cv-feature-art{font-size:48px!important}.cv-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cv-dash-panel{padding:11px!important}}
-@media(max-width:420px){.cv-dashboard-hero{grid-template-columns:1fr!important}.cv-hero-copy{grid-column:1!important}.cv-human-visual{grid-row:auto!important;height:220px!important}.cv-dashboard-grid{grid-template-columns:1fr!important}}
-@media(prefers-reduced-motion:reduce){.cv-human-visual .cv-anatomy-render{animation:none!important}}
-
-</style>
+ window.cvPrintAdminSummary=function(){const el=document.getElementById('page-dashboard');if(!el)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style>
 </head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'</body></html>');w.document.close();w.focus();w.print()};
 // Real mobile navigation drawer: this code belongs to the live page, not the print template.
 function cvSetDrawer(open){
