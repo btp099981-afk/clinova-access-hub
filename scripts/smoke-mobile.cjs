@@ -39,6 +39,17 @@ const { chromium } = require('playwright');
     await page.locator('#cvNotifyOverlay [data-close]').click();
     await page.locator('#cvNotifyOverlay').waitFor({ state: 'detached' });
 
+    // Desktop/tablet profile menu remains functional and updates navigation.
+    await page.locator('#userChip').click();
+    await page.locator('#cvProfileMenu:not([hidden])').waitFor({ state: 'visible' });
+    const profileText = await page.locator('#cvProfileMenu').innerText();
+    if (!profileText.includes('My learning progress') || !profileText.includes('My purchases')) {
+      throw new Error('Account profile menu is missing expected actions.');
+    }
+    await page.locator('#cvProfileMenu [role="menuitem"]').filter({ hasText: 'My learning progress' }).click();
+    await page.locator('#page-dashboard.page.active').waitFor({ state: 'visible' });
+    await page.locator('#cvProfileMenu[hidden]').waitFor({ state: 'attached' });
+
     // Theme toggle changes the actual document theme.
     const themeBefore = await page.locator('html').getAttribute('data-theme');
     await page.locator('.cv-theme-toggle').click();
