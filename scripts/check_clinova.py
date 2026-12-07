@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Static safety checks for the Clinova single-page site.
+
+This deliberately uses Python's HTMLParser raw-text handling so a literal
+</script> accidentally inserted inside an inline JavaScript string is caught
+when the extracted script is syntax-checked by Node.
+"""
+from html.parser import HTMLParser
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+SITE = Path("index.html")
+
+class SiteParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.scripts = []
+        self.current_script = None
+        self.ids = []
+        self.tags = []
+        self.title = False
+        self.viewport = False
+        self.body = False
+        self.body_closed = False
+        self.unclosed_scripts = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append(tag)
+        if tag == "script":
+            if self.current_script is not None:
+                self.unclosed_scripts += 1
+            self.current_script = {"src": attrs.get("src"), "parts": []}
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        if tag == "meta" and attrs.get("name", "").lower() == "viewport":
+            self.viewport = True
+        if tag == "body":
+            self.body = True
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        if self.current_script is not None:
+            self.current_script["parts"].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.current_script is not None:
+            self.scripts.append(self.current_script)
+            self.current_script = None
+        elif tag == "title":
+            self.title = True
+        elif tag == "body":
+            self.body_closed = True
+
+def fail(message):
+    print("FAIL:", message)
+    sys.exit(1)
+
+if not SITE.exists():
+    fail("index.html is missing")
+
+source = SITE.read_text(encoding="utf-8")
+parser = SiteParser()
+parser.feed(source)
+parser.close()
+
+if parser.current_script is not None:
+    parser.unclosed_scripts += 1
+if parser.unclosed_scripts:
+    fail(f"{parser.unclosed_scripts} inline script element(s) were not closed correctly")
+if not parser.viewport:
+    fail("responsive viewport meta tag is missing")
+if not parser.body or not parser.body_closed:
+    fail("body element is missing or not closed")
+if len(parser.scripts) == 0:
+    fail("no script elements were found")
+
+inline_count = 0
+for index, item in enumerate(parser.scripts, 1):
+    if item["src"]:
+        continue
+    code = "".join(item["parts"])
+    if not code.strip():
+        continue
+    inline_count += 1
+    with tempfile.NamedTemporaryFile("w", suffix=f"-script-{index}.js", encoding="utf-8") as tmp:
+        tmp.write(code)
+        tmp.flush()
+        check = subprocess.run(
+            ["node", "--check", tmp.name],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+    if check.returncode:
+        print(check.stdout)
+        fail(f"inline JavaScript block #{index} has a syntax error")
+
+# Detect the exact family of failure seen previously: JavaScript tail text
+# rendered into the document after a prematurely terminated script element.
+leak_markers = (
+    "w.document.close();w.focus();w.print()}; function enhance()",
+    "document.querySelectorAll('#page-dashboard .table-wrap')",
+    "Administration data ·",
+)
+for marker in leak_markers:
+    if marker in source and marker not in "".join(
+        "".join(x["parts"]) for x in parser.scripts
+    ):
+        fail(f"possible leaked JavaScript text outside script elements: {marker[:45]}")
+
+print(
+    f"PASS: index.html parsed; {len(parser.scripts)} script elements, "
+    f"{inline_count} inline JavaScript blocks syntax-checked; "
+    "responsive viewport and body structure present."
+)
