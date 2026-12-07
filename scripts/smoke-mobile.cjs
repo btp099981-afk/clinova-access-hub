@@ -39,7 +39,16 @@ const { chromium } = require('playwright');
     await page.locator('#cvNotifyOverlay [data-close]').click();
     await page.locator('#cvNotifyOverlay').waitFor({ state: 'detached' });
 
-    // Desktop/tablet profile menu remains functional and updates navigation.
+    // Mobile account entry opens the sign-in modal from the drawer.
+    await page.locator('#cvMenuToggle').click();
+    await page.locator('#cvSidebar.open').waitFor({ state: 'visible' });
+    await page.locator('#cvMobileAccount').click();
+    await page.locator('#authModal:not(.hidden)').waitFor({ state: 'visible' });
+    await page.locator('#authModal .page-title button').click();
+    await page.locator('#authModal.hidden').waitFor({ state: 'attached' });
+
+    // The profile dropdown is intentionally hidden on phones; verify it at desktop width.
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator('#userChip').click();
     await page.locator('#cvProfileMenu:not([hidden])').waitFor({ state: 'visible' });
     const profileText = await page.locator('#cvProfileMenu').innerText();
@@ -49,6 +58,7 @@ const { chromium } = require('playwright');
     await page.locator('#cvProfileMenu [role="menuitem"]').filter({ hasText: 'My learning progress' }).click();
     await page.locator('#page-dashboard.page.active').waitFor({ state: 'visible' });
     await page.locator('#cvProfileMenu[hidden]').waitFor({ state: 'attached' });
+    await page.setViewportSize({ width: 390, height: 844 });
 
     // Theme toggle changes the actual document theme.
     const themeBefore = await page.locator('html').getAttribute('data-theme');
