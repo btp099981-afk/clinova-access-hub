@@ -450,6 +450,20 @@ button:active,.btn:active,.navitem:active{transform:scale(.985);filter:brightnes
 .cv-notify-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .cv-notify-actions button{border:0;border-radius:10px;background:linear-gradient(90deg,#604bff,#4038cd);color:#fff;padding:9px 12px;font-size:11px;font-weight:850}
 @media(max-width:700px){.cv-mobile-account{display:flex!important}.cv-notify-overlay{padding:74px 10px 10px;justify-content:center}.cv-notify-panel{max-height:78vh}.cv-drawer-search{margin-top:5px}}
+</style><style id="clinova-profile-menu-css">
+.cv-profile-wrap{position:relative;display:flex;align-items:center}
+button.cv-user-profile{appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+button.cv-user-profile:focus-visible{outline:2px solid #74e5df;outline-offset:5px;border-radius:14px}
+.cv-profile-menu{position:absolute;right:0;top:calc(100% + 13px);z-index:10030;width:min(290px,calc(100vw - 24px));padding:9px;border:1px solid #3c5c91;border-radius:16px;background:linear-gradient(160deg,#10264f,#071735);box-shadow:0 22px 60px #0009;color:#f4f8ff}
+.cv-profile-menu[hidden]{display:none!important}
+.cv-profile-menu-head{padding:11px 12px 13px;border-bottom:1px solid #2b4775;margin-bottom:7px;overflow-wrap:anywhere}
+.cv-profile-menu-head b,.cv-profile-menu-head small{display:block}
+.cv-profile-menu-head b{font-size:13px;color:#fff}
+.cv-profile-menu-head small{font-size:10px;color:#a8c2e4;margin-top:4px}
+.cv-profile-menu>button{width:100%;display:block;text-align:left;border:0;border-radius:10px;background:transparent;color:#dceaff;padding:11px 12px;font-size:12px;font-weight:750}
+.cv-profile-menu>button:hover,.cv-profile-menu>button:focus-visible{background:#203e70;color:#fff;outline:none}
+.cv-profile-menu>button.cv-profile-signout{margin-top:6px;border-top:1px solid #2b4775;border-radius:0 0 10px 10px;color:#82e7dc}
+@media(max-width:700px){.cv-profile-wrap{display:none!important}}
 </style></head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
@@ -459,7 +473,7 @@ button:active,.btn:active,.navitem:active{transform:scale(.985);filter:brightnes
 <div class="top-actions cv-ref-actions">
 <button class="cv-icon-btn cv-notification" type="button" aria-label="Notifications" onclick="cvOpenNotifications()" title="Recent updates">&#128276;<i id="cvNotificationCount" hidden>0</i></button>
 <button class="cv-icon-btn cv-theme-toggle" type="button" aria-label="Toggle dark mode" onclick="clinovaSetTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')" title="Toggle appearance">☾</button>
-<div class="user-chip cv-user-profile" id="userChip"><span class="avatar" id="userAvatar">G</span><span><b id="userLabel">Guest</b><small>Student</small></span><span class="cv-profile-caret">⌄</span></div>
+<div class="cv-profile-wrap" id="cvProfileWrap"><button class="user-chip cv-user-profile" id="userChip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="cvProfileMenu" onclick="cvToggleProfileMenu()"><span class="avatar" id="userAvatar">G</span><span><b id="userLabel">Guest</b><small id="userRoleLabel">Student</small></span><span class="cv-profile-caret">⌄</span></button><div class="cv-profile-menu" id="cvProfileMenu" role="menu" hidden><div class="cv-profile-menu-head"><b id="cvProfileMenuName">Guest</b><small id="cvProfileMenuEmail">Sign in to sync your learning</small></div><button type="button" role="menuitem" onclick="cvProfileAction('progress')">My learning progress</button><button type="button" role="menuitem" onclick="cvProfileAction('purchases')">My purchases</button><button type="button" role="menuitem" onclick="cvProfileAction('account')">Account & sign in</button><button type="button" role="menuitem" class="cv-profile-signout" id="cvProfileSignout" onclick="cvProfileAction('signout')">Sign in</button></div></div>
 <label class="sr-only" for="themeSelect">Appearance</label><select class="top-btn theme-select cv-hidden-theme" id="themeSelect" aria-label="Choose appearance" title="Appearance" onchange="clinovaSetTheme(this.value)"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
 <div class="font-tools cv-hidden-tools" aria-label="Reading text size"><button class="top-btn font-btn" type="button" onclick="clinovaFont(-1)">A−</button><button class="top-btn font-btn" type="button" onclick="clinovaFont(1)">A+</button></div>
 <button class="top-btn cv-lang-btn" onclick="toggleLang()" id="langBtn">العربية</button><button class="top-btn cv-account-btn" id="accountBtn" onclick="openAuth()">Sign in</button>
@@ -1102,6 +1116,37 @@ function cvSetDrawer(open){
 window.cvToggleDrawer=function(){const sidebar=document.getElementById('cvSidebar');cvSetDrawer(!sidebar?.classList.contains('open'))};
 window.cvCloseDrawer=function(){cvSetDrawer(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cvSetDrawer(false)});
+
+// Account menu: the profile control is now an actual keyboard- and touch-operable menu.
+window.cvToggleProfileMenu=function(force){
+ const menu=document.getElementById('cvProfileMenu'),button=document.getElementById('userChip');
+ if(!menu||!button)return;
+ const open=typeof force==='boolean'?force:menu.hidden;
+ menu.hidden=!open;button.setAttribute('aria-expanded',String(open));
+};
+window.cvProfileAction=function(action){
+ window.cvToggleProfileMenu(false);
+ if(action==='progress'){go('dashboard');return}
+ if(action==='purchases'){go('discover');return}
+ if(action==='signout'){if(currentUser)signOut();else openAuth();return}
+ if(action==='account'){if(currentUser)go('dashboard');else openAuth()}
+};
+document.addEventListener('click',function(e){
+ const wrap=document.getElementById('cvProfileWrap');
+ if(wrap&&!wrap.contains(e.target))window.cvToggleProfileMenu(false);
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape')window.cvToggleProfileMenu(false);
+});
+window.cvRefreshProfileMenu=function(){
+ const name=currentUser?.user_metadata?.full_name||currentUser?.email?.split('@')[0]||'Guest';
+ const email=currentUser?.email||'Sign in to sync your learning';
+ const role=currentRole==='admin'?'Administrator':currentRole==='teacher'?'Instructor':'Student';
+ const n=document.getElementById('cvProfileMenuName'),em=document.getElementById('cvProfileMenuEmail'),rl=document.getElementById('userRoleLabel'),so=document.getElementById('cvProfileSignout');
+ if(n)n.textContent=name;if(em)em.textContent=email;if(rl)rl.textContent=role;
+ if(so)so.textContent=currentUser?'Sign out':'Sign in';
+};
+
 // Functional global search: route to the knowledge library and execute its real Supabase search.
 window.cvRunGlobalSearch=function(){
  const q=(document.getElementById('cvGlobalSearch')?.value||document.getElementById('cvDrawerSearch')?.value||'').trim();
