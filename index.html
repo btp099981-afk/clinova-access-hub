@@ -912,6 +912,8 @@ $('cvSoundMute')?.addEventListener('click',()=>{effectsEnabled=!effectsEnabled;$
 $('cvSoundMode')?.addEventListener('click',()=>{mode=1-mode;$('cvSoundMode').textContent='النمط: '+(mode?'Arcade':'تركيز');if(musicEnabled)startMusic()});
 }
 soundControls();
+window.cv40PlaySfx=function(freq=600){beep(freq,.12,'triangle')};
+window.cvPlayCelebration=()=>{if(effectsEnabled)[523.25,659.25,783.99,1046.5].forEach((n,i)=>setTimeout(()=>beep(n,.28,'triangle'),i*110))};
 window.cv40StartBlood=function(){
 window.cv40StopBlood();const panel=$('cv40Runner'),canvas=$('cv40BloodCanvas');if(!panel||!canvas)return;panel.classList.add('active');$('cv40GameOver').classList.remove('show');ctx=canvas.getContext('2d');game={stage:1,lane:1,target:1,elapsed:0,time:30,o2:0,score:0,combo:1,lives:3,obstacles:[],tokens:[],powerups:[],particles:[],speed:1,shield:0,jump:0,slide:0,invuln:0,spawn:0,tokenSpawn:0,powerSpawn:7,over:false};last=0;startMusic();beep(620,.16,'triangle');raf=requestAnimationFrame(tick);
 };
@@ -1737,6 +1739,6 @@ const root=document.getElementById('cvMedicalLibrary');if(root){const input=docu
 let ctx=null,timer=null,on=false,effects=true,mode=0,step=0;function audio(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;if(!ctx)ctx=new A();if(ctx.state==='suspended')ctx.resume();return ctx}function tone(freq,duration=.25,wave='sine',gain=.025){const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=wave;o.frequency.value=freq;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(gain,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration+.03)}
 function stop(){if(timer)clearInterval(timer);timer=null;on=false;const b=document.getElementById('cvSoundToggle');if(b)b.textContent='▶ Play study ambience'}function play(){audio();if(!ctx)return;on=true;document.getElementById('cvSoundToggle').textContent='Ⅱ Pause ambience';const notes=mode?[261.63,329.63,392,523.25,392,329.63,293.66,392]:[220,261.63,329.63,392,329.63,293.66,261.63,196];timer=setInterval(()=>{if(on){tone(notes[step%notes.length],mode?.24:.52,'sine',mode?.023:.016);if(step%4===0)tone(notes[(step+2)%notes.length]/2,.55,'triangle',.008);step++}},mode?300:650)}
 window.cvPlayCelebration=()=>{if(effects)[523.25,659.25,783.99,1046.5].forEach((n,i)=>setTimeout(()=>tone(n,.32,'triangle',.045),i*115))};
-document.getElementById('cvSoundToggle')?.addEventListener('click',()=>on?stop():play());document.getElementById('cvSoundMode')?.addEventListener('click',()=>{mode=1-mode;document.getElementById('cvSoundMode').textContent='Mode: '+(mode?'Arcade':'Focus');if(on){stop();play()}});document.getElementById('cvSoundMute')?.addEventListener('click',()=>{effects=!effects;document.getElementById('cvSoundMute').textContent='Sound effects: '+(effects?'On':'Off')});window.addEventListener('pagehide',stop);
+window.addEventListener('pagehide',stop);
 })();
 </script></body></html>
