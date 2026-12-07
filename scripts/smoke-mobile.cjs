@@ -84,7 +84,7 @@ const { chromium } = require('playwright');
       throw new Error('Unexpected horizontal overflow on 390px viewport: ' + overflow + 'px');
     }
     // PWA metadata and offline shell registration must be available on mobile.
-    await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()), null, { timeout: 12000 });
+    await page.waitForFunction(() => !!window.cvOfflineReady || !!window.cvOfflineError, null, { timeout: 12000 });
     const pwa = await page.evaluate(async () => {
       const link = document.querySelector('link[rel="manifest"]');
       const response = await fetch('./manifest.webmanifest');
@@ -96,14 +96,16 @@ const { chromium } = require('playwright');
         appName: manifest?.short_name,
         standalone: manifest?.display === 'standalone',
         serviceWorkerRegistered: !!registration,
-        serviceWorkerScope: registration?.scope || null
+        serviceWorkerScope: registration?.scope || null,
+        serviceWorkerError: window.cvOfflineError || null,
+        serviceWorkerReady: !!window.cvOfflineReady
       };
     });
     if (!pwa.manifestLinked || !pwa.manifestOK || pwa.appName !== 'Clinova' || !pwa.standalone) {
       throw new Error('PWA manifest failed validation: ' + JSON.stringify(pwa));
     }
-    if (!pwa.serviceWorkerRegistered) {
-      throw new Error('Clinova offline service worker was not registered.');
+    if (!pwa.serviceWorkerRegistered || !pwa.serviceWorkerReady) {
+      throw new Error('Clinova offline service worker was not ready: ' + JSON.stringify(pwa));
     }
 
     if (pageErrors.length) {
