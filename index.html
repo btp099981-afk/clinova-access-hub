@@ -1511,5 +1511,5 @@ async function cvInstallClinova(){
  if(cvDeferredInstallPrompt){cvDeferredInstallPrompt.prompt();const choice=await cvDeferredInstallPrompt.userChoice;cvDeferredInstallPrompt=null;if(cvInstallButton)cvInstallButton.hidden=true;if(choice?.outcome==="accepted")toast("Clinova installation started.");return}
  alert("To install Clinova: open your browser menu, then choose ‘Install app’ or ‘Add to Home screen’. On some browsers, this option appears after visiting the site.");
 }
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(e=>console.warn("Clinova offline shell unavailable:",e.message)))}
+async function cvRegisterOfflineShell(){if(!("serviceWorker" in navigator)){window.cvOfflineError="Service workers are not supported in this browser.";return}try{const registration=await navigator.serviceWorker.register("./sw.js",{scope:"./"});await navigator.serviceWorker.ready;window.cvOfflineReady=!!registration.active||!!registration.waiting||!!registration.installing}catch(e){window.cvOfflineError=e.message||String(e);console.warn("Clinova offline shell unavailable:",window.cvOfflineError)}}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",cvRegisterOfflineShell,{once:true})}else{cvRegisterOfflineShell()}
 </script></body></html>
