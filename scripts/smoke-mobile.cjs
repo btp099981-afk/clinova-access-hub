@@ -84,6 +84,7 @@ const { chromium } = require('playwright');
       throw new Error('Unexpected horizontal overflow on 390px viewport: ' + overflow + 'px');
     }
     // PWA metadata and offline shell registration must be available on mobile.
+    await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()), null, { timeout: 12000 });
     const pwa = await page.evaluate(async () => {
       const link = document.querySelector('link[rel="manifest"]');
       const response = await fetch('./manifest.webmanifest');
