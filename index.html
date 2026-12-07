@@ -1050,10 +1050,68 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
  window.addEventListener('resize',function(){if(window.innerWidth>700)toggle(false)});
 })();
+</script><script id="clinova-runtime-guard">
+(function(){
+ if(window.__clinovaRuntimeGuardInstalled)return;
+ window.__clinovaRuntimeGuardInstalled=true;
+ window.addEventListener('error',function(e){console.error('Clinova runtime error:',e.message,e.filename,e.lineno)});
+ window.addEventListener('unhandledrejection',function(e){console.error('Clinova async error:',e.reason)});
+ const original=history.pushState.bind(history);
+ history.pushState=function(){
+  try{return original.apply(history,arguments)}
+  catch(error){console.warn('Clinova navigation history unavailable:',error);return null}
+ };
+})();
 </script></body></html>');w.document.close();w.focus();w.print()};
- function enhance(){document.querySelectorAll('#page-dashboard .table-wrap').forEach((w,i)=>{const t=w.querySelector('table');if(!t||w.classList.contains('cv-export-wrap'))return;w.classList.add('cv-export-wrap','cv-admin-table-wrap');t.dataset.exportName='clinova-admin-'+(i+1);const row=document.createElement('div');row.className='cv-export-row';const cap=document.createElement('small');cap.textContent='Administration data · '+t.querySelectorAll('tbody tr').length+' visible record(s)';const b=document.createElement('button');b.type='button';b.className='btn light small';b.textContent='Export CSV ↓';b.onclick=()=>cvExportTable(b);row.append(cap,b);w.parentNode.insertBefore(row,w)});const s=document.getElementById('cvExportStatus');if(s)s.innerHTML='<small>'+document.querySelectorAll('#page-dashboard table').length+' table(s) currently loaded. Each table has its own CSV export button.</small>'}
- const d=document.getElementById('page-dashboard');if(d){new MutationObserver(enhance).observe(d,{childList:true,subtree:true});enhance()}
- const title=document.querySelector('#page-dashboard .page-title');if(title&&!document.getElementById('cvAdminQuickHelp')){const n=document.createElement('div');n.id='cvAdminQuickHelp';n.className='notice';n.innerHTML='<strong>Admin workflow:</strong> Review payments → verify subscriptions → manage users and discounts → publish learning content → export loaded reports. Use the admin section bar below to jump to each area.';title.after(n)}
+ let cvAdminEnhanceObserver=null,cvAdminEnhanceQueued=false,cvAdminEnhancing=false;
+function enhance(){
+ if(cvAdminEnhancing)return;
+ cvAdminEnhancing=true;
+ if(cvAdminEnhanceObserver)cvAdminEnhanceObserver.disconnect();
+ try{
+  const d=document.getElementById('page-dashboard');
+  if(!d)return;
+  d.querySelectorAll('.table-wrap').forEach((w,i)=>{
+   const t=w.querySelector('table');
+   if(!t||w.classList.contains('cv-export-wrap'))return;
+   w.classList.add('cv-export-wrap','cv-admin-table-wrap');
+   t.dataset.exportName='clinova-admin-'+(i+1);
+   const row=document.createElement('div');row.className='cv-export-row';
+   const cap=document.createElement('small');
+   cap.textContent='Administration data · '+t.querySelectorAll('tbody tr').length+' visible record(s)';
+   const b=document.createElement('button');b.type='button';b.className='btn light small';
+   b.textContent='Export CSV ↓';b.addEventListener('click',()=>cvExportTable(b),{once:false});
+   row.append(cap,b);w.parentNode.insertBefore(row,w);
+  });
+  const status=document.getElementById('cvExportStatus');
+  if(status){
+   const message=d.querySelectorAll('table').length+' table(s) currently loaded. Each table has its own CSV export button.';
+   if(status.textContent!==message)status.textContent=message;
+  }
+  const title=d.querySelector('.page-title');
+  if(title&&!document.getElementById('cvAdminQuickHelp')){
+   const n=document.createElement('div');n.id='cvAdminQuickHelp';n.className='notice';
+   n.textContent='Admin workflow: Review payments → verify subscriptions → manage users and discounts → publish learning content → export loaded reports. Use the admin section bar below to jump to each area.';
+   title.after(n);
+  }
+ }catch(error){console.error('Clinova admin enhancement failed:',error)}
+ finally{
+  cvAdminEnhancing=false;
+  if(cvAdminEnhanceObserver&&dSafeDashboard())cvAdminEnhanceObserver.observe(dSafeDashboard(),{childList:true,subtree:true});
+ }
+}
+function dSafeDashboard(){return document.getElementById('page-dashboard')}
+function scheduleAdminEnhance(){
+ if(cvAdminEnhanceQueued)return;
+ cvAdminEnhanceQueued=true;
+ requestAnimationFrame(()=>{cvAdminEnhanceQueued=false;enhance()});
+}
+const cvAdminDashboard=dSafeDashboard();
+if(cvAdminDashboard){
+ cvAdminEnhanceObserver=new MutationObserver(()=>scheduleAdminEnhance());
+ cvAdminEnhanceObserver.observe(cvAdminDashboard,{childList:true,subtree:true});
+ enhance();
+}
 })();
 </script>
 </body></html>
