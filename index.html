@@ -406,6 +406,30 @@ button:active,.btn:active,.navitem:active{transform:scale(.985);filter:brightnes
 .navitem,.btn,.top-btn,.feature,.tile{transition:background-color .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease,transform .12s ease}
 @media(max-width:700px){body{font-size:14px}.page-title h1{font-size:23px}.panel h3{font-size:15px}.navitem{font-size:14px!important;font-weight:650!important}}
 :lang(ar),[dir="rtl"]{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+</style><style id="clinova-mobile-menu-game-contrast">
+/* Mobile drawer and readable PlayLab cards */
+@media(max-width:700px){
+ .cv-ref-sidebar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(300px,88vw)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:150!important;display:flex!important;flex-direction:column!important;transform:translateX(-110%)!important;transition:transform .22s ease!important;background:linear-gradient(180deg,#071b3b,#0b2850)!important;border-right:1px solid #42618f!important}
+ .cv-ref-sidebar.open{transform:translateX(0)!important}
+ .cv-ref-sidebar .navitem{width:100%!important;min-height:46px!important;flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;color:#e8f3ff!important;font-size:14px!important}
+ .cv-ref-sidebar .navitem.active{background:#23477b!important;color:#fff!important}
+ .cv-drawer-backdrop{display:none!important;position:fixed!important;inset:0!important;z-index:140!important;background:#020817bb!important;border:0!important}
+ .cv-drawer-backdrop.show{display:block!important}
+}
+#page-playlab .pl-card{background:linear-gradient(155deg,#102b55,#0a1c3b)!important;border:1px solid #42618a!important;color:#f4f8ff!important;box-shadow:0 12px 30px #0005!important}
+#page-playlab .pl-card h3{color:#ffffff!important;font-size:clamp(16px,2vw,20px)!important;font-weight:800!important;line-height:1.35!important}
+#page-playlab .pl-card p{color:#d2e2f5!important;font-size:14px!important;line-height:1.65!important;min-height:0!important}
+#page-playlab .pl-meta{color:#b7cbe3!important;font-size:12px!important}
+#page-playlab .pl-card .btn.light{background:#263f6b!important;color:#fff!important;border:1px solid #7593c4!important}
+#page-playlab .pl-art{font-size:64px!important}
+#page-playlab .pl-tag{font-size:10px!important}
+@media(max-width:650px){
+ #page-playlab .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #page-playlab .pl-card-body{padding:13px!important}
+ #page-playlab .pl-card h3{font-size:16px!important}
+ #page-playlab .pl-card p{font-size:12px!important;line-height:1.55!important}
+ #page-playlab .pl-card .btn{font-size:13px!important;white-space:normal!important}
+}
 </style></head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
@@ -1032,25 +1056,22 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
  function download(name,data){const blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
  window.cvExportTable=function(btn){const w=btn.closest('.cv-export-wrap'),t=w?.querySelector('table');if(t)download((t.dataset.exportName||'clinova-admin-table')+'.csv',csv(t))};
  window.cvExportAllTables=function(){const ts=[...document.querySelectorAll('#page-dashboard table')];if(!ts.length){alert('No administration tables are loaded. Refresh the sections first.');return}ts.forEach((t,i)=>download((t.dataset.exportName||'clinova-admin-'+(i+1))+'.csv',csv(t)));const s=document.getElementById('cvExportStatus');if(s)s.innerHTML='<small>Exported '+ts.length+' loaded table(s). Your browser may ask permission for multiple downloads.</small>'};
- window.cvPrintAdminSummary=function(){const el=document.getElementById('page-dashboard');if(!el)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'<script id="clinova-adaptive-navigation">
-(function(){
- function sidebar(){return document.getElementById('cvSidebar')}
- function backdrop(){return document.getElementById('cvDrawerBackdrop')}
- function toggle(open){
-  var s=sidebar(),b=backdrop(),t=document.getElementById('cvMenuToggle');
-  if(!s)return;
-  var show=typeof open==='boolean'?open:!s.classList.contains('open');
-  s.classList.toggle('open',show);
-  if(b)b.classList.toggle('show',show);
-  if(t){t.setAttribute('aria-expanded',String(show));t.setAttribute('aria-label',show?'Close navigation menu':'Open navigation menu')}
-  document.body.style.overflow=show?'hidden':'';
- }
- window.cvToggleDrawer=function(){toggle()};
- window.cvCloseDrawer=function(){toggle(false)};
- document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
- window.addEventListener('resize',function(){if(window.innerWidth>700)toggle(false)});
-})();
-</script></body></html>');w.document.close();w.focus();w.print()};
+ window.cvPrintAdminSummary=function(){const el=document.getElementById('page-dashboard');if(!el)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'</body></html>');w.document.close();w.focus();w.print()};
+// Real mobile navigation drawer: this code belongs to the live page, not the print template.
+function cvSetDrawer(open){
+ const sidebar=document.getElementById('cvSidebar');
+ const backdrop=document.getElementById('cvDrawerBackdrop');
+ const toggle=document.getElementById('cvMenuToggle');
+ if(!sidebar)return;
+ const show=!!open;
+ sidebar.classList.toggle('open',show);
+ if(backdrop)backdrop.classList.toggle('show',show);
+ if(toggle){toggle.setAttribute('aria-expanded',String(show));toggle.setAttribute('aria-label',show?'Close navigation menu':'Open navigation menu')}
+ document.body.style.overflow=show?'hidden':'';
+}
+window.cvToggleDrawer=function(){const sidebar=document.getElementById('cvSidebar');cvSetDrawer(!sidebar?.classList.contains('open'))};
+window.cvCloseDrawer=function(){cvSetDrawer(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cvSetDrawer(false)});
  function enhance(){
   const d=document.getElementById('page-dashboard');
   if(!d)return;
