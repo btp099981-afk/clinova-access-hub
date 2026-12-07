@@ -14,22 +14,58 @@ const { chromium } = require('playwright');
   try {
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
     await page.locator('#cvMenuToggle').waitFor({ state: 'visible' });
+
+    // Drawer, mobile account access, and in-drawer search.
     await page.locator('#cvMenuToggle').click();
     await page.locator('#cvSidebar.open').waitFor({ state: 'visible' });
+    await page.locator('#cvDrawerSearch').waitFor({ state: 'visible' });
+    await page.locator('#cvMobileAccount').waitFor({ state: 'visible' });
+    await page.locator('#cvDrawerSearch').fill('cardiology');
+    await page.locator('#cvDrawerSearch').press('Enter');
+    await page.locator('#page-explore.page.active').waitFor({ state: 'visible' });
+    await page.waitForFunction(
+      () => document.getElementById('cxSearch')?.value === 'cardiology',
+      { timeout: 7000 }
+    );
+    await page.locator('#cvSidebar:not(.open)').waitFor({ state: 'visible' });
 
+    // The notification bell must open a real, accessible updates panel.
+    await page.locator('.cv-notification').click();
+    await page.locator('#cvNotifyOverlay').waitFor({ state: 'visible' });
+    const notifyText = await page.locator('#cvNotifyOverlay').innerText();
+    if (!notifyText.includes('Sign in to view') && !notifyText.includes('Recent updates')) {
+      throw new Error('Notification panel did not render expected content.');
+    }
+    await page.locator('#cvNotifyOverlay [data-close]').click();
+    await page.locator('#cvNotifyOverlay').waitFor({ state: 'detached' });
+
+    // Theme toggle changes the actual document theme.
+    const themeBefore = await page.locator('html').getAttribute('data-theme');
+    await page.locator('.cv-theme-toggle').click();
+    const themeAfter = await page.locator('html').getAttribute('data-theme');
+    if (themeBefore === themeAfter) {
+      throw new Error('Theme toggle did not change the page appearance.');
+    }
+
+    // Navigate to PlayLab and verify readable card headings.
+    await page.locator('#cvMenuToggle').click();
     await page.locator('#cvSidebar .navitem[data-page="playlab"]').click();
     await page.locator('#page-playlab.page.active').waitFor({ state: 'visible' });
     await page.locator('#cvSidebar:not(.open)').waitFor({ state: 'visible' });
-
     const headingColor = await page.locator('#page-playlab .pl-card h3').first()
       .evaluate(el => getComputedStyle(el).color);
     if (headingColor !== 'rgb(255, 255, 255)') {
       throw new Error('PlayLab card heading contrast is not the expected white: ' + headingColor);
     }
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 3) {
+      throw new Error('Unexpected horizontal overflow on 390px viewport: ' + overflow + 'px');
+    }
     if (pageErrors.length) {
       throw new Error('Uncaught browser errors: ' + pageErrors.join(' | '));
     }
-    console.log('PASS: mobile menu opens, navigation changes page, drawer closes, PlayLab headings remain readable, no uncaught JS errors.');
+    console.log('PASS: mobile drawer, account access, global search routing, notifications, theme toggle, PlayLab contrast, responsive width, and no uncaught JS errors.');
   } finally {
     await browser.close();
   }
