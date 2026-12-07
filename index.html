@@ -1355,7 +1355,7 @@ function mesh(geo,material,x,y,z,sx=1,sy=1,sz=1,parent=root){const m=new T.Mesh(
 function sphere(x,y,z,sx,sy,sz,material,parent=root){return mesh(new T.SphereGeometry(1,36,28),material,x,y,z,sx,sy,sz,parent)}
 // Simplified translucent torso, neck and head
 const shell=new T.Group();root.add(shell);
-sphere(0,1.9,0,.47,.55,.36,bodyMat,.0,shell);
+sphere(0,1.9,0,.47,.55,.36,bodyMat,shell);
 sphere(0,.55,0,.9,1.25,.48,new T.MeshPhysicalMaterial({color:0x76b9c5,transparent:true,opacity:.15,roughness:.3,metalness:.2,side:T.DoubleSide}),shell);
 sphere(0,2.92,0,.34,.4,.31,bodyMat, shell);
 sphere(-.67,1.28,0,.23,.95,.23,bodyMat,shell);sphere(.67,1.28,0,.23,.95,.23,bodyMat,shell);
