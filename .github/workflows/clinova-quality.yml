@@ -31,3 +31,13 @@ jobs:
           node-version: "22"
       - name: Check HTML and inline JavaScript
         run: python scripts/check_clinova.py
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Start local site
+        run: |
+          python -m http.server 8000 > /tmp/clinova-http.log 2>&1 &
+          echo $! > /tmp/clinova-http.pid
+      - name: Test mobile navigation and page interactions
+        run: node scripts/smoke-mobile.cjs
