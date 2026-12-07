@@ -8,6 +8,7 @@ when the extracted script is syntax-checked by Node.
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
+import json
 import sys
 import tempfile
 
@@ -65,6 +66,30 @@ if not SITE.exists():
     fail("index.html is missing")
 
 source = SITE.read_text(encoding="utf-8")
+
+# PWA shell must be complete and connected to the published HTML.
+manifest_path = Path("manifest.webmanifest")
+worker_path = Path("sw.js")
+icon_path = Path("clinova-icon.svg")
+if not manifest_path.exists() or not worker_path.exists() or not icon_path.exists():
+    fail("PWA manifest, service worker, or app icon is missing")
+try:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+except Exception as exc:
+    fail(f"PWA manifest is not valid JSON: {exc}")
+for key in ("name", "short_name", "start_url", "scope", "display", "icons"):
+    if not manifest.get(key):
+        fail(f"PWA manifest is missing required field: {key}")
+if 'rel="manifest" href="./manifest.webmanifest"' not in source:
+    fail("PWA manifest is not linked from index.html")
+if 'serviceWorker.register("./sw.js"' not in source:
+    fail("service worker is not registered by index.html")
+if "beforeinstallprompt" not in source:
+    fail("PWA install prompt handler is missing")
+worker_source = worker_path.read_text(encoding="utf-8")
+for asset in ("./index.html", "./manifest.webmanifest", "./clinova-icon.svg"):
+    if asset not in worker_source:
+        fail(f"offline shell does not cache required asset: {asset}")
 parser = SiteParser()
 parser.feed(source)
 parser.close()
