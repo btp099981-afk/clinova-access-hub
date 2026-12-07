@@ -868,7 +868,15 @@ const body=document.getElementById('csLessonContent').value.trim();
 const preview_enabled=document.getElementById('csLessonPreview').value==='true';
 if(!module_id){toast('Choose a course and unit before saving.');return}
 if(!title||!body){toast('Enter the lesson title and content.');return}
-const content=[{type:'text',content:body}];
+let content=[{type:'text',content:body}];
+if(id){
+ const existingLesson=csLessons.find(x=>x.id===id);
+ const previousBlocks=Array.isArray(existingLesson?.content)?existingLesson.content:[];
+ const extraBlocks=previousBlocks.filter(b=>b&&typeof b==='object'&&b.type!=='text'&&!b.visual);
+ const previousVisual=previousBlocks.find(b=>b&&typeof b==='object'&&b.visual);
+ content=[...content,...extraBlocks];
+ if(previousVisual)content.push({...previousVisual,type:previousVisual.type||'visual'});
+}
 let sort_order=Number(document.getElementById('csLessonOrder').value)||1;
 if(!id){
  const {data:existing,error:orderError}=await sb.from('clinova_learning_lessons').select('sort_order').eq('module_id',module_id).order('sort_order',{ascending:false}).limit(1);
