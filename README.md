@@ -1,110 +1,112 @@
-CLINOVA ACCESS HUB
-=================
+# Clinova — Medical Learning Platform
 
-Purpose
--------
-This folder contains the current data files and front-end script for the
-Clinova Access Hub prototype. Keep the filenames exact because cards-ui.js
-loads the JSON files by name.
+**Public site:** https://btp099981-afk.github.io/clinova-access-hub/  
+**Repository:** https://github.com/btp099981-afk/clinova-access-hub  
+**Owner brand:** Clinova by Bilzavo
 
-CURRENT FILES
--------------
-1. index.html
-   Existing website interface. It is intentionally not changed in this update.
+## Production architecture (verified 7 December 2026)
 
-2. products.json
-   Product registry. Each product entry currently includes:
-   - section: existing website section identifier (legacy metadata)
-   - title: English and Arabic product titles
-   - productCode: permanent product code used to locate the product
-   - contentType: content category, e.g. flashcards
-   - dataFile: JSON file containing the product's content
-   - freePreviewLimit: number of cards available for preview
-   - ownerId / publisherId / licenseType: future-ready ownership metadata.
-     These fields are metadata only; marketplace, licensing, and revenue
-     sharing are not implemented yet.
+- **Frontend:** GitHub Pages serves the root `index.html` single-page application.
+- **Source control and deployment:** GitHub `main` branch, deployed from `/(root)`.
+- **Backend:** Supabase project `Clinova` in `eu-west-1`.
+- **Authentication and data:** Supabase Auth + PostgreSQL with Row Level Security (RLS).
+- **Server-side functions:** Supabase RPCs handle protected deck access, manual payment approval/rejection, subscriptions, content queries, and related operations.
+- **Edge Functions:** `clinova-generate-lesson-visual` is active and requires a valid JWT.
+- **Quality checks:** GitHub Actions validates the HTML structure and inline JavaScript syntax, then runs a Playwright mobile smoke test for the menu, global search, notifications, theme, PlayLab cards and viewport width.
 
-3. cards.json
-   Existing flashcard content file. Do not replace it with an empty file.
-   The current cards-ui.js expects the top-level object to be keyed by the
-   exact productCode, for example:
+The deployed frontend is still a single HTML application. The JSON files in the repository are legacy/static registries and should not be assumed to be the source of truth for every current feature.
 
-   {
-     "CH-01-001": [
-       {
-         "id": "1",
-         "title": {"en": "Card title", "ar": "عنوان البطاقة"},
-         "description": {"en": "Short description", "ar": "وصف مختصر"},
-         "front": "<p>Front content</p>",
-         "back": "<p>Back content</p>"
-       }
-     ]
-   }
+## Supabase-backed data
 
-   Cards can be supplied as an array or as an object keyed by card ID.
-   The viewer accepts front/back or frontHtml/backHtml fields. HTML content
-   is inserted into the page, so only trusted, reviewed content should be used.
+The following counts were observed in the live database on 7 December 2026. They are a snapshot, not guaranteed live totals:
 
-4. cards-ui.js
-   Loads products.json and the selected product's dataFile, finds a product
-   by its exact productCode, renders cards, switches between front and back,
-   and supports previous/next navigation.
-   The product's freePreviewLimit is used; if missing or invalid, the
-   fallback is 5 cards.
+| Area | Rows |
+|---|---:|
+| Profiles | 2 |
+| Products | 7 |
+| Flashcard decks | 2 |
+| Flashcards | 15 |
+| Learning modules | 7 |
+| Learning lessons | 12 |
+| Games | 3 |
+| Payment methods | 1 |
+| Payment requests | 2 |
 
-5. exams.json
-   Reserved data file for future exam products. It currently contains an
-   empty products object. Exam rendering, authoring, checkout, and access
-   control are not implemented by the current cards-ui.js.
+All public tables inspected in the project had RLS enabled.
 
-6. clinical-examinations.json
-   Reserved data file for future clinical examination products. It currently
-   contains an empty products object. Rendering and management are not yet
-   implemented by the current cards-ui.js.
+### Paid flashcard access
 
-7. areas.json
-   Existing area registry. Preserve it; it is not modified by this update.
+The current Supabase deck path uses:
 
-ADDING A FLASHCARD PRODUCT
---------------------------
-1. Add a new product entry in products.json.
-2. Give it a unique, permanent productCode. Do not reuse existing codes.
-3. Set contentType to "flashcards".
-4. Set dataFile to "cards.json" unless a separate supported JSON file is
-   deliberately configured.
-5. Set freePreviewLimit to the intended preview count (currently 5).
-6. Add the card collection to cards.json under the exact productCode.
-7. Test the product code, title, language switching, front/back controls,
-   card navigation, and preview boundary on the published site.
+- `clinova_get_deck_catalog()`
+- `clinova_get_deck_cards(p_product_code)`
+- `clinova_has_full_deck_access(p_product_id)`
 
-IMPORTANT ACCESS AND SECURITY LIMITATION
-----------------------------------------
-The current preview lock is a front-end display rule only. The browser
-downloads the JSON file containing the product's cards. Therefore, hiding
-cards after the preview limit does NOT protect paid card content; a visitor
-may still inspect publicly delivered JSON data.
+The deck-card RPC requires an authenticated user and returns only the first five cards without full access. Full access is checked on the server using ownership, admin role, or a valid active subscription. Do not replace this with a frontend-only lock.
 
-Do not place confidential or paid-only content in public JSON files and
-assume it is protected. Before commercial paid access is launched, implement
-a backend that authenticates users, verifies subscriptions or purchases,
-and sends only the content each user is authorized to access. Never put
-bank credentials, secret API keys, or private payment data in these files.
+**Legacy JSON caution:** `cards.json` and other JSON files are served by the public GitHub Pages repository. Anything placed in those files can be downloaded by visitors. Do not put paid-only or confidential material there unless it is intentionally public. Use the Supabase-backed deck path for paid content.
 
-FUTURE-READY METADATA
---------------------
-ownerId, publisherId, and licenseType are preparatory product metadata only.
-They do not currently create author accounts, marketplace listings, contracts,
-commission calculations, or revenue sharing. Those require a later backend
-and explicit business rules.
+## Payments and subscriptions
 
-SAFE UPDATE WORKFLOW
---------------------
-- Keep a backup of the currently working website files before replacing them.
-- Upload related, reviewed files together.
-- Do not overwrite cards.json or areas.json with blank templates.
-- Test the published GitHub Pages site after deployment.
-- Do not print large batches of physical cards until QR access and the full
-  purchase-to-access flow have been tested end to end.
+The current live workflow is **manual bank/mobile transfer + admin review**:
 
-END
- 
+1. A signed-in student submits a payment request and proof.
+2. The request remains pending.
+3. An administrator verifies that the money actually arrived.
+4. The administrator approves or rejects the request.
+5. The approval RPC checks the admin role, locks the request row, rejects duplicate approval, and activates or extends the subscription.
+
+Never approve a transfer automatically based only on a screenshot or submitted reference.
+
+### Automatic subscription expiry
+
+A daily Supabase Cron job named `clinova-expire-subscriptions` is enabled. It runs at **01:00 UTC (03:00 Africa/Khartoum)** and changes active subscriptions to `expired` when `ends_at` has passed. The access-check function already rejects expired dates; the scheduled job also keeps the stored status tidy.
+
+## Owner and instructor roles
+
+The checked profile role constraint currently supports:
+
+- `student`
+- `teacher`
+- `admin`
+
+A `clinova_platform_owner` table exists. A dedicated partner-payment role/workflow is **not** present in the current production schema.
+
+## Automated quality gate
+
+Workflow: `.github/workflows/clinova-quality.yml`
+
+It runs on pushes and pull requests to `main` and can also be run manually. The checks include:
+
+- parse the page HTML and confirm the viewport/body structure;
+- syntax-check every inline JavaScript block with Node;
+- run a mobile browser test at 390px width;
+- open and close the slide-out menu;
+- test mobile sign-in entry point and search routing;
+- test the notifications panel and dark/light theme toggle;
+- test PlayLab card heading contrast and horizontal overflow;
+- fail on uncaught browser JavaScript errors.
+
+Run status: https://github.com/btp099981-afk/clinova-access-hub/actions
+
+## Operational runbook
+
+See [docs/OPERATIONS_AR.md](docs/OPERATIONS_AR.md) for the Arabic owner guide, including daily review responsibilities and automation boundaries.
+
+## Known gaps — do not treat as finished
+
+1. **Partner payment system:** no partner table, assignment model, partner dashboard, commission ledger, or partner confirmation RPC exists in the live database. Current payment review is admin-only.
+2. **Email delivery:** a production SMTP provider and deliverability settings have not been verified. Do not promise automatic email notifications until this is configured and tested.
+3. **Human anatomy visual:** the homepage currently uses a schematic SVG illustration, not a medically accurate photorealistic 3D human model.
+4. **Security/performance audit:** the latest critical-issue scan returned no critical findings, but warning-level items remain, including callable SECURITY DEFINER functions, RLS init-plan performance warnings, and multiple permissive policies. Review each function and policy individually before changing grants.
+5. **Database backup retention:** GitHub source history and repository backups exist; Supabase database backup retention has not been verified in this audit.
+6. **Clinical content governance:** AI-assisted content and generated media require a qualified clinical review before publication. Automation must not independently publish unreviewed clinical material.
+
+## Safe change policy
+
+- Read the current file and inspect its SHA before every update.
+- Back up `index.html` before a substantial change.
+- Never paste JavaScript after the closing HTML tag or inside a `document.write()` script string.
+- Run the GitHub quality gate and inspect its result before claiming a release is verified.
+- Do not change payment RPCs, RLS policies, or owner roles without reviewing the existing definitions and checking that the change preserves administrator-only controls.
+- Keep all service-role keys and private secrets out of the frontend and repository.
