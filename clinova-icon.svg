@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#102D56"/>
-<circle cx="256" cy="256" r="178" fill="none" stroke="#39C8D8" stroke-width="12" opacity=".65"/>
-<path d="M256 112v288M184 184h144" stroke="#E8F7FA" stroke-width="30" stroke-linecap="round"/>
-<path d="M118 330c34-44 68-44 102 0s68 44 102 0 68-44 102 0" fill="none" stroke="#39C8D8" stroke-width="16" stroke-linecap="round"/>
-<text x="256" y="468" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="8">CLINOVA</text>
+<rect width="512" height="512" rx="112" fill="#0b1d32"/>
+<path d="M112 88h194a104 104 0 0 1 59 189A109 109 0 0 1 306 424H112V88Z" fill="none" stroke="#39d1bd" stroke-width="34" stroke-linejoin="round"/>
+<path d="M112 256h183" fill="none" stroke="#39d1bd" stroke-width="34" stroke-linecap="round"/>
+<circle cx="414" cy="104" r="24" fill="#8ffff0"/>
+<circle cx="414" cy="408" r="24" fill="#8ffff0"/>
 </svg>
