@@ -693,6 +693,70 @@ button:hover{transform:translateY(-1px)}
 @media(prefers-reduced-motion:reduce){.cv-ref-specialty{transition:none}}
 </style>
 
+
+<style id="clinova-reference-v2">
+/* Rebuild the landing view around the approved Clinova visual reference */
+:root{--cv-ink:#eaf7ff;--cv-muted:#a9c5dc}
+body{background:#06172b}
+.topbar{background:#061a31!important;border-bottom:1px solid #1c5b8b!important;color:#effaff}
+.layout{max-width:none;grid-template-columns:240px minmax(0,1fr);background:#06172b}
+.sidebar{background:linear-gradient(180deg,#08213d,#06172c)!important;border-right:1px solid #155080!important;color:#eaf7ff}
+.sidebar .brandname,.sidebar .navitem{color:#eaf7ff}
+.sidebar .brandname small,.sidebar .side-label{color:#91b5d1}
+.sidebar .navitem{border-radius:12px;color:#d8eafa}
+.sidebar .navitem.active{background:linear-gradient(100deg,#078edb,#0759b9)!important;color:#fff!important;box-shadow:0 8px 24px #008de655,inset 0 1px #ffffff35}
+.sidebar .navitem:hover{background:#123c60;color:#fff}
+.sidebar .sidebar-bottom{background:#0b2a49;color:#9fc3df}
+.main{background:radial-gradient(ellipse at 72% 0%,#0b3970 0,transparent 40%),linear-gradient(135deg,#06172b,#071d39 60%,#041326);padding:0 clamp(12px,2vw,26px) 60px}
+#page-home{background:transparent!important}
+#page-home>.cv-reference-home{max-width:1600px;margin:0 auto;padding:0 2px 26px;background:transparent!important}
+.cv-ref-topbar{height:72px;border-bottom-color:#27618b66}
+.cv-ref-search{background:#163b60;border-color:#316b9c;border-radius:24px;height:46px}
+.cv-ref-search input{color:#f4fbff}
+.cv-ref-language,.cv-ref-notify,.cv-ref-profile{background:#12365a!important;border:1px solid #2b6596!important;border-radius:24px!important;padding:9px 13px!important}
+.cv-ref-avatar{background:linear-gradient(135deg,#16d9ed,#2257d9);color:#fff}
+.cv-ref-hero{min-height:290px;margin:14px 0 18px;padding:30px 34px;border-radius:22px;border:1px solid #2678b4;background:linear-gradient(100deg,#061a36f5 0%,#082b52e8 48%,#063b6eaa 100%),url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=85') center/cover;box-shadow:0 18px 55px #00112e88}
+.cv-ref-hero:before{background:linear-gradient(90deg,#06152bf2 0%,#061a35d9 43%,#07365b45 100%)}
+.cv-ref-hero h1{font-size:clamp(32px,4vw,54px);line-height:1.13;letter-spacing:-1.3px}
+.cv-ref-hero h1 em{color:#22d7ef}
+.cv-ref-primary{background:linear-gradient(110deg,#08c6e9,#234be8);box-shadow:0 8px 24px #087cde55}
+.cv-ref-secondary{background:#ffffff12;border:1px solid #91c9f177}
+.cv-ref-hero-art{min-height:260px}
+.cv-ref-hero-art img{height:clamp(230px,25vw,330px);max-width:100%;object-fit:contain;filter:drop-shadow(0 0 22px #19b8ff77) drop-shadow(0 20px 35px #0009)}
+.cv-ref-disciplines,.cv-ref-main-grid,.cv-ref-bottom-grid{margin-top:18px}
+.cv-ref-section-head h2,.cv-ref-panel-head h3{color:#effaff}
+.cv-ref-section-head>button,.cv-ref-panel-head>button{color:#5bdff0}
+.cv-ref-specialty{border:1px solid #2671a7!important;border-radius:16px!important;background:linear-gradient(145deg,#0c4770,#071f3b)!important;color:#f2fbff!important;box-shadow:0 12px 30px #00152c66!important;min-height:142px;transition:.2s}
+.cv-ref-specialty:hover{transform:translateY(-4px);border-color:#36d6ef!important;box-shadow:0 16px 35px #009be544!important}
+.cv-ref-specialty b{color:#fff}.cv-ref-specialty small{color:#b9d6e9}.cv-ref-specialty-icon{background:#ffffff18!important;color:#58e4ef!important}
+.cv-ref-specialty.medicine{background:linear-gradient(145deg,#087b91,#07365b)!important}
+.cv-ref-specialty.dentistry{background:linear-gradient(145deg,#1268bc,#092e62)!important}
+.cv-ref-specialty.pharmacy{background:linear-gradient(145deg,#b45a20,#512b22)!important}
+.cv-ref-specialty.nursing{background:linear-gradient(145deg,#087e91,#07365b)!important}
+.cv-ref-specialty.laboratory{background:linear-gradient(145deg,#078c9a,#07375b)!important}
+.cv-ref-specialty.explore{background:linear-gradient(145deg,#394fae,#172b60)!important}
+.cv-ref-panel{background:linear-gradient(145deg,#0b2c4d,#061b34)!important;border:1px solid #3275a5!important;border-radius:17px!important;color:#eaf7ff;box-shadow:0 14px 35px #00142b88!important}
+.cv-ref-progress-list>div{color:#cde7f8}
+.cv-ref-progress-list i{background:#204563}
+.cv-ref-progress-list i b{background:linear-gradient(90deg,#1bd5e5,#2773f2)}
+.cv-ref-progress-ring{background:conic-gradient(#12c9ec 0 75%,#234566 75% 100%)}
+.cv-ref-lab-art{background:radial-gradient(circle at 50% 35%,#0b6890,#071d39 68%)!important;border:1px solid #2673a9;border-radius:14px}
+.cv-ref-featured>img{border-radius:12px;object-fit:cover}
+.cv-ref-featured-copy b{color:#fff}.cv-ref-featured-copy small{color:#b8d2e6}
+.cv-ref-bottom-card{background:linear-gradient(145deg,#e9f5ff,#c8e5ff)!important;border:1px solid #7bbce9!important;border-radius:16px!important;color:#07315b!important;box-shadow:0 12px 28px #00162d55!important}
+.cv-ref-bottom-card b{color:#07315b}.cv-ref-bottom-card small{color:#426987}
+.cv-ref-bottom-card button{background:linear-gradient(110deg,#087bd1,#173fba)!important;color:white!important;border:0!important;border-radius:20px!important}
+.cv-ref-footer{color:#85aac8;border-color:#1b527c}
+@media(max-width:950px){.layout{grid-template-columns:205px minmax(0,1fr)}.cv-ref-hero{grid-template-columns:1fr .9fr;padding:24px}.cv-ref-specialty-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.layout{display:block}.sidebar{background:#061a31!important}.main{padding:0 10px 90px}.cv-ref-topbar{height:58px}.cv-ref-hero{display:grid;grid-template-columns:1fr;min-height:0;padding:20px 16px}.cv-ref-hero-art{height:190px;min-height:190px}.cv-ref-hero-art img{height:205px}.cv-ref-specialty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-ref-specialty{min-height:110px}.cv-ref-main-grid{grid-template-columns:1fr}.cv-ref-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1050px){.cv-ref-main-grid{grid-template-columns:1fr 1fr}.cv-ref-featured{grid-column:1/-1}}
+html[dir="rtl"] .sidebar{border-right:0!important;border-left:1px solid #155080!important}
+html[dir="rtl"] .sidebar .navitem{text-align:right}
+html[dir="rtl"] .cv-ref-hero-copy{text-align:right}
+html[dir="rtl"] .cv-ref-eyebrow i{margin-right:0;margin-left:7px}
+html[dir="rtl"] .cv-ref-section-head,html[dir="rtl"] .cv-ref-panel-head{direction:rtl}
+</style>
+
 </head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
