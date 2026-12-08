@@ -79,10 +79,61 @@ const { chromium } = require('playwright');
       throw new Error('PlayLab card heading contrast is not the expected white: ' + headingColor);
     }
 
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    if (overflow > 3) {
-      throw new Error('Unexpected horizontal overflow on 390px viewport: ' + overflow + 'px');
+    // Exercise the layout at common phone, tablet, laptop, and desktop widths.
+    // This catches horizontal page overflow rather than relying only on CSS breakpoint presence.
+    const responsiveWidths = [320, 360, 375, 390, 430, 600, 768, 820, 900, 1024, 1280, 1440, 1920];
+    const responsiveResults = [];
+    for (const width of responsiveWidths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(60);
+      const metrics = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+        activePage: document.querySelector('.page.active')?.id || null,
+        menuToggleVisible: !!document.querySelector('#cvMenuToggle') &&
+          getComputedStyle(document.querySelector('#cvMenuToggle')).display !== 'none'
+      }));
+      const overflow = Math.max(metrics.document, metrics.body) - metrics.viewport;
+      if (overflow > 3) {
+        throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
+      }
+      if (width <= 900 && !metrics.menuToggleVisible) {
+        throw new Error('Mobile/tablet menu toggle is hidden at ' + width + 'px.');
+      }
+      responsiveResults.push(width + 'px');
     }
+
+    // Check the reference-style home hero and specialty cards at narrow and wide widths.
+    await page.locator('#cvMenuToggle').click();
+    await page.locator('#cvSidebar .navitem[data-page="home"]').click();
+    await page.locator('#page-home.page.active').waitFor({ state: 'visible' });
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(60);
+      const homeMetrics = await page.evaluate(() => {
+        const hero = document.querySelector('#page-home .cv-ref-hero');
+        const specialties = document.querySelector('#page-home .cv-specialty-grid, #page-home .cv-specialties');
+        const rect = el => el ? {
+          left: Math.round(el.getBoundingClientRect().left),
+          right: Math.round(el.getBoundingClientRect().right),
+          width: Math.round(el.getBoundingClientRect().width)
+        } : null;
+        return {
+          viewport: window.innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          hero: rect(hero),
+          specialties: rect(specialties)
+        };
+      });
+      if (homeMetrics.documentWidth - width > 3) {
+        throw new Error('Home page overflows at ' + width + 'px: ' + JSON.stringify(homeMetrics));
+      }
+      if (!homeMetrics.hero || homeMetrics.hero.width <= 0) {
+        throw new Error('Reference-style home hero is not visible at ' + width + 'px.');
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
     // PWA metadata and offline shell registration must be available on mobile.
     await page.waitForFunction(() => !!window.cvOfflineReady || !!window.cvOfflineError, null, { timeout: 12000 });
     const pwa = await page.evaluate(async () => {
