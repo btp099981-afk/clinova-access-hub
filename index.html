@@ -755,6 +755,59 @@ html[dir="rtl"] .sidebar .navitem{text-align:right}
 html[dir="rtl"] .cv-ref-hero-copy{text-align:right}
 html[dir="rtl"] .cv-ref-eyebrow i{margin-right:0;margin-left:7px}
 html[dir="rtl"] .cv-ref-section-head,html[dir="rtl"] .cv-ref-panel-head{direction:rtl}
+
+/* Pixel-layout pass against the approved 1648x928 Clinova reference */
+#page-home .cv-reference-home{padding:0 18px 24px;max-width:none}
+#page-home .cv-ref-topbar{height:66px;min-height:66px;padding:0 18px;border-bottom:1px solid #1d5a8c;background:linear-gradient(90deg,#061a35,#092e5c)}
+#page-home .cv-ref-search{height:44px;width:min(700px,58%);border-radius:28px;background:linear-gradient(100deg,#143d69,#102b50);border-color:#3977a9}
+#page-home .cv-ref-top-actions{gap:18px}
+#page-home .cv-ref-language,#page-home .cv-ref-notify,#page-home .cv-ref-profile{background:#0d3157;border:1px solid #285f8e;border-radius:22px;padding:8px 12px}
+#page-home .cv-ref-hero{min-height:268px;height:268px;margin:0 0 12px;padding:26px 30px;grid-template-columns:1.02fr .98fr;border-radius:0 0 4px 4px;border:0;border-bottom:2px solid #078edb;background:linear-gradient(90deg,#041b39 0%,#062b56 55%,#063e72 100%);box-shadow:0 12px 36px #00152e}
+#page-home .cv-ref-hero:before{background:linear-gradient(90deg,#04172ff5 0%,#06264bdc 43%,#063a6a30 100%)}
+#page-home .cv-ref-hero h1{font-size:clamp(34px,3.2vw,50px);margin:0 0 6px;letter-spacing:-1px}
+#page-home .cv-ref-hero-subtitle{font-size:clamp(17px,1.6vw,24px);font-weight:800;color:#f1f9ff;margin:0 0 10px}
+#page-home .cv-ref-hero p{font-size:16px;margin:0 0 17px;color:#e0f1ff}
+#page-home .cv-ref-eyebrow{font-size:9px;letter-spacing:1.5px}
+#page-home .cv-ref-trust{display:none}
+#page-home .cv-ref-hero-actions{gap:14px}
+#page-home .cv-ref-primary{background:linear-gradient(110deg,#08c9ed,#174be9);color:#fff;border:1px solid #54e9ff;padding:13px 22px;box-shadow:0 0 22px #009fff66}
+#page-home .cv-ref-secondary{background:#071c38;border:1px solid #a1d5ff;color:#f4fbff;padding:13px 22px}
+#page-home .cv-ref-hero-art{height:260px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+#page-home .cv-ref-hero-art img{height:265px;width:100%;max-width:510px;object-fit:contain;object-position:center;filter:drop-shadow(0 0 24px #00aaff88);mix-blend-mode:screen}
+#page-home .cv-ref-orbit{border-color:#16d5ff55;box-shadow:0 0 45px #078bff44}
+#page-home .cv-ref-art-label{background:#06345cdd;border:1px solid #20c9e766;border-radius:18px;padding:6px 12px}
+#page-home .cv-ref-2040{right:20px;bottom:12px}
+#page-home .cv-ref-disciplines{margin:10px 0 14px}
+#page-home .cv-ref-section-head{margin-bottom:10px}
+#page-home .cv-ref-section-head h2{font-size:21px;margin:3px 0}
+#page-home .cv-ref-specialty-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+#page-home .cv-ref-specialty{height:194px;min-height:194px;padding:15px;border-radius:14px;justify-content:flex-end;box-shadow:0 10px 25px #0006,inset 0 0 35px #ffffff14}
+#page-home .cv-ref-specialty:before{background:linear-gradient(0deg,#03142bf2 0%,#031b3b55 58%,#ffffff0a 100%)}
+#page-home .cv-ref-specialty-icon{top:12px;left:12px;width:43px;height:43px;font-size:23px;border:1px solid #ffffff55}
+#page-home .cv-ref-specialty b{font-size:16px}
+#page-home .cv-ref-specialty small{font-size:11px}
+#page-home .cv-ref-specialty i{width:28px;height:28px;right:12px;bottom:12px}
+#page-home .cv-ref-specialty.medicine{background:linear-gradient(145deg,#087bdb,#06306e),url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=500&q=75') center/cover}
+#page-home .cv-ref-specialty.dentistry{background:linear-gradient(145deg,#058eaa,#06435c),url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=500&q=75') center/cover}
+#page-home .cv-ref-specialty.pharmacy{background:linear-gradient(145deg,#6c28c5,#32106c),url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=75') center/cover}
+#page-home .cv-ref-specialty.nursing{background:linear-gradient(145deg,#078b9a,#06445b),url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=75') center/cover}
+#page-home .cv-ref-specialty.laboratory{background:linear-gradient(145deg,#b66a21,#63370d),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=500&q=75') center/cover}
+#page-home .cv-ref-specialty.explore{background:linear-gradient(145deg,#4236c4,#171b67),url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=500&q=75') center/cover}
+#page-home .cv-ref-main-grid{grid-template-columns:1.05fr 1.65fr 1.25fr;gap:12px}
+#page-home .cv-ref-panel{min-height:185px;border-radius:15px}
+#page-home .cv-ref-panel-head{padding:13px 14px 9px}
+#page-home .cv-ref-panel-head h3{font-size:16px}
+#page-home .cv-ref-progress-body{padding:12px 14px}
+#page-home .cv-ref-progress-ring{width:112px;height:112px;flex-basis:112px}
+#page-home .cv-ref-lab-art{height:138px}
+#page-home .cv-ref-featured{display:block}
+#page-home .cv-ref-featured>img{height:94px;width:100%;object-fit:cover;object-position:center 35%}
+#page-home .cv-ref-featured-copy{padding:7px 12px 10px}
+#page-home .cv-ref-bottom-grid{margin-top:12px;gap:12px}
+#page-home .cv-ref-bottom-card{min-height:116px;border-radius:14px}
+@media(max-width:1100px){#page-home .cv-ref-specialty-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#page-home .cv-ref-specialty{height:150px;min-height:150px}#page-home .cv-ref-main-grid{grid-template-columns:1fr 1.3fr}#page-home .cv-ref-featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr}}
+@media(max-width:700px){#page-home .cv-ref-topbar{height:auto;min-height:58px;padding:8px 2px;gap:8px}#page-home .cv-ref-search{width:100%;min-width:0}#page-home .cv-ref-hero{height:auto;min-height:0;grid-template-columns:1fr;padding:22px 16px}#page-home .cv-ref-hero-art{height:190px;min-height:190px}#page-home .cv-ref-hero-art img{height:195px}#page-home .cv-ref-specialty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-home .cv-ref-specialty{height:135px;min-height:135px}#page-home .cv-ref-main-grid{grid-template-columns:1fr}#page-home .cv-ref-featured{display:block}#page-home .cv-ref-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 
 </head>
@@ -805,7 +858,7 @@ html[dir="rtl"] .cv-ref-section-head,html[dir="rtl"] .cv-ref-panel-head{directio
   <div class="cv-ref-top-actions"><button type="button" class="cv-ref-language" onclick="if(typeof toggleLanguage==='function')toggleLang();else document.documentElement.lang=document.documentElement.lang==='ar'?'en':'ar'">◎ <span>EN / AR</span>⌄</button><button type="button" class="cv-ref-notify" onclick="go('practice')">♧<i>•</i></button><button type="button" class="cv-ref-profile" onclick="openAuth()"><span class="cv-ref-avatar">B</span><span><b id="cvRefGreeting">Welcome</b><small id="cvRefUserLabel">Student account</small></span>⌄</button></div>
  </header>
  <section class="cv-ref-hero">
-  <div class="cv-ref-hero-copy"><span class="cv-ref-eyebrow"><i></i> CLINOVA 2040 · HEALTHCARE LEARNING ECOSYSTEM</span><h1>Your future in<br><em>healthcare starts here</em></h1><p>Learn smarter. Practise better. Build confidence across every health profession.</p><div class="cv-ref-hero-actions"><button class="cv-ref-primary" onclick="go('courses')">Continue Learning <b>→</b></button><button class="cv-ref-secondary" onclick="cvOpenGuide()">▷ &nbsp; Explore Clinova</button></div><div class="cv-ref-trust"><span>✦ Evidence-informed learning</span><span>◈ One account · Multiple pathways</span></div></div>
+  <div class="cv-ref-hero-copy"><span class="cv-ref-eyebrow"><i></i> CLINOVA 2040 · HEALTHCARE LEARNING ECOSYSTEM</span><h1>Welcome to <em>Clinova!</em></h1><h2 class="cv-ref-hero-subtitle">Your Complete Health Professions Learning Platform</h2><p>Study Smarter · Learn Better · Become a Professional</p><div class="cv-ref-hero-actions"><button class="cv-ref-primary" onclick="go('courses')">Continue Learning <b>→</b></button><button class="cv-ref-secondary" onclick="cvOpenGuide()">▷ &nbsp; Explore Clinova</button></div><div class="cv-ref-trust"><span>✦ Evidence-informed learning</span><span>◈ One account · Multiple pathways</span></div></div>
   <div class="cv-ref-hero-art"><div class="cv-ref-orbit"></div><div class="cv-ref-scan scan-a">ANATOMY / 3D</div><div class="cv-ref-scan scan-b">SYSTEMS VIEW</div><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Human_Anatomy.png" alt="Medical anatomical illustration showing the major organs of the human body" loading="eager" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/c/cb/Human_Heart_and_Circulatory_System.png'"><span class="cv-ref-art-label">HUMAN ANATOMY · ORGAN SYSTEMS</span></div>
   <div class="cv-ref-2040"><b>CLINOVA <em>2040</em></b><small>Smarter. Closer. Greater.</small></div>
  </section>
