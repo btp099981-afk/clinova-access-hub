@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" role="img" aria-labelledby="title desc">
+<title id="title">Bilzavo</title><desc id="desc">Bilzavo geometric B emblem and wordmark</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36e4d4"/><stop offset="1" stop-color="#07839a"/></linearGradient></defs>
+<rect x="6" y="6" width="100" height="100" rx="28" fill="#071b31"/>
+<path d="M34 25h36a20 20 0 0 1 8 38 21 21 0 0 1-8 39H34V25Z" fill="none" stroke="url(#g)" stroke-width="9" stroke-linejoin="round"/>
+<path d="M34 56h34" stroke="#d9fffa" stroke-width="8" stroke-linecap="round"/>
+<circle cx="88" cy="23" r="6" fill="#8ffff0"/><circle cx="88" cy="89" r="6" fill="#8ffff0"/>
+<text x="128" y="68" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="800" letter-spacing="5" fill="#0b2744">BILZAVO</text>
+<text x="131" y="91" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#168c91">BUILDING BETTER LEARNING</text>
+</svg>
