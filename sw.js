@@ -4,7 +4,7 @@ const SHELL = [
   new URL("./", self.location.href).href,
   new URL("./index.html", self.location.href).href,
   new URL("./manifest.webmanifest", self.location.href).href,
-  new URL("./clinova-icon.svg", self.location.href).href
+  new URL("./clinova-icon.svg?v=3", self.location.href).href
 ];
 
 self.addEventListener("install", event => {
