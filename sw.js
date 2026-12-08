@@ -1,4 +1,4 @@
-const CACHE_NAME = "clinova-shell-v1";
+const CACHE_NAME = "clinova-shell-v2";
 const APP_ROOT = new URL("./", self.location.href);
 const SHELL = [
   new URL("./", self.location.href).href,
