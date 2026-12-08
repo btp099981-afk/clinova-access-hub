@@ -105,6 +105,7 @@ const { chromium } = require('playwright');
     }
 
     // Check the reference-style home hero and specialty cards at narrow and wide widths.
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#cvMenuToggle').click();
     await page.locator('#cvSidebar .navitem[data-page="home"]').click();
     await page.locator('#page-home.page.active').waitFor({ state: 'visible' });
