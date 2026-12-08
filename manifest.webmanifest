@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Clinova Medical Learning",
   "short_name": "Clinova",
-  "description": "Medical learning, clinical skills and exam practice.",
+  "description": "Clinical intelligence for medical and health-profession learning, clinical skills and exam practice.",
   "lang": "en",
   "start_url": "./#home",
   "scope": "./",
@@ -10,11 +10,26 @@
   "orientation": "any",
   "background_color": "#071b2b",
   "theme_color": "#102d56",
-  "categories": ["education", "medical"],
+  "categories": [
+    "education",
+    "medical"
+  ],
   "icons": [
     {
-      "src": "./clinova-icon.svg",
+      "src": "./clinova-icon.svg?v=3",
       "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./clinova-icon.svg?v=3",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./clinova-icon.svg?v=3",
+      "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
