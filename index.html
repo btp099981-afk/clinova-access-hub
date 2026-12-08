@@ -2161,7 +2161,7 @@ window.cv40StopBlood();const panel=$('cv40Runner'),canvas=$('cv40BloodCanvas');i
 };
 window.cv40StopBlood=function(){if(raf)cancelAnimationFrame(raf);raf=0;if(game)game.over=true;game=null;$('cv40Runner')?.classList.remove('active');$('cv40GameOver')?.classList.remove('show');stopMusic()};
 function act(action){if(!game||game.over)return;if(action==='left')game.target=Math.max(0,game.target-1);if(action==='right')game.target=Math.min(2,game.target+1);if(action==='jump'&&game.jump<=0)game.jump=.65;if(action==='slide')game.slide=.55;if(action==='shield'&&game.shield<=0){game.shield=2.8;beep(760,.2,'sawtooth')}}
-document.querySelectorAll('[data-cv40]').forEach(b=>{b.addEventListener('click',()=>act(b.dataset.cv40));b.addEventListener('touchstart',e=>{e.preventDefault();act(b.dataset.cv40)},{passive:false})});
+document.querySelectorAll('[data-cv40]').forEach(b=>{const run=()=>act(b.dataset.cv40==='left'?'right':b.dataset.cv40==='right'?'left':b.dataset.cv40);b.addEventListener('click',run);b.addEventListener('touchstart',e=>{e.preventDefault();run()},{passive:false})});
 window.addEventListener('keydown',e=>{if(!game||game.over)return;const k={'ArrowLeft':'left','ArrowRight':'right','ArrowUp':'jump','ArrowDown':'slide',' ':'shield'}[e.key];if(k){e.preventDefault();act(k)}});
 function spawn(){const lane=Math.floor(Math.random()*3);game.obstacles.push({lane,z:0,type:Math.random()<.55?'clot':'stenosis',phase:Math.random()*6})}
 function particle(x,y,color,n=8){for(let i=0;i<n;i++)game.particles.push({x,y,vx:(Math.random()-.5)*150,vy:(Math.random()-.5)*150,life:.45+Math.random()*.45,color})}
@@ -2194,7 +2194,21 @@ const px=xLane(g.lane),py=412-(g.jump>0?Math.sin((.65-g.jump)/.65*Math.PI)*80:0)
 c.fillStyle='#e9faff';c.font='bold 16px sans-serif';c.fillText(g.stage===1?'CAPILLARY NETWORK':g.stage===2?'VENOUS RETURN':'ARTERIAL SURGE',24,34);c.fillStyle='#9bd3e0';c.font='12px sans-serif';c.fillText('Collect oxygen · avoid thrombi · protect your cell',24,55);
 }
 function tick(t){if(!game||game.over)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);if(!game||game.over)return;draw();$('cv40Stage').textContent=game.stage+'/3';$('cv40O2').textContent=game.o2+'/12';$('cv40Score').textContent=game.score;$('cv40Combo').textContent='x'+game.combo;$('cv40Lives').textContent=game.lives;$('cv40Time').textContent=Math.ceil(game.time);raf=requestAnimationFrame(tick)}
-function finish(won){if(!game||game.over)return;game.over=true;cancelAnimationFrame(raf);raf=0;const score=game.score+game.stage*100+(won?500:0);$('cv40OverTitle').textContent=won?'🏆 OXYGEN MISSION COMPLETE':'Mission ended';$('cv40OverText').textContent=(won?'All three vessel zones cleared. ':'Reached stage '+game.stage+'. ')+'Final score: '+score+' · Oxygen collected: '+((game.stage-1)*12+game.o2);$('cv40GameOver').classList.add('show');if(won){[523,659,784,1047].forEach((n,i)=>setTimeout(()=>beep(n,.3,'triangle'),i*110))}else beep(130,.4,'sawtooth')}
+function celebrateWin(){
+ const panel=$('cv40GameOver');if(!panel)return;
+ let style=$('cv40-celebration-style');
+ if(!style){style=document.createElement('style');style.id='cv40-celebration-style';style.textContent='@keyframes cv40ConfettiFall{0%{transform:translate3d(0,-25px,0) rotate(0deg);opacity:1}100%{transform:translate3d(var(--drift),520px,0) rotate(900deg);opacity:0}}@keyframes cv40WinPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}.cv40-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:30}.cv40-confetti i{position:absolute;top:-18px;width:9px;height:15px;border-radius:2px;animation:cv40ConfettiFall var(--duration) linear var(--delay) forwards;box-shadow:0 0 8px #fff7}.cv40-win-title{animation:cv40WinPulse .75s ease-in-out 3;text-shadow:0 0 22px #ffdf70}';document.head.appendChild(style)}
+ panel.querySelector('.cv40-confetti')?.remove();
+ const layer=document.createElement('div');layer.className='cv40-confetti';layer.setAttribute('aria-hidden','true');
+ const palette=['#ffdc5e','#ff5470','#43e4cf','#70a9ff','#ffffff','#c68cff'];
+ for(let i=0;i<100;i++){const bit=document.createElement('i');bit.style.left=(Math.random()*100)+'%';bit.style.background=palette[i%palette.length];bit.style.setProperty('--drift',((Math.random()-.5)*260)+'px');bit.style.setProperty('--duration',(2.1+Math.random()*2.1)+'s');bit.style.setProperty('--delay',(Math.random()*.9)+'s');bit.style.transform='rotate('+Math.random()*360+'deg)';layer.appendChild(bit)}
+ panel.appendChild(layer);
+ const title=$('cv40OverTitle');if(title)title.classList.add('cv40-win-title');
+ setTimeout(()=>layer.remove(),5200);
+ [523.25,659.25,783.99,1046.5,1318.5,1568].forEach((n,i)=>setTimeout(()=>beep(n,.32,'triangle',.2),i*125));
+ if(effectsEnabled){setTimeout(()=>[784,988,1175,1568].forEach((n,i)=>setTimeout(()=>beep(n,.2,'sine',.15),i*75)),850)}
+}
+function finish(won){if(!game||game.over)return;game.over=true;cancelAnimationFrame(raf);raf=0;const score=game.score+game.stage*100+(won?500:0);$('cv40OverTitle').textContent=won?'🏆 OXYGEN MISSION COMPLETE':'Mission ended';$('cv40OverText').textContent=(won?'All three vessel zones cleared. ':'Reached stage '+game.stage+'. ')+'Final score: '+score+' · Oxygen collected: '+((game.stage-1)*12+game.o2);$('cv40GameOver').classList.add('show');if(won){celebrateWin()}else beep(130,.4,'sawtooth')}
 })();
 </script>
 <script>
