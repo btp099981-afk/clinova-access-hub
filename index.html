@@ -1093,7 +1093,11 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 <section class="page" id="page-playlab"><div class="crumb"><button onclick="go('home')">Home</button> / PlayLab</div>
 <div class="pl-hero"><div><span class="section-kicker">CLINOVA PLAYLAB</span><h1>Learn medicine. <em>Play smarter.</em></h1><p>Short, evidence-informed challenges that turn anatomy, physiology and clinical reasoning into active learning.</p><div class="pl-hero-actions"><span class="pl-pill">✦ Free: 3 memory rounds / day</span><span class="pl-pill">♛ Premium: all games & levels</span></div></div><div class="pl-orbit">✚<small>LEARN · PLAY · MASTER</small></div></div>
 <div class="cv-sound-panel"><div><b>🎧 Clinova Sound Studio</b><small>موسيقى أصلية اختيارية + مؤثرات للألعاب والتعلّم. لن يعمل الصوت تلقائياً.</small></div><div class="cv-sound-actions"><button type="button" id="cvSoundToggle">▶ تشغيل الموسيقى</button><button type="button" id="cvSoundMode">النمط: تركيز</button><button type="button" id="cvSoundMute">المؤثرات: تشغيل</button><button type="button" id="cvSoundMusic">الموسيقى: تشغيل</button><label style="display:inline-flex;align-items:center;gap:6px;color:inherit;font-size:12px">الصوت <input id="cvSoundVolume" type="range" min="0" max="100" value="35" style="width:90px"></label><span id="cvSoundState" aria-live="polite">الصوت متوقف</span></div></div>
-<div class="pl-status" id="plAccessStatus">Checking your access…</div><div class="panel hidden" id="plAdminPanel" style="margin:14px 0"><h3>PlayLab · Admin overview</h3><div class="pl-progress-row"><span>Students with saved progress</span><strong id="plAdminStudents">—</strong></div><div class="pl-progress-row"><span>Completed game sessions</span><strong id="plAdminGames">—</strong></div></div>
+<div class="panel" id="cvAudioPublicPanel" style="margin:12px 0"><h3>🎧 Clinova Audio</h3><p class="muted">مقاطع صوتية اختيارية للمنصة والألعاب. اضغط تشغيل بنفسك؛ لا يوجد تشغيل تلقائي.</p><div id="cvAudioPublicList" class="empty">تحميل المقاطع الصوتية…</div></div>
+<div class="pl-status" id="plAccessStatus">Checking your access…</div><div class="panel hidden" id="plAdminPanel" style="margin:14px 0"><h3>PlayLab · Admin overview</h3>
+<div class="panel" style="margin-top:14px"><h3>🎵 Audio Library · إدارة الموسيقى</h3><p class="muted">ارفع موسيقى مرخّصة تملك حق استخدامها. يمكنك تخصيصها للمنصة أو للألعاب، وتفعيلها أو إيقافها.</p>
+<div class="formgrid"><div class="field"><label for="cvAudioTitle">اسم المقطع</label><input id="cvAudioTitle" maxlength="100" placeholder="Clinova Focus Music"></div><div class="field"><label for="cvAudioScope">مكان الاستخدام</label><select id="cvAudioScope"><option value="platform">المنصة</option><option value="games">الألعاب</option></select></div><div class="field full"><label for="cvAudioFile">ملف الموسيقى (MP3, OGG, WAV, M4A, AAC, WEBM · حتى 25MB)</label><input id="cvAudioFile" type="file" accept="audio/mpeg,audio/mp3,audio/ogg,audio/wav,audio/mp4,audio/aac,audio/webm"></div></div>
+<div class="form-actions"><button class="btn teal" type="button" onclick="cvAudioUpload()">رفع المقطع</button><button class="btn light" type="button" onclick="cvAudioLoad()">تحديث المكتبة</button></div><div id="cvAudioAdminList" class="empty">تحميل مكتبة الموسيقى…</div><div id="cvAudioAdminStatus" class="muted" aria-live="polite"></div></div><div class="pl-progress-row"><span>Students with saved progress</span><strong id="plAdminStudents">—</strong></div><div class="pl-progress-row"><span>Completed game sessions</span><strong id="plAdminGames">—</strong></div></div>
 
 <section class="cv40-game" aria-labelledby="cv40BloodTitle">
  <div class="cv40-game-head"><div><span class="cv40-chip">CLINOVA 3D-STYLE PLAY LAB · FREE DEMO</span><h2 id="cv40BloodTitle">Bloodstream Runner</h2><p>Guide a red blood cell through a vessel, avoid clots and collect oxygen</p></div><span class="cv40-chip">TOUCH + KEYBOARD</span></div>
@@ -1755,7 +1759,44 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
  function download(name,data){const blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
  window.cvExportTable=function(btn){const w=btn.closest('.cv-export-wrap'),t=w?.querySelector('table');if(t)download((t.dataset.exportName||'clinova-admin-table')+'.csv',csv(t))};
  window.cvExportAllTables=function(){const ts=[...document.querySelectorAll('#page-dashboard table')];if(!ts.length){alert('No administration tables are loaded. Refresh the sections first.');return}ts.forEach((t,i)=>download((t.dataset.exportName||'clinova-admin-'+(i+1))+'.csv',csv(t)));const s=document.getElementById('cvExportStatus');if(s)s.innerHTML='<small>Exported '+ts.length+' loaded table(s). Your browser may ask permission for multiple downloads.</small>'};
- window.cvPrintAdminSummary=function(){const el=document.getElementById('page-dashboard');if(!el)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}\n</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'</body></html>');w.document.close();w.focus();w.print()};
+ window.cvPrintAdminSummary=function(){const el=document.getElementById('page-dashboard');if(!el)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}\n</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'
+<script id="clinova-audio-library">
+(function(){
+const bucket='clinova-audio';
+const $=id=>document.getElementById(id);
+function safe(v){return String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function isAdmin(){try{return typeof cuAdmin==='function'&&cuAdmin()}catch(e){return false}}
+async function cvAudioLoad(){
+ if(typeof sb==='undefined'||!sb)return;
+ const {data,error}=await sb.from('clinova_audio_tracks').select('*').order('created_at',{ascending:false});
+ const admin=$('cvAudioAdminList'),pub=$('cvAudioPublicList');
+ if(error){if(admin)admin.innerHTML='<div class="notice warn">Audio library: '+safe(error.message)+'</div>';if(pub)pub.innerHTML='<div class="empty">Audio library is temporarily unavailable.</div>';return}
+ const rows=data||[],active=rows.filter(x=>x.is_active);
+ if(pub)pub.innerHTML=active.length?active.map(t=>{const url=sb.storage.from(bucket).getPublicUrl(t.storage_path).data.publicUrl;return '<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+ (t.scope==='games'?'الألعاب':'المنصة')+'</p><audio controls preload="none" style="width:100%" src="'+safe(url)+'"></audio></div>'}).join(''):'<div class="empty">لا توجد مقاطع منشورة حالياً.</div>';
+ if(admin&&isAdmin())admin.innerHTML=rows.length?rows.map(t=>'<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+ (t.scope==='games'?'الألعاب':'المنصة')+' · '+(t.is_active?'مفعّل':'متوقف')+'</p><div class="request-actions"><button class="btn light small" type="button" onclick="cvAudioSetActive(\''+t.id+'\','+(!t.is_active)+')">'+(t.is_active?'إيقاف':'تفعيل')+'</button><button class="btn light small" type="button" onclick="cvAudioDelete(\''+t.id+'\',\''+safe(t.storage_path)+'\')">حذف</button></div></div>').join(''):'<div class="empty">لا توجد مقاطع مرفوعة.</div>';
+}
+async function cvAudioUpload(){
+ if(!isAdmin()){alert('Administrator access required.');return}
+ const title=$('cvAudioTitle').value.trim(),scope=$('cvAudioScope').value,file=$('cvAudioFile').files[0],status=$('cvAudioAdminStatus');
+ if(!title||!file){status.textContent='أدخل اسم المقطع واختر ملفاً صوتياً.';return}
+ const allowed=['audio/mpeg','audio/mp3','audio/ogg','audio/wav','audio/x-wav','audio/mp4','audio/aac','audio/webm'];
+ if(file.size>25*1024*1024||!allowed.includes(file.type)){status.textContent='نوع الملف غير مدعوم أو حجمه أكبر من 25MB.';return}
+ status.textContent='جارٍ رفع الملف…';
+ const ext=(file.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const path='tracks/'+crypto.randomUUID()+'.'+ext;
+ const up=await sb.storage.from(bucket).upload(path,file,{upsert:false,contentType:file.type});
+ if(up.error){status.textContent='فشل رفع الملف: '+up.error.message;return}
+ const ins=await sb.from('clinova_audio_tracks').insert({title,scope,storage_path:path,created_by:currentUser?.id||null,is_active:true});
+ if(ins.error){await sb.storage.from(bucket).remove([path]);status.textContent='تعذّر حفظ بيانات المقطع: '+ins.error.message;return}
+ $('cvAudioTitle').value='';$('cvAudioFile').value='';status.textContent='تم رفع المقطع وإضافته للمكتبة.';await cvAudioLoad();
+}
+async function cvAudioSetActive(id,is_active){if(!isAdmin())return;const {error}=await sb.from('clinova_audio_tracks').update({is_active}).eq('id',id);if(error)alert(error.message);await cvAudioLoad()}
+async function cvAudioDelete(id,path){if(!isAdmin()||!confirm('حذف هذا المقطع الصوتي نهائياً؟'))return;const a=await sb.from('clinova_audio_tracks').delete().eq('id',id);if(a.error){alert(a.error.message);return}await sb.storage.from(bucket).remove([path]);await cvAudioLoad()}
+window.cvAudioLoad=cvAudioLoad;window.cvAudioUpload=cvAudioUpload;window.cvAudioSetActive=cvAudioSetActive;window.cvAudioDelete=cvAudioDelete;
+document.addEventListener('DOMContentLoaded',function(){let tries=0;const boot=()=>{if(typeof sb!=='undefined'&&sb){cvAudioLoad();return}if(++tries<20)setTimeout(boot,500)};boot()});
+})();
+</script>
+</body></html>');w.document.close();w.focus();w.print()};
 // Real mobile navigation drawer: this code belongs to the live page, not the print template.
 function cvSetDrawer(open){
  const sidebar=document.getElementById('cvSidebar');
