@@ -53,6 +53,17 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check staging Edge Functions
+        working-directory: ../clinova-staging
+        run: |
+          deno check supabase/functions/clinova-medical-media/index.ts
+          deno check supabase/functions/clinova-admin-release/index.ts
+
       - name: Validate staging source
         working-directory: ../clinova-staging
         run: python scripts/check_clinova.py
