@@ -2367,7 +2367,7 @@ async function clinovaSubmitFeedback(){const status=document.getElementById('cvF
   obstacles=obstacles.filter(o=>o.y<h+30);orbs=orbs.filter(o=>o.y<h+20);
   if(obstacles.some(o=>o.lane===lane&&Math.abs(o.y-h*playerY)<20)){running=false;$("cvBloodHelp").textContent="Collision! Your run ended at "+score+" points. Restart to try again.";draw();return}
   orbs=orbs.filter(o=>{if(o.lane===lane&&Math.abs(o.y-h*playerY)<24){oxygen++;score+=10;$("cvBloodScore").textContent=score;$("cvBloodOxygen").textContent=oxygen;return false}return true});
-  score+=Math.floor(dt*2);$("cvBloodScore").textContent=score;$("cvBloodLevel").textContent=1+Math.floor(score/150);draw();raf=requestAnimationFrame(update);
+  score+=dt*2;$("cvBloodScore").textContent=Math.floor(score);$("cvBloodLevel").textContent=1+Math.floor(score/150);draw();raf=requestAnimationFrame(update);
  }
  window.cvBloodMove=dir=>{lane=Math.max(0,Math.min(2,lane+dir));draw()};
  window.cvBloodStart=()=>{if(!canvas){init()}if(running)return;running=true;$("cvBloodHelp").textContent="Keep moving between the three lanes. Avoid clots and collect oxygen.";last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(update)};
