@@ -1343,6 +1343,8 @@ function initClinovaSupabase(){
    if(event==="PASSWORD_RECOVERY"||isClinovaPasswordRecoveryUrl()){showPasswordRecovery();return}
    setTimeout(()=>refreshUser().catch(()=>{}),0);
   });
+  window.addEventListener("hashchange",()=>{if(isClinovaPasswordRecoveryUrl())showPasswordRecovery();});
+  window.addEventListener("popstate",()=>{if(isClinovaPasswordRecoveryUrl())showPasswordRecovery();});
   refreshUser().catch(()=>{});
   // Supabase may restore an already-created recovery session as INITIAL_SESSION
   // rather than emitting PASSWORD_RECOVERY after a reload. Detect the callback URL
