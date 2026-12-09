@@ -100,6 +100,21 @@ for marker in (
         fail(f"password recovery flow is missing required guard: {marker}")
 worker_source = worker_path.read_text(encoding="utf-8")
 
+# Flashcards active-recall guide: a short orientation without altering deck access or review controls.
+for marker in (
+    'id="cvFlashIntroTitle"',
+    'class="cv-flash-steps"',
+    'RECALL · REVEAL · REPEAT',
+    'Think first',
+    'Reveal & learn',
+    'Rate recall',
+    '@media(max-width:760px){.cv-flash-intro',
+):
+    if marker not in source:
+        fail(f"Flashcards learning guide regression: missing {marker}")
+if source.count('class="cv-flash-intro"') != 1:
+    fail("Flashcards page must contain exactly one active-recall introduction")
+
 # Clinical Training hub: distinct, accessible categories and responsive design.
 for marker in (
     'id="cvTrainingHeading"',
