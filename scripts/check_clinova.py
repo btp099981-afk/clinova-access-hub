@@ -100,6 +100,19 @@ for marker in (
         fail(f"password recovery flow is missing required guard: {marker}")
 worker_source = worker_path.read_text(encoding="utf-8")
 
+# Flashcard reader: optional admin-provided HTTPS/local visuals and contained answer layout.
+for marker in (
+    'id="cardVisual"',
+    'id="cardVisualImage"',
+    'id="cardVisualCaption"',
+    'c.metadata.image_url||c.metadata.illustration_url||c.metadata.visual_url',
+    'parsed.protocol==="https:"||parsed.origin===location.origin',
+    '#page-flashcards .face .answer{max-height:100%;overflow-y:auto',
+    '@media(max-width:600px){#page-flashcards .flashcard',
+):
+    if marker not in source:
+        fail(f"Flashcard visual/readability regression: missing {marker}")
+
 # Flashcards active-recall guide: a short orientation without altering deck access or review controls.
 for marker in (
     'id="cvFlashIntroTitle"',
