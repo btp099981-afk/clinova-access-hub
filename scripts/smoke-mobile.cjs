@@ -111,7 +111,7 @@ const { chromium } = require('playwright');
       return { valid, unsafeRejected, hasRemoveAction: typeof cvVisualRemoveImage === 'function' };
     });
     if (!visualEditor.valid || !visualEditor.unsafeRejected || !visualEditor.hasRemoveAction) {
-      throw new Error('Flashcard visual editor preview or URL safety failed: ' + JSON.stringify(visualEditor));
+      throw new Error('Flashcard visual editor preview or URL safety failed: ' + JSON.stringify(visualEditorNavCheck));
     }
 
     // Flashcard reader must contain an optional visual slot and keep long answers inside the card.
@@ -167,7 +167,7 @@ const { chromium } = require('playwright');
     }
 
     // Admin flashcard visual editor is present and exposes the metadata-only fields.
-    const visualEditor = await page.evaluate(() => ({
+    const visualEditorNavCheck = await page.evaluate(() => ({
       panel: !!document.querySelector('#cvFlashcardVisualAdmin'),
       deck: !!document.querySelector('#cvVisualDeck'),
       card: !!document.querySelector('#cvVisualCard'),
@@ -177,7 +177,7 @@ const { chromium } = require('playwright');
       prompt: !!document.querySelector('#cvVisualPrompt'),
       nav: [...document.querySelectorAll('.cv40-admin-nav button')].some(b => b.textContent.includes('Card visuals'))
     }));
-    if (Object.values(visualEditor).some(value => !value)) {
+    if (Object.values(visualEditorNavCheck).some(value => !value)) {
       throw new Error('Admin flashcard visual editor is missing a required control: ' + JSON.stringify(visualEditor));
     }
 
