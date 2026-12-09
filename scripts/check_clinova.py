@@ -195,6 +195,24 @@ for marker in (
 if source.count('class="cv-assessment-card"') != 4:
     fail("Assessments hub must contain exactly four practice-format cards")
 
+# Administrator flashcard visual studio: editable illustration metadata is wired.
+for marker in (
+    'id="cvFlashcardVisualAdmin"',
+    'id="cvVisualDeck"',
+    'id="cvVisualCard"',
+    'id="cvVisualUrl"',
+    'id="cvVisualAlt"',
+    'id="cvVisualCaption"',
+    'id="cvVisualPrompt"',
+    'function cvVisualLoadDecks()',
+    'async function cvVisualLoadCards()',
+    'function cvVisualLoadCard()',
+    'async function cvVisualSaveCard()',
+    "sb.from('clinova_flashcards').update({metadata})",
+):
+    if marker not in source:
+        fail(f"Flashcard visual editor regression: missing {marker}")
+
 # PlayZone game controls and terminal states must remain wired, not merely styled.
 for marker in (
     "function pzClear2048Input()",
