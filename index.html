@@ -1006,6 +1006,12 @@ html{scroll-behavior:smooth}body{background:#f2f7fc!important;color:#183653!impo
 @media(max-width:600px){.cv-top-search{max-width:none;flex:1}.cv-top-search input{font-size:12px!important}.cv-live-search-results{position:fixed;top:66px;left:10px;right:10px;max-height:65vh}.cv-ref-sidebar{background:#f5f9fd!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+<style id="clinova-global-audio-style">
+.cv-top-search{position:relative}
+.cv-global-audio{position:fixed;z-index:180;right:18px;bottom:16px;display:flex;align-items:center;gap:16px;max-width:min(620px,calc(100vw - 28px));padding:10px 14px;border:1px solid #c9ddec;border-radius:18px;background:rgba(250,253,255,.96);box-shadow:0 12px 34px rgba(24,65,103,.16);color:#173c5e;backdrop-filter:blur(16px)}
+.cv-audio-ident{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.cv-audio-disc{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#dff2ff,#cce7f9);color:#147eb8;font-size:21px}.cv-audio-ident b,.cv-audio-ident small{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cv-audio-ident b{font-size:12px}.cv-audio-ident small{font-size:10px;color:#718aa0;margin-top:3px}.cv-audio-controls{display:flex;align-items:center;gap:5px}.cv-audio-controls button{width:32px;height:32px;border:0;border-radius:10px;background:#eaf4fb;color:#245a80;font-size:15px;cursor:pointer}.cv-audio-controls button#cvGlobalAudioToggle{background:#167fbd;color:white;font-weight:800}.cv-audio-controls button.active{background:#cfeafa;color:#126da5}.cv-audio-volume{display:flex;align-items:center;gap:5px;color:#367ba6;font-size:14px}.cv-audio-volume input{width:65px;accent-color:#1686c3}
+@media(max-width:600px){.cv-global-audio{right:9px;bottom:9px;left:9px;max-width:none;justify-content:space-between;padding:8px 10px;gap:8px;border-radius:15px}.cv-audio-ident b,.cv-audio-ident small{max-width:105px}.cv-audio-volume input{width:44px}.cv-audio-controls{gap:3px}.cv-audio-controls button{width:29px;height:30px}}
+</style>
 </head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
@@ -2347,15 +2353,30 @@ const bucket='clinova-audio';
 const $=id=>document.getElementById(id);
 function safe(v){return String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function isAdmin(){try{return typeof cuAdmin==='function'&&cuAdmin()}catch(e){return false}}
+let cvAudioPlaylist=[],cvAudioIndex=0,cvAudioElement=null,cvAudioAutoTried=false;
+function cvAudioPlayer(){
+ let bar=$('cvGlobalAudioPlayer');
+ if(!bar){bar=document.createElement('aside');bar.id='cvGlobalAudioPlayer';bar.className='cv-global-audio';bar.setAttribute('aria-label','Clinova music player');bar.innerHTML='<div class="cv-audio-ident"><span class="cv-audio-disc">♫</span><span><b id="cvGlobalAudioTitle">Clinova Audio</b><small id="cvGlobalAudioStatus">Ready when you are</small></span></div><div class="cv-audio-controls"><button type="button" id="cvGlobalAudioPrev" aria-label="Previous track">⏮</button><button type="button" id="cvGlobalAudioToggle" aria-label="Play music">▶</button><button type="button" id="cvGlobalAudioNext" aria-label="Next track">⏭</button><button type="button" id="cvGlobalAudioRepeat" aria-label="Repeat current track">↻</button></div><label class="cv-audio-volume" aria-label="Music volume">♪ <input id="cvGlobalAudioVolume" type="range" min="0" max="100" value="22"></label><audio id="cvGlobalAudioElement" preload="none"></audio>';document.body.appendChild(bar)}
+ cvAudioElement=$('cvGlobalAudioElement');if(!cvAudioElement.dataset.bound){cvAudioElement.dataset.bound='1';cvAudioElement.volume=.22;cvAudioElement.addEventListener('ended',()=>{if(cvAudioElement.loop){cvAudioElement.currentTime=0;cvAudioElement.play().catch(()=>{})}else cvAudioNext(true)});cvAudioElement.addEventListener('play',()=>cvAudioStatus('Now playing'));cvAudioElement.addEventListener('pause',()=>{if(!cvAudioElement.ended)cvAudioStatus('Paused')});$('cvGlobalAudioToggle').addEventListener('click',cvAudioToggle);$('cvGlobalAudioNext').addEventListener('click',()=>cvAudioNext(false));$('cvGlobalAudioPrev').addEventListener('click',cvAudioPrevious);$('cvGlobalAudioRepeat').addEventListener('click',()=>{cvAudioElement.loop=!cvAudioElement.loop;$('cvGlobalAudioRepeat').classList.toggle('active',cvAudioElement.loop);cvAudioStatus(cvAudioElement.loop?'Repeat current track':'Playlist mode')});$('cvGlobalAudioVolume').addEventListener('input',e=>{cvAudioElement.volume=Number(e.target.value)/100;cvAudioElement.muted=cvAudioElement.volume===0})}
+}
+function cvAudioStatus(text){const el=$('cvGlobalAudioStatus');if(el)el.textContent=text}
+function cvAudioSelect(index,autoplay){if(!cvAudioPlaylist.length)return;cvAudioIndex=(index+cvAudioPlaylist.length)%cvAudioPlaylist.length;const t=cvAudioPlaylist[cvAudioIndex];cvAudioPlayer();cvAudioElement.src=t.url;$('cvGlobalAudioTitle').textContent=t.title;$('cvGlobalAudioToggle').textContent='▶';cvAudioStatus('Track '+(cvAudioIndex+1)+' of '+cvAudioPlaylist.length);if(autoplay)cvAudioElement.play().then(()=>{$('cvGlobalAudioToggle').textContent='Ⅱ'}).catch(()=>{cvAudioStatus('Tap ▶ to start music');$('cvGlobalAudioToggle').textContent='▶'})}
+function cvAudioToggle(){if(!cvAudioPlaylist.length){cvAudioStatus('No published platform music yet');return}if(cvAudioElement.paused){if(!cvAudioElement.src)cvAudioSelect(cvAudioIndex,false);cvAudioElement.play().then(()=>{$('cvGlobalAudioToggle').textContent='Ⅱ'}).catch(()=>cvAudioStatus('Tap ▶ to allow playback'))}else{cvAudioElement.pause();$('cvGlobalAudioToggle').textContent='▶'}}
+function cvAudioNext(fromEnded){if(!cvAudioPlaylist.length)return;if(cvAudioElement.loop&&!fromEnded)return;cvAudioSelect(cvAudioIndex+1,true)}
+function cvAudioPrevious(){if(!cvAudioPlaylist.length)return;if(cvAudioElement.currentTime>3){cvAudioElement.currentTime=0;return}cvAudioSelect(cvAudioIndex-1,true)}
 async function cvAudioLoad(){
  if(typeof sb==='undefined'||!sb)return;
  const {data,error}=await sb.from('clinova_audio_tracks').select('*').order('created_at',{ascending:false});
  const admin=$('cvAudioAdminList'),pub=$('cvAudioPublicList');
  if(error){if(admin)admin.innerHTML='<div class="notice warn">Audio library: '+safe(error.message)+'</div>';if(pub)pub.innerHTML='<div class="empty">Audio library is temporarily unavailable.</div>';return}
- const rows=data||[],active=rows.filter(x=>x.is_active);
- if(pub)pub.innerHTML=active.length?active.map(t=>{const url=sb.storage.from(bucket).getPublicUrl(t.storage_path).data.publicUrl;return '<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+ (t.scope==='games'?'الألعاب':'المنصة')+'</p><audio controls preload="none" style="width:100%" src="'+safe(url)+'"></audio></div>'}).join(''):'<div class="empty">لا توجد مقاطع منشورة حالياً.</div>';
- if(admin&&isAdmin())admin.innerHTML=rows.length?rows.map(t=>'<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+ (t.scope==='games'?'الألعاب':'المنصة')+' · '+(t.is_active?'مفعّل':'متوقف')+'</p><div class="request-actions"><button class="btn light small" type="button" onclick="cvAudioSetActive(\''+t.id+'\','+(!t.is_active)+')">'+(t.is_active?'إيقاف':'تفعيل')+'</button><button class="btn light small" type="button" onclick="cvAudioDelete(\''+t.id+'\',\''+safe(t.storage_path)+'\')">حذف</button></div></div>').join(''):'<div class="empty">لا توجد مقاطع مرفوعة.</div>';
+ const rows=data||[],active=rows.filter(x=>x.is_active),platform=active.filter(x=>x.scope==='platform');
+ cvAudioPlaylist=platform.map(t=>({id:t.id,title:t.title,url:sb.storage.from(bucket).getPublicUrl(t.storage_path).data.publicUrl}));
+ cvAudioPlayer();
+ if(pub)pub.innerHTML=active.length?active.map(t=>'<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+(t.scope==='games'?'الألعاب':'المنصة')+'</p><button class="btn light small" type="button" onclick="cvAudioPlayTrack(\\''+t.id+'\\')">▶ تشغيل هذا المقطع</button></div>').join(''):'<div class="empty">لا توجد مقاطع منشورة حالياً.</div>';
+ if(admin&&isAdmin())admin.innerHTML=rows.length?rows.map(t=>'<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+(t.scope==='games'?'الألعاب':'المنصة')+' · '+(t.is_active?'مفعّل':'متوقف')+'</p><div class="request-actions"><button class="btn light small" type="button" onclick="cvAudioSetActive(\\''+t.id+'\\','+(!t.is_active)+')">'+(t.is_active?'إيقاف':'تفعيل')+'</button><button class="btn light small" type="button" onclick="cvAudioDelete(\\''+t.id+'\\',\\''+safe(t.storage_path)+'\\')">حذف</button></div></div>').join(''):'<div class="empty">لا توجد مقاطع مرفوعة.</div>';
+ if(platform.length&&!cvAudioAutoTried){cvAudioAutoTried=true;const optedOut=localStorage.getItem('clinovaMusicOff')==='1';cvAudioSelect(0,false);if(!optedOut)cvAudioSelect(0,true)}
 }
+function cvAudioPlayTrack(id){const i=cvAudioPlaylist.findIndex(t=>t.id===id);if(i>=0){cvAudioSelect(i,true);return}cvAudioStatus('This track is assigned to PlayLab.')}
 async function cvAudioUpload(){
  if(!isAdmin()){alert('Administrator access required.');return}
  const title=$('cvAudioTitle').value.trim(),scope=$('cvAudioScope').value,file=$('cvAudioFile').files[0],status=$('cvAudioAdminStatus');
@@ -2373,7 +2394,7 @@ async function cvAudioUpload(){
 }
 async function cvAudioSetActive(id,is_active){if(!isAdmin())return;const {error}=await sb.from('clinova_audio_tracks').update({is_active}).eq('id',id);if(error)alert(error.message);await cvAudioLoad()}
 async function cvAudioDelete(id,path){if(!isAdmin()||!confirm('حذف هذا المقطع الصوتي نهائياً؟'))return;const a=await sb.from('clinova_audio_tracks').delete().eq('id',id);if(a.error){alert(a.error.message);return}await sb.storage.from(bucket).remove([path]);await cvAudioLoad()}
-window.cvAudioLoad=cvAudioLoad;window.cvAudioUpload=cvAudioUpload;window.cvAudioSetActive=cvAudioSetActive;window.cvAudioDelete=cvAudioDelete;
+window.cvAudioLoad=cvAudioLoad;window.cvAudioUpload=cvAudioUpload;window.cvAudioSetActive=cvAudioSetActive;window.cvAudioDelete=cvAudioDelete;window.cvAudioPlayTrack=cvAudioPlayTrack;
 window.addEventListener('clinova-supabase-ready',function(){cvAudioLoad()});
 document.addEventListener('DOMContentLoaded',function(){let tries=0;const boot=()=>{if(typeof sb!=='undefined'&&sb){cvAudioLoad();return}if(++tries<60)setTimeout(boot,500)};boot()});
 })();
