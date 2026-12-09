@@ -2830,4 +2830,20 @@ body:has(#page-home.active) #cv-reference-home{display:none!important}
 /* The obsolete dashboard is not part of the active v3 composition. Hide the duplicate root unconditionally. */
 #cv-reference-home{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
+
+<style id="clinova-reference-layout-activation-pass-5">
+/* Restore the reference-generation dashboard as the active homepage.
+   The newer v3 concept is retained in source but must not replace the reference composition. */
+#page-home.active>#cv-home-v3{display:none!important}
+#page-home.active>.cv-reference-home{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:none!important;
+}
+#page-home.active>.cv-reference-home~*{display:none!important}
+#cv-reference-home{display:block!important;visibility:visible!important;pointer-events:auto!important}
+#page-home.active{padding:0!important;overflow-x:hidden!important}
+@media(min-width:1200px){
+  #page-home.active>.cv-reference-home{min-height:calc(100vh - 84px)!important}
+}
+</style>
 </body></html>
