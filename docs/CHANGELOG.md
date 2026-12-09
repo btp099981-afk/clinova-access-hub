@@ -64,5 +64,5 @@
 
 ## 2026-12-09 — Flashcard front-image resilience
 - Added a graceful error state to the front-side illustration: if an optional image fails to load, the broken image is hidden and the learner receives a clear note to continue with the written answer and back-side schematic.
-- Added static regression markers for the front-image load/error handlers.
+- Added static regression markers and a browser smoke test that simulates a failed front-image load and checks the learner-facing fallback.
 - Static and Playwright checks are running on the latest staging commit; production remains unchanged.
