@@ -19,7 +19,6 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => !!document.querySelector('#clinova-music-toggle')?.title, null, { timeout: 15000 });
     const homeMusicState = await musicButton.evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
     if (homeMusicState.title !== 'Educational song') throw new Error('Homepage music track did not load: '+JSON.stringify(homeMusicState));
-    await page.waitForFunction(() => true);
     if (!audioRestStatuses.includes(200)) throw new Error('Homepage Supabase audio metadata request did not return HTTP 200: '+JSON.stringify(audioRestStatuses));
     // Stub media playback in CI; the configured public MP3 object is checked separately in Supabase.
     await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
@@ -28,6 +27,7 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
     await musicButton.click();
     await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'false');
+    audioRestStatuses.length = 0;
     await gamesShortcut.click();
     await page.waitForURL('**/app.html#playlab');
     await page.locator('#clinova-quick-dock').waitFor({ state: 'visible' });
