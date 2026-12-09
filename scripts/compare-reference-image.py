@@ -2,7 +2,7 @@ from PIL import Image
 from skimage.metrics import structural_similarity
 import numpy as np, json, os
 reference_path = "file_00000000378481f4aa42572e57b3cb21.png"
-candidate_path = "artifacts/clinova-candidate-1642x909.png"
+candidate_path = "artifacts/clinova-candidate-1672x941.png"
 ref = Image.open(reference_path).convert("RGB")
 cand = Image.open(candidate_path).convert("RGB")
 if ref.size != cand.size:
