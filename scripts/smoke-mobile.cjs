@@ -129,6 +129,21 @@ const { chromium } = require('playwright');
       throw new Error('Flashcard front-image fallback failed: ' + JSON.stringify(frontVisualFallback));
     }
 
+    // Admin flashcard visual editor is present and exposes the metadata-only fields.
+    const visualEditor = await page.evaluate(() => ({
+      panel: !!document.querySelector('#cvFlashcardVisualAdmin'),
+      deck: !!document.querySelector('#cvVisualDeck'),
+      card: !!document.querySelector('#cvVisualCard'),
+      url: !!document.querySelector('#cvVisualUrl'),
+      alt: !!document.querySelector('#cvVisualAlt'),
+      caption: !!document.querySelector('#cvVisualCaption'),
+      prompt: !!document.querySelector('#cvVisualPrompt'),
+      nav: [...document.querySelectorAll('.cv40-admin-nav button')].some(b => b.textContent.includes('Card visuals'))
+    }));
+    if (Object.values(visualEditor).some(value => !value)) {
+      throw new Error('Admin flashcard visual editor is missing a required control: ' + JSON.stringify(visualEditor));
+    }
+
     // Clinical Training must expose all eight distinct, keyboard-accessible skill collections.
     await page.locator('#cvMenuToggle').click();
     await page.locator('#cvSidebar .navitem[data-page="training"]').click();
