@@ -81,5 +81,5 @@
 6. بعد الدمج، انتظر تأكيد نشر GitHub Pages قبل إعلان أن النسخة أصبحت متاحة.
 
 ### إعداد لمرة واحدة قبل تفعيل زر النشر
-يجب إضافة السر `CLINOVA_GITHUB_RELEASE_TOKEN` إلى Supabase Edge Function Secrets. أنشئ Fine-grained personal access token مقيّداً بمستودع `btp099981-afk/clinova-access-hub` مع صلاحية **Actions: Read and write**، ثم خزّنه في أسرار Edge Functions في Supabase. لا ترسله في المحادثة ولا تضعه في HTML أو GitHub. إذا لم يكن السر مضبوطاً، سيعرض الزر أن إعداد النشر غير مكتمل ولن ينشر شيئاً.
+يجب إضافة السر `CLINOVA_GITHUB_RELEASE_TOKEN` إلى Supabase Edge Function Secrets. أنشئ Fine-grained personal access token مقيّداً بمستودع `btp099981-afk/clinova-access-hub` مع صلاحيتَي **Contents: Read-only** و **Actions: Read and write**، ثم خزّنه في أسرار Edge Functions في Supabase. لا ترسله في المحادثة ولا تضعه في HTML أو GitHub. إذا لم يكن السر مضبوطاً، سيعرض الزر أن إعداد النشر غير مكتمل ولن ينشر شيئاً.
 
