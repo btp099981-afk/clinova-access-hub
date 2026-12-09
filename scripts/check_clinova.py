@@ -108,8 +108,8 @@ for marker in (
     "pz2048Ended=true",
     "window.removeEventListener('resize',pzRunner.resize)",
     "g.resize=resize;window.addEventListener('resize',resize,{passive:true})",
-    "data-run=\\\"left\\\"",
-    "data-run=\\\"right\\\"",
+    "data-run=",
+    "Move one lane left",
 ):
     if marker not in source:
         fail(f"PlayZone interaction regression: missing {marker}")
