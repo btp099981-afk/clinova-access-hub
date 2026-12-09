@@ -1328,7 +1328,8 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 </script>
 <script>
 const SUPABASE_URL="https://ovuorbmfyzunjibnnmoh.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J";
+// Temporary compatible public anon JWT: the project's publishable key currently returns HTTP 401 from the Data API.
+const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92dW9yYm1meXp1bmppYm5ubW9oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzQxNzAsImV4cCI6MjExMTQ1MDE3MH0.oW1TweGkKZOPe653cjCUxk4-Kqhz74eN02x4Wew4Mzc";
 let sb=null;
 function isClinovaPasswordRecoveryUrl(){
  const hashParams=new URLSearchParams((location.hash||"").replace(/^#/,""));
@@ -1343,7 +1344,7 @@ function initClinovaSupabase(){
   // Real user access tokens are preserved so authenticated RLS remains intact.
   const clinovaFetch=(input,init={})=>{
    const headers=new Headers(init.headers||{});
-   if(headers.get("Authorization")==="Bearer "+SUPABASE_ANON_KEY)headers.delete("Authorization");
+   if(SUPABASE_ANON_KEY.startsWith("sb_publishable_")&&headers.get("Authorization")==="Bearer "+SUPABASE_ANON_KEY)headers.delete("Authorization");
    return fetch(input,{...init,headers});
   };
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{global:{fetch:clinovaFetch}});
