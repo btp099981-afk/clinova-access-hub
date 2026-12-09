@@ -2846,4 +2846,12 @@ body:has(#page-home.active) #cv-reference-home{display:none!important}
   #page-home.active>.cv-reference-home{min-height:calc(100vh - 84px)!important}
 }
 </style>
+
+<style id="clinova-reference-layout-activation-pass-6">
+/* Override the earlier broad v3-only child selector with a more specific, explicit layer switch. */
+#page-home.active#page-home>.cv-reference-home{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important}
+#page-home.active#page-home>#cv-home-v3{display:none!important}
+#page-home.active#page-home>.cv-reference-home~*{display:none!important}
+#page-home.active#page-home{display:block!important;min-height:100vh!important}
+</style>
 </body></html>
