@@ -1135,7 +1135,60 @@ html{scroll-behavior:smooth}body{background:#f2f7fc!important;color:#183653!impo
 <style id="clinova-3d-illustrations-v1">
 .crd-bot{width:100%;display:flex;justify-content:center;align-items:center;min-height:155px;margin:4px 0}.crd-robot-svg{width:min(100%,190px);height:160px;overflow:visible;filter:drop-shadow(0 12px 13px #010c2d88)}.crd-hero-art{width:38%;opacity:.98}.crd-anatomy-svg{position:absolute;left:0;bottom:0;width:min(100%,330px);height:100%;filter:drop-shadow(0 8px 12px #1674b555)}.crd-orbit{z-index:0;opacity:.5}.crd-assistant{background:radial-gradient(circle at 70% 35%,#165aa0,#092b68 55%,#041638 100%);box-shadow:inset 0 1px 0 #a9eaff66,0 13px 28px #061d4b66}.crd-assistant:before{content:"";position:absolute;inset:7px;border:1px solid #75dfff55;border-radius:17px;pointer-events:none}.crd-bubble{box-shadow:0 8px 18px #00133344,inset 0 1px 0 #fff}.crd-tool,.crd-free-card,.crd-panel{box-shadow:0 8px 18px #0a39751b,inset 0 1px 0 #fff}.crd-tool{transform:translateZ(0);transition:transform .2s,box-shadow .2s}.crd-tool:active,.crd-free-card:active{transform:translateY(2px)}.crd-free-card{box-shadow:0 8px 16px #061a4d55,inset 0 1px 0 #9eeaff55}.crd-feature{box-shadow:inset 0 1px 0 #9ceaff55,0 12px 24px #061d4b2b}
 @media(max-width:760px){.crd-hero-art{width:100%;height:220px}.crd-anatomy-svg{width:210px;left:calc(50% - 105px);opacity:.5}.crd-bot{min-height:120px}.crd-robot-svg{height:130px;width:155px}}
-</style></head>
+</style>
+<style id="claude-visual-integration">
+/* Claude visual assets integrated into the existing Clinova application */
+.cv-human-visual .cv-anatomy-render{
+  width:100%;height:100%;max-width:410px;max-height:340px;object-fit:contain;
+  mix-blend-mode:normal!important;filter:drop-shadow(0 18px 32px #0008);
+  border-radius:24px;animation:cvAnatomyFloat 8s ease-in-out infinite;
+}
+.cv-clinova-robot{
+  position:absolute;z-index:5;right:-7px;bottom:-8px;width:clamp(92px,12vw,142px);
+  aspect-ratio:1;object-fit:cover;border:1px solid #7deaff80;border-radius:22px;
+  box-shadow:0 12px 35px #0009,0 0 28px #2bd9ff44;animation:cvRobotFloat 6s ease-in-out infinite;
+}
+.cv-hero-assistant-label{
+  position:absolute;z-index:6;right:3px;bottom:-17px;padding:5px 9px;border-radius:20px;
+  border:1px solid #64e8e766;background:#06253beF;color:#a9fff5;font-size:8px;
+  font-weight:900;letter-spacing:.08em;box-shadow:0 5px 16px #0006;
+}
+@keyframes cvRobotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.cv-feature-card{isolation:isolate}
+.cv-feature-image{object-fit:contain!important;mix-blend-mode:screen;filter:drop-shadow(0 12px 24px #0008)!important}
+.cv-training-card{position:relative;overflow:hidden;isolation:isolate}
+.cv-training-card:before{
+  content:"";position:absolute;inset:0;z-index:0;opacity:.15;pointer-events:none;
+  background-position:right center;background-repeat:no-repeat;background-size:auto 115%;
+  mask-image:linear-gradient(90deg,transparent 12%,#000 100%);
+}
+.cv-training-card>*{position:relative;z-index:1}
+.cv-training-card:nth-child(1):before{background-image:url("assets/claude/n3.png")}
+.cv-training-card:nth-child(2):before{background-image:url("assets/claude/ic-flask.png")}
+.cv-training-card:nth-child(3):before{background-image:url("assets/claude/n2.png")}
+.cv-training-card:nth-child(4):before{background-image:url("assets/claude/hero-body.png")}
+.cv-training-card:nth-child(5):before{background-image:url("assets/claude/n1.png")}
+.cv-training-card:nth-child(6):before{background-image:url("assets/claude/ic-heart.png")}
+.cv-training-card:nth-child(7):before{background-image:url("assets/claude/n3.png")}
+.cv-training-card:nth-child(8):before{background-image:url("assets/claude/exp.png")}
+.pl-art{background-size:cover!important;background-position:center!important;color:transparent;font-size:0}
+.pl-memory{background-image:linear-gradient(110deg,#061d36a8,#061d3633),url("assets/claude/f-cards.png")!important}
+.pl-anatomy{background-image:linear-gradient(110deg,#061d36a8,#061d3633),url("assets/claude/f-skull.png")!important}
+.pl-blood{background-image:linear-gradient(110deg,#061d36a8,#061d3633),url("assets/claude/n1.png")!important}
+.pl-clinical{background-image:linear-gradient(110deg,#061d36a8,#061d3633),url("assets/claude/n3.png")!important}
+@media(max-width:760px){
+ .cv-human-visual{min-height:250px}
+ .cv-human-visual .cv-anatomy-render{max-height:260px;width:100%}
+ .cv-clinova-robot{width:88px;right:0;bottom:0;border-radius:16px}
+ .cv-hero-assistant-label{right:0;bottom:-13px;font-size:7px}
+ .cv-training-card:before{opacity:.11;background-size:auto 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .cv-human-visual .cv-anatomy-render,.cv-clinova-robot{animation:none!important}
+}
+</style>
+
+</head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
 <button class="cv-menu-toggle" id="cvMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="cvToggleDrawer()"><span></span><span></span><span></span></button>
@@ -1228,8 +1281,8 @@ html{scroll-behavior:smooth}body{background:#f2f7fc!important;color:#183653!impo
 </div>
 <div class="cv-human-visual" aria-label="Illustrated human body and organ systems">
 <div class="cv-medical-grid"></div><div class="cv-body-glow"></div>
-<img id="cvHeroMedicalVisual" class="cv-anatomy-render" src="https://commons.wikimedia.org/wiki/Special:FilePath/Female_with_organs.png" data-default-src="https://commons.wikimedia.org/wiki/Special:FilePath/Female_with_organs.png" alt="Human anatomy illustration showing internal organs; temporary Clinova hero visual" title="Human anatomy — temporary Clinova hero image" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/c/cb/Human_Heart_and_Circulatory_System.png';this.alt='Human heart and circulatory system anatomy illustration'">
-<div class="cv-organ-label cv-label-brain">BRAIN</div><div class="cv-organ-label cv-label-heart">CARDIOVASCULAR</div><div class="cv-organ-label cv-label-lungs">RESPIRATORY</div><div class="cv-organ-label cv-label-gut">DIGESTIVE</div></div>
+<img id="cvHeroMedicalVisual" class="cv-anatomy-render" src="assets/claude/hero-body.png" alt="High-resolution three-dimensional medical body and heart visual for Clinova" title="Clinova medical anatomy visual" loading="eager" fetchpriority="high" decoding="async">
+<div class="cv-organ-label cv-label-brain">BRAIN</div><div class="cv-organ-label cv-label-heart">CARDIOVASCULAR</div><div class="cv-organ-label cv-label-lungs">RESPIRATORY</div><div class="cv-organ-label cv-label-gut">DIGESTIVE</div><img class="cv-clinova-robot" src="assets/claude/robot.png" alt="Clinova three-dimensional medical learning assistant" loading="lazy" decoding="async"><span class="cv-hero-assistant-label">CLINOVA LEARNING ASSISTANT</span></div>
 <div class="cv-hero-stats"><div class="cv-progress-mini"><div class="cv-ring"><b>—</b></div><span>Your Progress</span><strong>Learning dashboard</strong><small>Sign in to track progress</small></div><div class="cv-stat-tile"><span>🎓</span><b>Courses</b><small>Explore pathways</small></div><div class="cv-stat-tile"><span>🛒</span><b>Resources</b><small>Learning library</small></div><div class="cv-stat-tile"><span>⭐</span><b>Quality</b><small>Evidence-informed</small></div><div class="cv-stat-tile"><span>▥</span><b>Practice</b><small>Build clinical skills</small></div></div>
 </div>
 <section class="cv40-upgrade" aria-label="Clinova student experience">
@@ -1246,10 +1299,10 @@ html{scroll-behavior:smooth}body{background:#f2f7fc!important;color:#183653!impo
 </section>
 
 <div class="cv-feature-row">
-<button class="cv-feature-card cv-human-card cv-image-card" onclick="go('training');setTimeout(()=>document.getElementById('cvAnatomyLab')?.scrollIntoView({behavior:'smooth',block:'start'}),180)"><span class="cv-feature-copy"><b>Interactive<br>Human Body</b><small>Explore anatomy and organ systems</small><em>Explore →</em></span><img class="cv-feature-image" src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Human_Heart_and_Circulatory_System.png" alt="Human cardiovascular anatomy" loading="lazy" decoding="async"></button>
-<button class="cv-feature-card cv-ecg-card cv-image-card" onclick="go('practice');setTimeout(()=>document.getElementById('cvEcgLab')?.scrollIntoView({behavior:'smooth',block:'start'}),180)"><span class="cv-feature-copy"><b>ECG Simulator</b><small>Learn to read ECG rhythms</small><em>Try Now →</em></span><img class="cv-feature-image cv-ecg-image" src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Chest_Xray_PA_3-8-2010.png" alt="Diagnostic chest radiograph" loading="lazy" decoding="async"></button>
-<button class="cv-feature-card cv-drug-card cv-image-card" onclick="go('explore')"><span class="cv-feature-copy"><b>Drug Information</b><small>Explore pharmacology and medicines</small><em>Search →</em></span><img class="cv-feature-image" src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=720&q=85" alt="Pharmaceutical capsules" loading="lazy" decoding="async"></button>
-<button class="cv-feature-card cv-games-card cv-image-card" onclick="go('playlab')"><span class="cv-feature-copy"><b>Medical Games</b><small>Play and learn with fun</small><em>Play Now →</em></span><img class="cv-feature-image" src="https://upload.wikimedia.org/wikipedia/commons/7/70/Human_brain_NIH.jpg" alt="Human brain anatomy" loading="lazy" decoding="async"></button>
+<button class="cv-feature-card cv-human-card cv-image-card" onclick="go('training');setTimeout(()=>document.getElementById('cvAnatomyLab')?.scrollIntoView({behavior:'smooth',block:'start'}),180)"><span class="cv-feature-copy"><b>Interactive<br>Human Body</b><small>Explore anatomy and organ systems</small><em>Explore →</em></span><img class="cv-feature-image" src="assets/claude/n1.png" alt="Three-dimensional human heart illustration" loading="lazy" decoding="async"></button>
+<button class="cv-feature-card cv-ecg-card cv-image-card" onclick="go('practice');setTimeout(()=>document.getElementById('cvEcgLab')?.scrollIntoView({behavior:'smooth',block:'start'}),180)"><span class="cv-feature-copy"><b>ECG Simulator</b><small>Learn to read ECG rhythms</small><em>Try Now →</em></span><img class="cv-feature-image cv-ecg-image" src="assets/claude/ic-ecg.png" alt="Three-dimensional ECG medical device illustration" loading="lazy" decoding="async"></button>
+<button class="cv-feature-card cv-drug-card cv-image-card" onclick="go('explore')"><span class="cv-feature-copy"><b>Drug Information</b><small>Explore pharmacology and medicines</small><em>Search →</em></span><img class="cv-feature-image" src="assets/claude/ic-pill.png" alt="Three-dimensional medicine capsule illustration" loading="lazy" decoding="async"></button>
+<button class="cv-feature-card cv-games-card cv-image-card" onclick="go('playlab')"><span class="cv-feature-copy"><b>Medical Games</b><small>Play and learn with fun</small><em>Play Now →</em></span><img class="cv-feature-image" src="assets/claude/n2.png" alt="Three-dimensional brain anatomy illustration" loading="lazy" decoding="async"></button>
 </div>
 <section class="cv-home-professions"><div><span class="section-kicker">ONE PLATFORM · MANY PROFESSIONS</span><h2>Learning for your profession</h2><p>Choose a pathway to explore resources for your field.</p></div><div class="cv-home-profession-list"><button onclick="cvChooseDiscipline('Medicine')">🩺 Medicine</button><button onclick="cvChooseDiscipline('Dentistry')">🦷 Dentistry</button><button onclick="cvChooseDiscipline('Pharmacy')">💊 Pharmacy</button><button onclick="cvChooseDiscipline('Nursing')">🩹 Nursing</button><button onclick="cvChooseDiscipline('Medical Laboratory Sciences')">🧪 Laboratory</button><button onclick="cvChooseDiscipline('Physiotherapy')">🦴 Physiotherapy</button><button onclick="cvChooseDiscipline('Radiography & Imaging')">🩻 Radiography</button><button onclick="cvChooseDiscipline('Public Health & Allied Health')">🌍 Public & Allied Health</button></div></section>
 <div class="cv-dashboard-grid">
