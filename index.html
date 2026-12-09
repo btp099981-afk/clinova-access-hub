@@ -2856,14 +2856,14 @@ body:has(#page-home.active) #cv-reference-home{display:none!important}
 </style>
 
 <style id="clinova-reference-layout-responsive-fallback">
-/* Use the full reference dashboard on wide desktop; retain the tested compact v3 layout on smaller screens. */
+/* The reference dashboard is a sibling of #page-home, not its child. Toggle the real root. */
 @media(max-width:1199px){
- #page-home.active#page-home>.cv-reference-home{display:none!important}
- #page-home.active#page-home>#cv-home-v3{display:block!important}
+ body:has(#page-home.active) #cv-reference-home{display:none!important}
+ body:has(#page-home.active) #cv-home-v3{display:block!important}
 }
 @media(min-width:1200px){
- #page-home.active#page-home>.cv-reference-home{display:block!important}
- #page-home.active#page-home>#cv-home-v3{display:none!important}
+ body:has(#page-home.active) #cv-reference-home{display:block!important;visibility:visible!important;opacity:1!important}
+ body:has(#page-home.active) #cv-home-v3{display:none!important}
 }
 </style>
 </body></html>
