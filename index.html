@@ -2146,90 +2146,7 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
   const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}
   const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');
   w.document.open();
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'<script id="clinova-instructor-studio-script">
-let tsActiveProductId=null,tsActiveProduct=null,tsActiveDeckId=null,tsProducts=[];
-function tsStatus(message,isError=false){const el=document.getElementById("tsStudioStatus");if(el)el.textContent=message||"";if(message)toast(message)}
-async function tsLoadProducts(){
- const box=document.getElementById("tsMyProducts");if(!box)return;
- if(!sb||!currentUser||!["teacher","admin"].includes(currentRole)){box.innerHTML='<div class="notice warn">Sign in with an approved educator account to use this workspace.</div>';return}
- box.innerHTML='<div class="empty">Loading your products…</div>';
- const {data,error}=await sb.from("clinova_products").select("id,title,product_type,status,reference_note,product_code,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
- if(error){box.innerHTML='<div class="notice warn">Could not load your products: '+escapeHtml(error.message)+'</div>';return}
- tsProducts=data||[];
- if(!tsProducts.length){box.innerHTML='<div class="empty">No products yet. Create your first draft using the form.</div>';return}
- box.innerHTML=tsProducts.map(p=>'<article class="request-card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+escapeHtml(p.title)+'</strong><span class="pill-status '+(p.status==="published"?"approved":"")+'">'+escapeHtml(p.status)+'</span></div><p>'+escapeHtml(p.product_type)+' · '+escapeHtml(p.product_code||"No product code")+'</p><div class="request-actions"><button class="btn teal small" type="button" onclick="tsOpenProduct(\''+p.id+'\')">'+(p.product_type==="flashcards"?"Open flashcard studio":"Open draft")+'</button>'+(p.status==="draft"?'<button class="btn light small" type="button" onclick="tsSubmitProduct(\''+p.id+'\')">Submit for review</button>':"")+'</div></article>').join("");
-}
-async function tsCreateProduct(){
- if(!sb||!currentUser||!["teacher","admin"].includes(currentRole)){openAuth();return}
- const title=document.getElementById("tsProductTitle").value.trim(),product_type=document.getElementById("tsProductType").value,product_code=document.getElementById("tsProductCode").value.trim().toUpperCase(),reference_note=document.getElementById("tsReferenceNote").value.trim();
- if(title.length<3){tsStatus("Enter a product title of at least 3 characters.",true);return}
- const {data,error}=await sb.from("clinova_products").insert({owner_id:currentUser.id,title,product_type,product_code:product_code||null,reference_note:reference_note||null,status:"draft"}).select("id,title,product_type,status,product_code,reference_note").single();
- if(error){tsStatus("Could not create product: "+error.message,true);return}
- document.getElementById("tsProductTitle").value="";document.getElementById("tsProductCode").value="";document.getElementById("tsReferenceNote").value="";
- tsStatus("Product draft saved. It is private until reviewed.");await tsLoadProducts();if(product_type==="flashcards")await tsOpenProduct(data.id);
-}
-async function tsOpenProduct(id){
- if(!sb||!currentUser)return;
- const {data:p,error}=await sb.from("clinova_products").select("id,title,product_type,status,product_code,reference_note").eq("id",id).eq("owner_id",currentUser.id).single();
- if(error||!p){toast("This product is unavailable or you do not own it.");return}
- tsActiveProduct=p;tsActiveProductId=p.id;tsActiveDeckId=null;
- const panel=document.getElementById("tsDeckPanel");panel.classList.remove("hidden");
- document.getElementById("tsDeckProductTitle").textContent=p.title;
- document.getElementById("tsDeckProductMeta").textContent=(p.product_code||"No product code")+" · "+p.status+" · "+p.product_type;
- const create=document.getElementById("tsDeckCreateArea"),editor=document.getElementById("tsCardsEditor"),status=document.getElementById("tsDeckStatus");
- if(p.product_type!=="flashcards"){create.classList.add("hidden");editor.classList.add("hidden");status.textContent="Course draft saved. Course modules, lesson media and publication are managed by the administrator Content Studio under the current RLS rules.";panel.scrollIntoView({behavior:"smooth",block:"start"});return}
- const {data:deck,error:deckError}=await sb.from("clinova_flashcard_decks").select("id,title,description,status").eq("product_id",p.id).maybeSingle();
- if(deckError){status.textContent="Could not load deck: "+deckError.message;return}
- if(!deck){create.classList.remove("hidden");editor.classList.add("hidden");document.getElementById("tsDeckTitle").value=p.title;document.getElementById("tsDeckDescription").value="";status.textContent="Create a draft deck for this product. The deck remains private until an administrator publishes it."}
- else{tsActiveDeckId=deck.id;document.getElementById("tsDeckTitle").value=deck.title||p.title;document.getElementById("tsDeckDescription").value=deck.description||"";create.classList.add("hidden");editor.classList.remove("hidden");status.textContent="Draft deck loaded. Add and review your cards below.";await tsLoadCards()}
- panel.scrollIntoView({behavior:"smooth",block:"start"});
-}
-async function tsCreateDeck(){
- if(!tsActiveProductId||!tsActiveProduct||tsActiveProduct.product_type!=="flashcards")return;
- const title=document.getElementById("tsDeckTitle").value.trim(),description=document.getElementById("tsDeckDescription").value.trim();
- if(title.length<3){toast("Enter a deck title.");return}
- const {data,error}=await sb.from("clinova_flashcard_decks").insert({product_id:tsActiveProductId,title,description,status:"draft"}).select("id").single();
- if(error){toast("Could not create deck: "+error.message);return}
- tsActiveDeckId=data.id;document.getElementById("tsDeckCreateArea").classList.add("hidden");document.getElementById("tsCardsEditor").classList.remove("hidden");document.getElementById("tsDeckStatus").textContent="Draft deck created. Add cards; only administrators can publish it.";await tsLoadCards();
-}
-async function tsSaveDeckDetails(){
- if(!tsActiveDeckId)return;const title=document.getElementById("tsDeckTitle").value.trim(),description=document.getElementById("tsDeckDescription").value.trim();if(title.length<3){toast("Enter a deck title.");return}
- const {error}=await sb.from("clinova_flashcard_decks").update({title,description}).eq("id",tsActiveDeckId);if(error){toast("Could not save deck: "+error.message);return}toast("Deck details saved.");
-}
-async function tsLoadCards(){
- const box=document.getElementById("tsCardsList");if(!box||!tsActiveDeckId)return;
- const {data,error}=await sb.from("clinova_flashcards").select("id,card_number,front_content,back_content").eq("deck_id",tsActiveDeckId).order("card_number");
- if(error){box.innerHTML='<div class="notice warn">Could not load cards: '+escapeHtml(error.message)+'</div>';return}
- if(!data?.length){box.innerHTML='<div class="empty">No cards added yet.</div>';return}
- box.innerHTML=data.map(c=>'<article class="cv-instructor-card-row"><strong>Card '+c.card_number+'</strong><p><b>Front:</b> '+escapeHtml(c.front_content)+'</p><p><b>Back:</b> '+escapeHtml(c.back_content)+'</p><button class="btn light small" type="button" onclick="tsDeleteCard(\''+c.id+'\')">Delete draft card</button></article>').join("");
-}
-async function tsAddCard(){
- if(!tsActiveDeckId)return;const front_content=document.getElementById("tsCardFront").value.trim(),back_content=document.getElementById("tsCardBack").value.trim();
- if(front_content.length<3||back_content.length<3){toast("Enter both the card prompt and its explanation.");return}
- const {data:rows,error:readError}=await sb.from("clinova_flashcards").select("card_number").eq("deck_id",tsActiveDeckId).order("card_number",{ascending:false}).limit(1);
- if(readError){toast("Could not determine the next card number: "+readError.message);return}
- const card_number=(rows?.[0]?.card_number||0)+1;
- const {error}=await sb.from("clinova_flashcards").insert({deck_id:tsActiveDeckId,card_number,front_content,back_content,metadata:{source:"Instructor Studio"}});
- if(error){toast("Could not add card: "+error.message);return}
- document.getElementById("tsCardFront").value="";document.getElementById("tsCardBack").value="";toast("Card "+card_number+" saved to draft deck.");await tsLoadCards();
-}
-async function tsDeleteCard(id){
- if(!tsActiveDeckId||!confirm("Delete this draft card?"))return;
- const {error}=await sb.from("clinova_flashcards").delete().eq("id",id).eq("deck_id",tsActiveDeckId);
- if(error){toast("Could not delete card: "+error.message);return}toast("Draft card deleted.");await tsLoadCards();
-}
-async function tsSubmitProduct(id){
- if(!sb||!currentUser)return;const p=tsProducts.find(x=>x.id===id);if(!p||p.status!=="draft")return;
- if(p.product_type==="flashcards"){
-  const {data:deck,error}=await sb.from("clinova_flashcard_decks").select("id").eq("product_id",id).maybeSingle();
-  if(error||!deck){toast("Create a flashcard deck before submitting this product.");return}
-  const {count,error:cardError}=await sb.from("clinova_flashcards").select("id",{count:"exact",head:true}).eq("deck_id",deck.id);
-  if(cardError||!count){toast("Add at least one card before submitting.");return}
- }
- const {error}=await sb.from("clinova_products").update({status:"review"}).eq("id",id).eq("owner_id",currentUser.id);
- if(error){toast("Could not submit product: "+error.message);return}toast("Product submitted for administrator review. It is not published yet.");await tsLoadProducts();
-}
-</script>
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'
 </body></html>');
   w.document.close();w.focus();w.print()
  };
@@ -2968,4 +2885,88 @@ async function cvVisualSaveCard(){
  cvVisualSelectedCard.metadata=metadata;cvVisualPreview();cvVisualSetStatus('Visual details saved for card '+cvVisualSelectedCard.card_number+'.');toast('Flashcard visual details saved.');
 }
 window.addEventListener('clinova-auth-ready',()=>{if(currentRole==='admin'&&document.getElementById('cvVisualDeck'))cvVisualLoadDecks()});
-</script></body></html>
+</script><script id="clinova-instructor-studio-script">
+let tsActiveProductId=null,tsActiveProduct=null,tsActiveDeckId=null,tsProducts=[];
+function tsStatus(message,isError=false){const el=document.getElementById("tsStudioStatus");if(el)el.textContent=message||"";if(message)toast(message)}
+async function tsLoadProducts(){
+ const box=document.getElementById("tsMyProducts");if(!box)return;
+ if(!sb||!currentUser||!["teacher","admin"].includes(currentRole)){box.innerHTML='<div class="notice warn">Sign in with an approved educator account to use this workspace.</div>';return}
+ box.innerHTML='<div class="empty">Loading your products…</div>';
+ const {data,error}=await sb.from("clinova_products").select("id,title,product_type,status,reference_note,product_code,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
+ if(error){box.innerHTML='<div class="notice warn">Could not load your products: '+escapeHtml(error.message)+'</div>';return}
+ tsProducts=data||[];
+ if(!tsProducts.length){box.innerHTML='<div class="empty">No products yet. Create your first draft using the form.</div>';return}
+ box.innerHTML=tsProducts.map(p=>'<article class="request-card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+escapeHtml(p.title)+'</strong><span class="pill-status '+(p.status==="published"?"approved":"")+'">'+escapeHtml(p.status)+'</span></div><p>'+escapeHtml(p.product_type)+' · '+escapeHtml(p.product_code||"No product code")+'</p><div class="request-actions"><button class="btn teal small" type="button" onclick="tsOpenProduct(\''+p.id+'\')">'+(p.product_type==="flashcards"?"Open flashcard studio":"Open draft")+'</button>'+(p.status==="draft"?'<button class="btn light small" type="button" onclick="tsSubmitProduct(\''+p.id+'\')">Submit for review</button>':"")+'</div></article>').join("");
+}
+async function tsCreateProduct(){
+ if(!sb||!currentUser||!["teacher","admin"].includes(currentRole)){openAuth();return}
+ const title=document.getElementById("tsProductTitle").value.trim(),product_type=document.getElementById("tsProductType").value,product_code=document.getElementById("tsProductCode").value.trim().toUpperCase(),reference_note=document.getElementById("tsReferenceNote").value.trim();
+ if(title.length<3){tsStatus("Enter a product title of at least 3 characters.",true);return}
+ const {data,error}=await sb.from("clinova_products").insert({owner_id:currentUser.id,title,product_type,product_code:product_code||null,reference_note:reference_note||null,status:"draft"}).select("id,title,product_type,status,product_code,reference_note").single();
+ if(error){tsStatus("Could not create product: "+error.message,true);return}
+ document.getElementById("tsProductTitle").value="";document.getElementById("tsProductCode").value="";document.getElementById("tsReferenceNote").value="";
+ tsStatus("Product draft saved. It is private until reviewed.");await tsLoadProducts();if(product_type==="flashcards")await tsOpenProduct(data.id);
+}
+async function tsOpenProduct(id){
+ if(!sb||!currentUser)return;
+ const {data:p,error}=await sb.from("clinova_products").select("id,title,product_type,status,product_code,reference_note").eq("id",id).eq("owner_id",currentUser.id).single();
+ if(error||!p){toast("This product is unavailable or you do not own it.");return}
+ tsActiveProduct=p;tsActiveProductId=p.id;tsActiveDeckId=null;
+ const panel=document.getElementById("tsDeckPanel");panel.classList.remove("hidden");
+ document.getElementById("tsDeckProductTitle").textContent=p.title;
+ document.getElementById("tsDeckProductMeta").textContent=(p.product_code||"No product code")+" · "+p.status+" · "+p.product_type;
+ const create=document.getElementById("tsDeckCreateArea"),editor=document.getElementById("tsCardsEditor"),status=document.getElementById("tsDeckStatus");
+ if(p.product_type!=="flashcards"){create.classList.add("hidden");editor.classList.add("hidden");status.textContent="Course draft saved. Course modules, lesson media and publication are managed by the administrator Content Studio under the current RLS rules.";panel.scrollIntoView({behavior:"smooth",block:"start"});return}
+ const {data:deck,error:deckError}=await sb.from("clinova_flashcard_decks").select("id,title,description,status").eq("product_id",p.id).maybeSingle();
+ if(deckError){status.textContent="Could not load deck: "+deckError.message;return}
+ if(!deck){create.classList.remove("hidden");editor.classList.add("hidden");document.getElementById("tsDeckTitle").value=p.title;document.getElementById("tsDeckDescription").value="";status.textContent="Create a draft deck for this product. The deck remains private until an administrator publishes it."}
+ else{tsActiveDeckId=deck.id;document.getElementById("tsDeckTitle").value=deck.title||p.title;document.getElementById("tsDeckDescription").value=deck.description||"";create.classList.add("hidden");editor.classList.remove("hidden");status.textContent="Draft deck loaded. Add and review your cards below.";await tsLoadCards()}
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function tsCreateDeck(){
+ if(!tsActiveProductId||!tsActiveProduct||tsActiveProduct.product_type!=="flashcards")return;
+ const title=document.getElementById("tsDeckTitle").value.trim(),description=document.getElementById("tsDeckDescription").value.trim();
+ if(title.length<3){toast("Enter a deck title.");return}
+ const {data,error}=await sb.from("clinova_flashcard_decks").insert({product_id:tsActiveProductId,title,description,status:"draft"}).select("id").single();
+ if(error){toast("Could not create deck: "+error.message);return}
+ tsActiveDeckId=data.id;document.getElementById("tsDeckCreateArea").classList.add("hidden");document.getElementById("tsCardsEditor").classList.remove("hidden");document.getElementById("tsDeckStatus").textContent="Draft deck created. Add cards; only administrators can publish it.";await tsLoadCards();
+}
+async function tsSaveDeckDetails(){
+ if(!tsActiveDeckId)return;const title=document.getElementById("tsDeckTitle").value.trim(),description=document.getElementById("tsDeckDescription").value.trim();if(title.length<3){toast("Enter a deck title.");return}
+ const {error}=await sb.from("clinova_flashcard_decks").update({title,description}).eq("id",tsActiveDeckId);if(error){toast("Could not save deck: "+error.message);return}toast("Deck details saved.");
+}
+async function tsLoadCards(){
+ const box=document.getElementById("tsCardsList");if(!box||!tsActiveDeckId)return;
+ const {data,error}=await sb.from("clinova_flashcards").select("id,card_number,front_content,back_content").eq("deck_id",tsActiveDeckId).order("card_number");
+ if(error){box.innerHTML='<div class="notice warn">Could not load cards: '+escapeHtml(error.message)+'</div>';return}
+ if(!data?.length){box.innerHTML='<div class="empty">No cards added yet.</div>';return}
+ box.innerHTML=data.map(c=>'<article class="cv-instructor-card-row"><strong>Card '+c.card_number+'</strong><p><b>Front:</b> '+escapeHtml(c.front_content)+'</p><p><b>Back:</b> '+escapeHtml(c.back_content)+'</p><button class="btn light small" type="button" onclick="tsDeleteCard(\''+c.id+'\')">Delete draft card</button></article>').join("");
+}
+async function tsAddCard(){
+ if(!tsActiveDeckId)return;const front_content=document.getElementById("tsCardFront").value.trim(),back_content=document.getElementById("tsCardBack").value.trim();
+ if(front_content.length<3||back_content.length<3){toast("Enter both the card prompt and its explanation.");return}
+ const {data:rows,error:readError}=await sb.from("clinova_flashcards").select("card_number").eq("deck_id",tsActiveDeckId).order("card_number",{ascending:false}).limit(1);
+ if(readError){toast("Could not determine the next card number: "+readError.message);return}
+ const card_number=(rows?.[0]?.card_number||0)+1;
+ const {error}=await sb.from("clinova_flashcards").insert({deck_id:tsActiveDeckId,card_number,front_content,back_content,metadata:{source:"Instructor Studio"}});
+ if(error){toast("Could not add card: "+error.message);return}
+ document.getElementById("tsCardFront").value="";document.getElementById("tsCardBack").value="";toast("Card "+card_number+" saved to draft deck.");await tsLoadCards();
+}
+async function tsDeleteCard(id){
+ if(!tsActiveDeckId||!confirm("Delete this draft card?"))return;
+ const {error}=await sb.from("clinova_flashcards").delete().eq("id",id).eq("deck_id",tsActiveDeckId);
+ if(error){toast("Could not delete card: "+error.message);return}toast("Draft card deleted.");await tsLoadCards();
+}
+async function tsSubmitProduct(id){
+ if(!sb||!currentUser)return;const p=tsProducts.find(x=>x.id===id);if(!p||p.status!=="draft")return;
+ if(p.product_type==="flashcards"){
+  const {data:deck,error}=await sb.from("clinova_flashcard_decks").select("id").eq("product_id",id).maybeSingle();
+  if(error||!deck){toast("Create a flashcard deck before submitting this product.");return}
+  const {count,error:cardError}=await sb.from("clinova_flashcards").select("id",{count:"exact",head:true}).eq("deck_id",deck.id);
+  if(cardError||!count){toast("Add at least one card before submitting.");return}
+ }
+ const {error}=await sb.from("clinova_products").update({status:"review"}).eq("id",id).eq("owner_id",currentUser.id);
+ if(error){toast("Could not submit product: "+error.message);return}toast("Product submitted for administrator review. It is not published yet.");await tsLoadProducts();
+}
+</script>
+</body></html>
