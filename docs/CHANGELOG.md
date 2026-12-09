@@ -19,3 +19,9 @@
 - Added `.github/workflows/publish-clinova.yml` to the default branch. It requires explicit confirmation, reruns static and Playwright checks on staging, and only then merges staging into production.
 - No GitHub token or Supabase service-role key is exposed to client-side code.
 - The production application UI remains on the current live version until the owner explicitly runs the release workflow.
+
+## 2026-12-09 — PlayLab regression coverage
+- Extended the mobile Playwright smoke test to initialise the Bloodstream Runner canvas, start a live round, verify score progression, and confirm that Restart clears score, oxygen and level state.
+- The new test exposed a frame-rate bug: flooring each tiny animation-frame score increment produced zero forever. Changed the accumulator to retain fractional progress and display the integer score.
+- Re-ran both push and pull-request quality workflows on commit `9b98c764ca0e1515d9301cffe94a4fc69d02f2e3`; both completed successfully.
+- The change remains on staging; production was not modified.
