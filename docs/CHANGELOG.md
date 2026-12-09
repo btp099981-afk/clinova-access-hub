@@ -66,3 +66,10 @@
 - Added a graceful error state to the front-side illustration: if an optional image fails to load, the broken image is hidden and the learner receives a clear note to continue with the written answer and back-side schematic.
 - Added static regression markers and a browser smoke test that simulates a failed front-image load and checks the learner-facing fallback.
 - Static and Playwright checks are running on the latest staging commit; production remains unchanged.
+
+## 2026-12-09 — Administrator flashcard visual editor
+- Added an administrator-only visual metadata editor to the dashboard, with deck/card selection and fields for HTTPS/same-origin illustration URL, accessible alt text, caption and recall prompt.
+- Saves only the existing `metadata` JSONB field on `clinova_flashcards`; question/answer text, card numbering, subscription entitlements and review history are not modified.
+- Uses the existing authenticated administrator role and existing Supabase row-level security; no schema or policy changes were made.
+- Added static regression checks and browser smoke coverage for the editor controls and navigation. CI is running on the latest staging changes.
+- Production remains unchanged; PR #1 remains a draft.
