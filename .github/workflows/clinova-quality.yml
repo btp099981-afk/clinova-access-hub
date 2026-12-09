@@ -49,3 +49,18 @@ jobs:
           echo $! > /tmp/clinova-http.pid
       - name: Test mobile navigation and page interactions
         run: node scripts/smoke-mobile.cjs
+      - name: Capture reference-size desktop screenshot
+        run: |
+          mkdir -p artifacts
+          node scripts/capture-reference-home.cjs
+      - name: Measure reference similarity
+        run: |
+          pip install pillow scikit-image numpy
+          python scripts/compare-reference-image.py
+      - name: Upload visual parity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clinova-visual-parity-evidence
+          path: artifacts/
+          if-no-files-found: warn
