@@ -25,3 +25,12 @@
 - The new test exposed a frame-rate bug: flooring each tiny animation-frame score increment produced zero forever. Changed the accumulator to retain fractional progress and display the integer score.
 - Re-ran both push and pull-request quality workflows on commit `9b98c764ca0e1515d9301cffe94a4fc69d02f2e3`; both completed successfully.
 - The change remains on staging; production was not modified.
+
+## 2026-12-09 — PlayZone gameplay and input fixes
+- Number Merge now accepts keyboard arrow keys as well as on-screen controls, tracks merges, detects a full board with no legal moves, and stops accepting moves after the round ends.
+- Bloodstream Runner now exposes only the implemented left/right lane controls; removed misleading vertical controls that did not affect collisions.
+- Runner canvas now resizes with the viewport and removes its resize/keyboard/pointer listeners when the game is stopped or closed.
+- Added browser smoke coverage for deterministic Number Merge keyboard scoring/no-moves detection and Bloodstream Runner lane controls/canvas startup.
+- Added static regression checks for the PlayZone input lifecycle and implemented controls.
+- Current staging push workflow passed static validation and the full Playwright mobile smoke suite. The matching pull-request run is still being checked.
+- Production remains unchanged; all changes are confined to staging.
