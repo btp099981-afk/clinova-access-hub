@@ -73,3 +73,10 @@
 - Uses the existing authenticated administrator role and existing Supabase row-level security; no schema or policy changes were made.
 - Added static regression checks and browser smoke coverage for the editor controls and navigation. CI is running on the latest staging changes.
 - Production remains unchanged; PR #1 remains a draft.
+
+
+## 2026-12-09 — Flashcard visual editor regression coverage
+- Added static checks for the administrator visual studio controls and metadata-save path.
+- Extended the mobile browser smoke suite to verify the deck/card selectors, illustration URL, alt text, caption, recall prompt and editor operations are present and wired.
+- These checks verify the editor interface and code wiring; authenticated Supabase save permissions and real image content still require an administrator-session test.
+- Validation is running on staging; production remains unchanged.
