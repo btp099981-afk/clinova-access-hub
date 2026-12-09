@@ -234,6 +234,18 @@ for marker in (
     if marker not in source:
         fail(f"Administrator Content Studio regression: missing {marker}")
 
+# Universal content studio must match the deployed Supabase schema (no phantom preview_content column).
+for marker in (
+    "from('clinova_content_items').select('id,slug,title,title_ar,content_type,access_level,status,sort_order,section_id,product_id,summary,content,estimated_minutes",
+    "summary:document.getElementById('cuSummary').value.trim(),content,access_level",
+    "document.getElementById('cuContent').value=JSON.stringify(x.content||{},null,2)",
+    "document.getElementById('cuSummary').value=x.summary||''",
+):
+    if marker not in source:
+        fail(f"Universal content studio schema mismatch: missing {marker}")
+if "preview_content" in source or "cuPreviewContent" in source:
+    fail("Universal content studio references a column/input absent from the deployed schema")
+
 # Smart medical media must call the authenticated Edge Function and retain review-before-publish.
 for marker in (
     'id="cvMediaQuery"',
