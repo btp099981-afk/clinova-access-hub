@@ -1,16 +1,26 @@
 const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1672, height: 941 }, deviceScaleFactor: 1 });
+  const viewports = [
+    { name: 'desktop-reference', width: 1672, height: 941 },
+    { name: 'desktop-standard', width: 1366, height: 768 },
+    { name: 'tablet', width: 768, height: 1024 },
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'mobile-compact', width: 360, height: 800 }
+  ];
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
-  await page.goto('http://127.0.0.1:8000/', { waitUntil: 'networkidle', timeout: 45000 }).catch(async () => {
-    await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
-  });
-  await page.locator('#page-home').waitFor({ state: 'visible' });
-  await page.locator('#cv-home-v3 .v3-hero').waitFor({ state: 'visible' });
-  await page.screenshot({ path: 'artifacts/clinova-candidate-1672x941.png', animations: 'disabled' });
+  for (const viewport of viewports) {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
+    page.on('pageerror', e => errors.push(viewport.name + ': ' + e.message));
+    await page.goto('http://127.0.0.1:8000/', { waitUntil: 'networkidle', timeout: 45000 }).catch(async () => {
+      await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
+    });
+    await page.locator('#page-home').waitFor({ state: 'visible' });
+    await page.locator('#cv-home-v3 .v3-hero').waitFor({ state: 'visible' });
+    await page.screenshot({ path: 'artifacts/clinova-' + viewport.name + '.png', animations: 'disabled', fullPage: false });
+    await page.close();
+  }
   await browser.close();
   if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
-  console.log('Captured candidate screenshot at 1672x941.');
+  console.log('Captured 5 viewport screenshots: ' + viewports.map(v => v.name).join(', '));
 })().catch(e => { console.error(e); process.exit(1); });
