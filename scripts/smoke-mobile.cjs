@@ -3,8 +3,9 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const errors = [];
+  const audioRestStatuses = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('response', r => { if (r.url().includes('/rest/v1/clinova_audio_tracks')) console.log('AUDIO REST', r.status(), r.url()); });
+  page.on('response', r => { if (r.url().includes('/rest/v1/clinova_audio_tracks')) { audioRestStatuses.push(r.status()); console.log('AUDIO REST', r.status(), r.url()); } });
   page.on('requestfailed', r => { if (r.url().includes('/rest/v1/clinova_audio_tracks')) console.log('AUDIO REST FAILED', r.url(), r.failure()?.errorText); });
   try {
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
@@ -18,6 +19,8 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => !!document.querySelector('#clinova-music-toggle')?.title, null, { timeout: 15000 });
     const homeMusicState = await musicButton.evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
     if (homeMusicState.title !== 'Educational song') throw new Error('Homepage music track did not load: '+JSON.stringify(homeMusicState));
+    await page.waitForFunction(() => true);
+    if (!audioRestStatuses.includes(200)) throw new Error('Homepage Supabase audio metadata request did not return HTTP 200: '+JSON.stringify(audioRestStatuses));
     // Stub media playback in CI; the configured public MP3 object is checked separately in Supabase.
     await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
     if (await musicButton.getAttribute('aria-pressed') !== 'false') throw new Error('Music must not autoplay.');
@@ -34,6 +37,7 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => !!document.querySelector('#clinova-music-toggle')?.title, null, { timeout: 15000 });
     const appMusicState = await page.locator('#clinova-music-toggle').evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
     if (appMusicState.title !== 'Educational song') throw new Error('Learning app music track did not load: '+JSON.stringify(appMusicState));
+    if (!audioRestStatuses.includes(200)) throw new Error('Learning app Supabase audio metadata request did not return HTTP 200: '+JSON.stringify(audioRestStatuses));
     await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
     // The same controls must remain usable inside the learning application.
     await page.locator('#clinova-music-toggle').click();
