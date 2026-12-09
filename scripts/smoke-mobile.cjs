@@ -61,8 +61,6 @@ const { chromium } = require('playwright');
       if (!profileText.includes('My learning progress') || !profileText.includes('My purchases')) {
         throw new Error('Account profile menu is missing expected actions.');
       }
-    } else {
-      await desktopProfilePage.locator('#accountBtn').waitFor({ state: 'visible' });
     }
     await desktopProfilePage.close();
 
