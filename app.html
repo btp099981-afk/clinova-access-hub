@@ -1337,7 +1337,7 @@ function isClinovaPasswordRecoveryUrl(){
  return hashParams.get("type")==="recovery"||queryParams.get("type")==="recovery"||queryParams.has("code")&&queryParams.get("flow")==="recovery";
 }
 function initClinovaSupabase(){
- if(sb||!window.supabase||!SUPABASE_ANON_KEY.startsWith("sb_publishable_"))return;
+ if(sb||!window.supabase||!SUPABASE_ANON_KEY)return;
  try{
   // Supabase publishable keys belong in the apikey header, not as a JWT bearer.
   // Strip only the SDK's unauthenticated "Bearer <publishable-key>" fallback.
