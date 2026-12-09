@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1642, height: 909 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1672, height: 941 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('http://127.0.0.1:8000/', { waitUntil: 'networkidle', timeout: 45000 }).catch(async () => {
