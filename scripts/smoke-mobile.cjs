@@ -98,16 +98,21 @@ const { chromium } = require('playwright');
 
     // Admin visual editor preview uses safe DOM rendering and rejects unsafe URL schemes.
     const visualEditor = await page.evaluate(() => {
-      const host = document.createElement('div'); host.id = 'cvVisualPreview'; document.body.append(host);
+      // Isolate the preview fixture from the real (possibly hidden) admin editor DOM.
+      const ids = ['cvVisualPreview', 'cvVisualUrl', 'cvVisualAlt', 'cvVisualCaption'];
+      const originals = ids.map(id => document.getElementById(id));
+      originals.forEach(node => node?.remove());
+      const host = document.createElement('div'); host.id = 'cvVisualPreview';
       const url = document.createElement('input'); url.id = 'cvVisualUrl'; url.value = 'https://example.org/teaching.svg';
       const alt = document.createElement('input'); alt.id = 'cvVisualAlt'; alt.value = 'Anatomical teaching diagram';
       const caption = document.createElement('input'); caption.id = 'cvVisualCaption'; caption.value = 'Clinical anatomy overview';
-      document.body.append(url, alt, caption); cvVisualPreview();
+      document.body.append(host, url, alt, caption); cvVisualPreview();
       const image = host.querySelector('img');
       const valid = !!image && image.src === url.value && image.alt === alt.value && host.textContent.includes(caption.value);
       url.value = 'javascript:alert(1)'; cvVisualPreview();
       const unsafeRejected = !host.querySelector('img') && host.textContent.includes('valid HTTPS');
       host.remove(); url.remove(); alt.remove(); caption.remove();
+      originals.forEach(node => { if (node) document.body.append(node); });
       return { valid, unsafeRejected, hasRemoveAction: typeof cvVisualRemoveImage === 'function' };
     });
     if (!visualEditor.valid || !visualEditor.unsafeRejected || !visualEditor.hasRemoveAction) {
