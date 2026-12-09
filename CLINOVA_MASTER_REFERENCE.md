@@ -104,3 +104,24 @@ Use one coherent visual family matching the source image. Each section should ha
 
 ---
 Last verified reference inspection: 2026-12-09.
+
+## 8. Release and administrator publication gate — mandatory
+
+**No update may become visible to students or public visitors automatically.** Uploading code, saving content, committing to GitHub, merging a pull request, or completing a CI workflow is not permission to publish.
+
+### Content and learning materials
+- Lessons, courses, flashcard decks, illustrations, news items, recommendations, and instructor submissions must remain in draft/review state until an authorized Clinova administrator reviews them.
+- The administrator must publish or unpublish these items from the protected Clinova Admin Dashboard. Student-facing queries must expose only published/approved records, subject to the existing access and subscription rules.
+- Uploaded or generated medical images must remain unpublished drafts until administrator review, including source/license attribution where applicable.
+
+### Platform/interface releases
+- A new website build must first be committed to the staging branch and pass the HTML/JavaScript checks plus responsive/mobile interaction tests.
+- Keep the current production site unchanged while staging is being reviewed. Do not auto-deploy staging or publish on ordinary pushes/merges.
+- The production release must require an explicit administrator approval action from the protected Clinova Admin Dashboard. The approval must be authenticated, role-checked, auditable, and tied to the exact tested commit/release candidate. A failed check, missing approval, or changed candidate must block publication.
+- The existing GitHub Actions manual release workflow is only a temporary/manual release mechanism; it is not a substitute for the requested in-platform administrator publishing control. Implement and verify the Admin Dashboard release control before claiming that platform releases can be published there.
+- Never claim that a platform update was published until the administrator approval and production deployment are both confirmed. Report the candidate commit, test results, and release status clearly.
+
+### Non-negotiable safeguards
+- Preserve the currently working production site and all authentication, roles, subscriptions, payments, content access, and Supabase data flows.
+- No automatic publication from instructor submissions, media generation/import, content saves, GitHub commits, or successful CI runs.
+- If the admin release control is not yet implemented or cannot safely trigger a deployment, leave the candidate in staging and state that limitation honestly.
