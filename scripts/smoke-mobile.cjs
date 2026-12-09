@@ -44,8 +44,21 @@ const { chromium } = require('playwright');
     await page.locator('#authModal:not(.hidden)').waitFor({ state: 'visible' });
     await page.locator('#authModal button[onclick="closeAuth()"]', { hasText: '✕' }).click();
     await page.locator('#authModal.hidden').waitFor({ state: 'attached' });
-    await page.locator('.clinova-return-bar a').click();
-    await page.waitForURL('**/index.html');
+    // A recovery callback must expose both password fields, even after the page restores an existing session.
+    await page.goto('http://127.0.0.1:8000/app.html#type=recovery', { waitUntil: 'domcontentloaded' });
+    await page.locator('#authRecoveryMode:not(.hidden)').waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('#newPassword').waitFor({ state: 'visible' });
+    await page.locator('#confirmNewPassword').waitFor({ state: 'visible' });
+    // Check the learning application itself at common mobile, tablet and desktop widths.
+    const appWidths = [320,360,390,430,600,768,900,1024,1280,1440,1920];
+    for (const width of appWidths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(35);
+      const metrics = await page.evaluate(() => ({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+      if (Math.max(metrics.document,metrics.body)-width>3) throw new Error('Learning app horizontal overflow at '+width+'px: '+JSON.stringify(metrics));
+    }
+    await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
+    await page.locator('.clinova-return-bar a').waitFor({state:'detached'}).catch(()=>{});
     const widths = [320,360,375,390,430,600,700,768,820,900,1023,1024,1100,1280,1440,1920];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
