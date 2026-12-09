@@ -80,3 +80,5 @@
 - Extended the mobile browser smoke suite to verify the deck/card selectors, illustration URL, alt text, caption, recall prompt and editor operations are present and wired.
 - These checks verify the editor interface and code wiring; authenticated Supabase save permissions and real image content still require an administrator-session test.
 - Validation is running on staging; production remains unchanged.
+
+- Follow-up validation fix: narrowed the static safety assertion to the visual editor's save handler, avoiding false positives from unrelated existing flashcard code. The corrected check is included in the current staging head and awaits a fresh CI run.
