@@ -25,6 +25,7 @@ Production URL: https://btp099981-afk.github.io/clinova-access-hub/
 - Admin-only release control and the protected GitHub Actions release workflow are implemented on staging; production requires an explicit owner-triggered release.
 - Staging contains the shared visual refresh, inline global search and persistent optional audio player.
 - Flashcards now include a responsive active-recall orientation (think, reveal, rate) above the existing deck catalogue; printed-card lookup, deck access checks, review controls and ratings remain on their original code paths. Static and Playwright coverage has been added; the current commit is awaiting CI.
+- The flashcard reader now supports optional metadata-backed illustrations (HTTPS/same-origin only) and contains long answers within a responsive scrollable card face. Existing deck access and review RPC paths are unchanged; new static and Playwright checks are included and awaiting CI.
 - Mobile Playwright coverage includes inline search, notifications, account entry, theme changes, PlayLab visibility, the standalone Bloodstream Runner canvas, responsive widths and PWA registration.
 - PlayZone Number Merge now supports keyboard and touch controls, score accumulation, and a no-legal-moves terminal state; Bloodstream Runner uses implemented horizontal lane controls and cleans up input/resize listeners.
 - The latest gameplay smoke suite passed on commit d415d600da11f8e894f2b778203c779429fdb02a in both push and pull-request workflows. Documentation updates are now triggering a fresh validation run.
