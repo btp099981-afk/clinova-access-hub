@@ -1122,6 +1122,123 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 }
 
 </style>
+
+<style id="clinova-device-adaptation-final">
+/* Clinova responsive system: phone, small phone, tablet, laptop and wide desktop.
+   Additive only: preserves the existing application markup, routes and Supabase logic. */
+html{min-width:320px;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;width:100%;overflow-x:hidden}
+#cvLayout,.layout,.main,.page,.page.active{min-width:0;max-width:100%}
+#cvLayout{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;align-items:stretch;width:100%;margin:0;gap:0}
+.cv-ref-topbar{display:flex!important;position:sticky!important;top:0!important;z-index:10020!important;width:100%;min-height:72px;height:auto;flex-wrap:nowrap;gap:clamp(8px,1.3vw,18px);padding-inline:clamp(12px,2vw,28px)}
+.cv-ref-topbar .brand,.cv-ref-topbar .top-actions{flex:0 0 auto;min-width:0}
+.cv-top-search{flex:1 1 320px;min-width:110px;max-width:620px}
+.cv-menu-toggle{display:none!important}
+#cvSidebar.cv-ref-sidebar{position:sticky!important;inset:auto!important;top:72px!important;left:auto!important;right:auto!important;width:248px!important;height:calc(100dvh - 72px)!important;min-height:0!important;max-height:none!important;transform:none!important;display:flex!important;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;border-radius:0!important;z-index:30!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#cvSidebar .cv-drawer-head{display:none!important}
+#cvSidebar .cv-drawer-search{display:none!important}
+#cvSidebar .navitem{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#cvDrawerBackdrop{display:none!important}
+.main{width:100%;max-width:none!important;min-width:0;padding:clamp(14px,2vw,30px)!important;padding-bottom:calc(36px + env(safe-area-inset-bottom))!important}
+#page-home,#page-home>*,#cv-home-v3{min-width:0;max-width:100%}
+#cv-home-v3 img,#cv-home-v3 svg,.main img,.main video,.main iframe,.main canvas{max-width:100%;height:auto}
+#cv-home-v3 button,.main button,.main input,.main select,.main textarea{max-width:100%;min-width:0}
+.main :is(.grid,.cards,.course-grid,.feature-grid,.cv-dashboard-grid,.cv-feature-row){min-width:0}
+.main :is(.panel,.feature,.tile,.product-card,.cv-dash-panel,.cv-feature-card){min-width:0;overflow-wrap:anywhere}
+.main :is(input,select,textarea){font-size:16px;max-width:100%}
+.table-wrap,.table-container,.cv-admin-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(min-width:1500px){#cvLayout{grid-template-columns:270px minmax(0,1fr)!important}#cvSidebar.cv-ref-sidebar{width:270px!important}.main{padding-inline:clamp(28px,3vw,52px)!important}}
+@media(min-width:701px) and (max-width:1100px){
+ .cv-ref-topbar{min-height:66px;height:66px;padding-inline:14px;gap:10px}
+ .cv-menu-toggle{display:flex!important;flex:0 0 38px;align-items:center;justify-content:center}
+ .cv-top-search{flex:1 1 auto;max-width:none}
+ #cvLayout{display:block!important;width:100%!important}
+ #cvSidebar.cv-ref-sidebar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(310px,82vw)!important;height:100dvh!important;max-height:100dvh!important;transform:translateX(-110%)!important;transition:transform .24s ease!important;z-index:10050!important;border-radius:0 18px 18px 0!important;padding:18px 14px calc(24px + env(safe-area-inset-bottom))!important;box-shadow:20px 0 65px #0009!important}
+ #cvSidebar.cv-ref-sidebar.open{transform:translateX(0)!important}
+ #cvSidebar .cv-drawer-head,#cvSidebar .cv-drawer-search{display:flex!important}
+ #cvDrawerBackdrop{display:none!important;position:fixed!important;inset:0!important;z-index:10040!important;background:#020817bd!important;backdrop-filter:blur(3px)}
+ #cvDrawerBackdrop.show{display:block!important}
+ .main{padding:18px!important}
+ #cv-home-v3 .v3-hero{grid-template-columns:minmax(0,1fr) minmax(190px,.75fr)!important}
+ #cv-home-v3 .v3-ai{grid-column:1/-1}
+ #cv-home-v3 .v3-row,#cv-home-v3 .v3-content-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ .cv-ref-topbar{height:62px!important;min-height:62px!important;padding:0 10px!important;gap:8px!important}
+ .cv-menu-toggle{display:flex!important;flex:0 0 36px;width:36px;height:36px;align-items:center;justify-content:center}
+ .cv-ref-topbar .brand{gap:7px;min-width:0;flex:0 1 auto}
+ .cv-ref-topbar .brandname{font-size:16px!important;letter-spacing:1px}
+ .cv-ref-topbar .brandname small{font-size:8px;letter-spacing:1px}
+ .cv-brandmark{width:34px!important;height:34px!important}
+ .cv-top-search{display:none!important}
+ .cv-ref-actions{margin-left:auto!important;gap:5px!important;min-width:0}
+ .cv-ref-actions button,.cv-ref-actions .top-btn{min-width:34px;min-height:34px;padding:6px 8px!important;font-size:11px!important}
+ #cvLayout{display:block!important;width:100%!important;min-height:calc(100dvh - 62px)!important}
+ #cvSidebar.cv-ref-sidebar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(300px,88vw)!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;transform:translateX(-110%)!important;transition:transform .24s ease!important;z-index:10050!important;padding:15px 13px calc(24px + env(safe-area-inset-bottom))!important;border-radius:0 18px 18px 0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+ #cvSidebar.cv-ref-sidebar.open{transform:translateX(0)!important}
+ #cvSidebar .cv-drawer-head,#cvSidebar .cv-drawer-search{display:flex!important}
+ #cvSidebar .navitem{min-height:45px!important;width:100%!important;flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;padding:10px 12px!important;font-size:13px!important;white-space:normal!important}
+ #cvDrawerBackdrop{display:none!important;position:fixed!important;inset:0!important;z-index:10040!important;background:#020817bd!important;backdrop-filter:blur(3px)}
+ #cvDrawerBackdrop.show{display:block!important}
+ .main{padding:12px 10px calc(24px + env(safe-area-inset-bottom))!important;width:100%!important;overflow-x:clip!important}
+ .page-title{align-items:flex-start;flex-wrap:wrap}
+ #cv-home-v3{padding-inline:0!important}
+ #cv-home-v3 .v3-hero{display:flex!important;flex-direction:column!important;gap:14px!important;padding:20px 14px!important;min-height:0!important}
+ #cv-home-v3 .v3-medical-art{width:100%!important;max-width:100%!important;min-height:150px!important;max-height:210px!important;order:0}
+ #cv-home-v3 .v3-medical-art img{max-height:200px!important;object-fit:contain!important}
+ #cv-home-v3 .v3-hero-copy{width:100%!important;max-width:100%!important;order:1;transform:none!important}
+ #cv-home-v3 .v3-hero-copy h1{font-size:clamp(34px,10vw,48px)!important;line-height:1.08!important;overflow-wrap:anywhere}
+ #cv-home-v3 .v3-hero-copy p{font-size:13px;line-height:1.65}
+ #cv-home-v3 .v3-ai{width:100%!important;max-width:100%!important;order:2;transform:none!important}
+ #cv-home-v3 .v3-actions,#cv-home-v3 .v3-hero-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+ #cv-home-v3 .v3-actions button,#cv-home-v3 .v3-hero-actions button{flex:1 1 145px;white-space:normal;min-height:42px}
+ #cv-home-v3 .v3-row,#cv-home-v3 .v3-content-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #cv-home-v3 .v3-panel,#cv-home-v3 .v3-tool,#cv-home-v3 .v3-free-card{min-width:0!important;padding:12px!important}
+ #cv-home-v3 .v3-panel h2,#cv-home-v3 .v3-panel h3{font-size:14px!important;overflow-wrap:anywhere}
+ #cv-home-v3 .v3-panel p,#cv-home-v3 .v3-tool small,#cv-home-v3 .v3-free-card small{font-size:11px!important;line-height:1.5}
+ .main :is(.grid,.cards,.course-grid,.feature-grid,.cv-dashboard-grid,.cv-feature-row){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .main :is(.stats,.cv-hero-stats){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .main :is(.tile-list,.formgrid){grid-template-columns:minmax(0,1fr)!important}
+ .main :is(.feature,.product-card,.tile,.panel,.stat){padding:12px!important}
+ .main :is(h1){font-size:clamp(22px,6vw,30px)}
+ .main :is(h2){font-size:clamp(18px,5vw,23px)}
+ .main :is(p,li){overflow-wrap:anywhere}
+ .flashcard{height:410px!important;min-height:410px!important}
+ #flashArea .flashcard,#flashArea .flash-inner{height:460px!important;min-height:460px!important}
+ .flash-controls{gap:7px;flex-wrap:wrap}
+ .flash-controls button{min-height:40px}
+ .form-actions{gap:7px}
+ .form-actions .btn{flex:1 1 130px;min-height:40px}
+ .auth-modal{padding:10px;align-items:center}
+ .auth-modal .panel{max-height:calc(100dvh - 20px);overflow:auto}
+ .cv-float-game{bottom:calc(12px + env(safe-area-inset-bottom))!important;right:10px!important}
+ .footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+ .cv-ref-topbar .brandname small{display:none}
+ .cv-ref-actions .cv-guide-btn,.cv-ref-actions .cv-account-btn{display:none!important}
+ #cv-home-v3 .v3-row,#cv-home-v3 .v3-content-grid{grid-template-columns:minmax(0,1fr)!important}
+ .main :is(.grid,.cards,.course-grid,.feature-grid,.cv-dashboard-grid,.cv-feature-row){grid-template-columns:minmax(0,1fr)!important}
+ .main :is(.stats,.cv-hero-stats){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .main .section-head{align-items:flex-start;flex-wrap:wrap}
+ .flash-controls>*{flex:1 1 40%}
+}
+@media(max-width:360px){
+ .cv-ref-topbar{padding-inline:7px!important;gap:5px!important}
+ .cv-ref-topbar .brandname{font-size:14px!important}
+ .cv-ref-actions button{padding:5px!important}
+ .main{padding-inline:8px!important}
+ .main :is(.stats,.cv-hero-stats){grid-template-columns:minmax(0,1fr)!important}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+ #cvSidebar.cv-ref-sidebar{width:min(280px,70vw)!important}
+ .cv-ref-topbar{min-height:54px;height:54px!important}
+ .main{padding-top:10px!important}
+ .auth-modal .panel{max-height:90dvh}
+}
+@media(prefers-reduced-motion:reduce){#cvSidebar.cv-ref-sidebar{transition:none!important}}
+@media print{.cv-ref-topbar,#cvSidebar,#cvDrawerBackdrop,.cv-float-game{display:none!important}.main{padding:0!important}body{background:#fff!important;color:#000!important}}
+</style>
 </head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
