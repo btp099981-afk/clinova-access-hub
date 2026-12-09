@@ -7,6 +7,28 @@ const { chromium } = require('playwright');
   try {
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
     if (!(await page.title()).includes('Clinova')) throw new Error('Stitch title is not active.');
+    // Verify persistent quick actions and the opt-in original ambient soundtrack.
+    await page.locator('#clinova-quick-dock').waitFor({ state: 'visible' });
+    const gamesShortcut = page.locator('#clinova-games-shortcut');
+    if (await gamesShortcut.getAttribute('href') !== './app.html#playlab') throw new Error('Games shortcut does not route to PlayLab.');
+    const musicButton = page.locator('#clinova-music-toggle');
+    await musicButton.waitFor({ state: 'visible' });
+    if (await musicButton.getAttribute('aria-pressed') !== 'false') throw new Error('Music must not autoplay.');
+    await musicButton.click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
+    await musicButton.click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'false');
+    await gamesShortcut.click();
+    await page.waitForURL('**/app.html#playlab');
+    await page.locator('#clinova-quick-dock').waitFor({ state: 'visible' });
+    await page.locator('#clinova-games-shortcut').waitFor({ state: 'visible' });
+    await page.locator('#clinova-music-toggle').waitFor({ state: 'visible' });
+    // The same controls must remain usable inside the learning application.
+    await page.locator('#clinova-music-toggle').click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
+    await page.locator('#clinova-music-toggle').click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'false');
+    await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
     await page.locator('#mobile-menu-btn').waitFor({ state: 'visible' });
     await page.locator('#sidebar').waitFor({ state: 'attached' });
     await page.locator('#mobile-menu-btn').click();
