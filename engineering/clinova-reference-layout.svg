@@ -1,43 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
 <defs>
- <linearGradient id="nav" x2="0" y2="1"><stop stop-color="#071b49"/><stop offset="1" stop-color="#0b3475"/></linearGradient>
- <linearGradient id="hero" x2="1" y2="1"><stop stop-color="#d9edff"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#cce8ff"/></linearGradient>
- <linearGradient id="ai" x2="1" y2="1"><stop stop-color="#0878dc"/><stop offset="1" stop-color="#061b52"/></linearGradient>
- <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#092b60" flood-opacity=".17"/></filter>
+ <linearGradient id="nav" x2="0" y2="1"><stop stop-color="#061a43"/><stop offset="1" stop-color="#082c68"/></linearGradient>
+ <linearGradient id="hero" x2="1" y2="1"><stop stop-color="#d8eaff"/><stop offset=".5" stop-color="#f8fbff"/><stop offset="1" stop-color="#d5e9ff"/></linearGradient>
+ <linearGradient id="ai" x2="1" y2="1"><stop stop-color="#0874d2"/><stop offset="1" stop-color="#041c54"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#092b60" flood-opacity=".18"/></filter>
  </defs>
- <rect width="1440" height="900" fill="#edf4ff"/>
- <rect x="0" y="0" width="150" height="900" fill="url(#nav)"/>
- <rect x="150" y="0" width="1290" height="66" fill="#e6f1ff"/>
- <text x="75" y="45" fill="#fff" font-family="Arial" font-size="22" font-weight="bold" text-anchor="middle">CLINOVA</text>
- <g fill="#dcecff" font-family="Arial" font-size="14" text-anchor="middle">
- <text x="75" y="112">⌂  Home</text><text x="75" y="164">▣  Courses</text><text x="75" y="216">▤  Flashcards</text><text x="75" y="268">✚  Clinical</text><text x="75" y="320">◉  Assessments</text><text x="75" y="372">⚕  Tools</text><text x="75" y="424">▧  News</text><text x="75" y="476">▣  Store</text><text x="75" y="528">◎  Community</text></g>
- <rect x="174" y="88" width="810" height="245" rx="24" fill="url(#hero)" stroke="#b6d5f6" filter="url(#shadow)"/>
- <rect x="1002" y="88" width="414" height="245" rx="24" fill="url(#ai)" stroke="#248be0" filter="url(#shadow)"/>
- <rect x="194" y="108" width="260" height="205" rx="18" fill="#0b5db0" opacity=".12"/>
- <circle cx="325" cy="207" r="75" fill="#36d7f4" opacity=".35"/>
- <path d="M325 145 C270 190 290 252 325 267 C360 252 380 190 325 145Z" fill="#0878d8" opacity=".8"/>
- <text x="485" y="172" fill="#0875d9" font-family="Arial" font-size="54" font-weight="bold">Clinova</text>
- <text x="485" y="208" fill="#163b73" font-family="Arial" font-size="22">Medical Learning Platform</text>
- <text x="485" y="245" fill="#6681a5" font-family="Arial" font-size="16">Learn • Practice • Advance</text>
- <rect x="485" y="266" width="130" height="32" rx="16" fill="#0878df"/><text x="550" y="287" fill="#fff" font-family="Arial" font-size="13" text-anchor="middle">Explore Clinova</text>
- <text x="1030" y="126" fill="#fff" font-family="Arial" font-size="22" font-weight="bold">Clinova AI</text>
- <circle cx="1305" cy="214" r="48" fill="#a9eaff" opacity=".9"/><rect x="1269" y="182" width="72" height="60" rx="24" fill="#fff"/><circle cx="1290" cy="209" r="6" fill="#0875d9"/><circle cx="1320" cy="209" r="6" fill="#0875d9"/>
- <rect x="1030" y="157" width="215" height="82" rx="15" fill="#f5fbff"/><text x="1048" y="188" fill="#123d78" font-family="Arial" font-size="14">How can I help</text><text x="1048" y="209" fill="#123d78" font-family="Arial" font-size="14">your learning today?</text>
- <g filter="url(#shadow)">
- <rect x="174" y="354" width="810" height="170" rx="20" fill="#fff" stroke="#c8dcf7"/>
- <rect x="1002" y="354" width="414" height="170" rx="20" fill="#fff" stroke="#c8dcf7"/>
- <rect x="174" y="545" width="810" height="170" rx="20" fill="#08265f" stroke="#2679ce"/>
- <rect x="1002" y="545" width="414" height="170" rx="20" fill="#fff" stroke="#c8dcf7"/>
- </g>
- <g font-family="Arial" font-weight="bold" font-size="19"><text x="198" y="388" fill="#103b79">Medical Tools</text><text x="1026" y="388" fill="#103b79">Health News</text><text x="198" y="580" fill="#fff">Free Learning</text><text x="1026" y="580" fill="#103b79">Interactive Feature</text></g>
- <g fill="#e8f2ff" stroke="#9fc6f4"><rect x="198" y="410" width="145" height="88" rx="12"/><rect x="356" y="410" width="145" height="88" rx="12"/><rect x="514" y="410" width="145" height="88" rx="12"/><rect x="672" y="410" width="145" height="88" rx="12"/><rect x="830" y="410" width="130" height="88" rx="12"/></g>
- <g fill="#163d79" font-family="Arial" font-size="13" text-anchor="middle"><text x="270" y="458">Drug Guide</text><text x="428" y="458">BMI</text><text x="586" y="458">ECG</text><text x="744" y="458">Heart Rate</text><text x="895" y="458">Labs</text></g>
- <g fill="#15417d" font-family="Arial" font-size="13"><text x="1028" y="426">Medical research update</text><text x="1028" y="455">Evidence-based clinical news</text><text x="1028" y="484">Source • Date • Read</text></g>
- <g fill="#164f98" stroke="#3d92e0"><rect x="198" y="603" width="175" height="88" rx="12"/><rect x="386" y="603" width="175" height="88" rx="12"/><rect x="574" y="603" width="175" height="88" rx="12"/><rect x="762" y="603" width="198" height="88" rx="12"/></g>
- <g fill="#fff" font-family="Arial" font-size="13" text-anchor="middle"><text x="285" y="650">Flashcards</text><text x="473" y="650">Anatomy Atlas</text><text x="661" y="650">ECG Practice</text><text x="861" y="650">Video Lessons</text></g>
- <g fill="#143b76" font-family="Arial" font-size="14"><text x="1028" y="627">Clinical case of the day</text><text x="1028" y="657">Interactive practice panel</text><text x="1028" y="687">Explore activity →</text></g>
- <rect x="174" y="736" width="1242" height="95" rx="18" fill="#fff" stroke="#c8dcf7" filter="url(#shadow)"/>
- <text x="198" y="772" fill="#103b79" font-family="Arial" font-size="19" font-weight="bold">Clinova Community</text><text x="198" y="800" fill="#6681a5" font-family="Arial" font-size="14">Questions • Case discussions • Learner collaboration</text>
- <rect x="174" y="850" width="1242" height="34" rx="10" fill="#061b49"/><text x="795" y="872" fill="#d9eaff" font-family="Arial" font-size="13" text-anchor="middle">CLINOVA BY BILZAVO • MEDICAL LEARNING</text>
- <text x="1420" y="24" fill="#44638e" font-family="Arial" font-size="10" text-anchor="end">ENGINEERING SCHEMATIC — NOT THE ORIGINAL SCREENSHOT</text>
+ <rect width="1672" height="941" fill="#eaf2ff"/>
+ <rect width="185" height="941" fill="url(#nav)"/>
+ <g fill="#dff7ff" font-family="Arial" text-anchor="middle"><path d="M43 28Q68 16 89 31V69Q67 55 43 65Z M135 28Q111 16 91 31V69Q112 55 135 65Z" fill="none" stroke="#24d9ff" stroke-width="4"/><text x="92" y="112" font-size="27" font-weight="bold">Clinova</text><text x="92" y="135" font-size="15">by Bilzavo</text></g>
+ <g fill="#eff7ff" font-family="Arial" font-size="15" text-anchor="middle"><rect x="15" y="160" width="154" height="47" rx="14" fill="#0878ef"/><text x="92" y="189" font-weight="bold">الرئيسية</text><text x="92" y="244">الدروس</text><text x="92" y="299">البطاقات التفاعلية</text><text x="92" y="354">التدريب السريري</text><text x="92" y="409">الاختبارات</text><text x="92" y="464">الأدوات الطبية</text><text x="92" y="519">الأخبار الصحية</text><text x="92" y="574">المتجر</text><text x="92" y="629">المجتمع</text><text x="92" y="684">حول المنصة</text></g>
+ <rect x="185" y="0" width="1487" height="410" fill="url(#hero)"/>
+ <rect x="185" y="0" width="440" height="410" fill="#0d579a" opacity=".10"/>
+ <g filter="url(#shadow)"><rect x="1108" y="92" width="527" height="316" rx="22" fill="url(#ai)" stroke="#3ecaff" stroke-width="2"/></g>
+ <text x="1367" y="130" fill="#fff" font-family="Arial" font-size="19" text-anchor="middle">مساعد Clinova الذكي</text><rect x="1145" y="168" width="278" height="113" rx="22" fill="#edf6ff"/><text x="1284" y="208" fill="#123d78" font-family="Arial" font-size="16" text-anchor="middle">مرحباً بك في Clinova</text><text x="1284" y="237" fill="#123d78" font-family="Arial" font-size="14" text-anchor="middle">أنا مساعدك الذكي</text><circle cx="1565" cy="238" r="58" fill="#aeeaff"/><rect x="1523" y="204" width="84" height="66" rx="24" fill="#fff"/><circle cx="1547" cy="235" r="7" fill="#0875d9"/><circle cx="1582" cy="235" r="7" fill="#0875d9"/>
+ <text x="873" y="195" fill="#0875d9" font-family="Arial" font-size="104" font-weight="bold" text-anchor="middle">Clinova</text><text x="873" y="239" fill="#0b2d66" font-family="Arial" font-size="31" font-weight="bold" text-anchor="middle">Your Medical Learning Hub</text><text x="873" y="274" fill="#174b8b" font-family="Arial" font-size="19" text-anchor="middle">تعلّم أعمق .. تدرب بذكاء .. وحقق مستقبلك</text>
+ <rect x="641" y="342" width="188" height="48" rx="24" fill="#fff" stroke="#b5d1f5"/><rect x="841" y="342" width="194" height="48" rx="24" fill="#0878ef"/><text x="735" y="372" fill="#103d7e" font-family="Arial" font-size="14" text-anchor="middle">شاهد العرض التوضيحي</text><text x="938" y="372" fill="#fff" font-family="Arial" font-size="14" text-anchor="middle">ابدأ رحلتك الآن</text>
+ <g filter="url(#shadow)"><rect x="200" y="425" width="392" height="193" rx="20" fill="url(#ai)"/><rect x="605" y="425" width="671" height="193" rx="20" fill="#fff" stroke="#b9d5f8"/><rect x="1286" y="425" width="350" height="283" rx="20" fill="#fff" stroke="#b9d5f8"/><rect x="200" y="633" width="442" height="205" rx="20" fill="#08265f"/><rect x="655" y="633" width="619" height="205" rx="20" fill="#08265f"/><rect x="1286" y="721" width="350" height="117" rx="20" fill="#fff" stroke="#b9d5f8"/></g>
+ <g font-family="Arial" font-size="18" font-weight="bold"><text x="220" y="466" fill="#fff">حمّل تطبيق Clinova</text><text x="1250" y="457" fill="#103b79" text-anchor="end">أدوات طبية مصغرة</text><text x="1610" y="457" fill="#103b79" text-anchor="end">أحدث الأخبار الصحية</text><text x="220" y="678" fill="#fff">تجربة تعليمية تفاعلية</text><text x="1250" y="678" fill="#fff" text-anchor="end">محتوى المنصة المجاني</text><text x="1610" y="750" fill="#103b79" text-anchor="end">مجتمع Clinova</text></g>
+ <g fill="#eaf3ff" stroke="#c5dcfa"><rect x="615" y="459" width="127" height="142" rx="17"/><rect x="751" y="459" width="127" height="142" rx="17"/><rect x="887" y="459" width="127" height="142" rx="17"/><rect x="1023" y="459" width="127" height="142" rx="17"/><rect x="1159" y="459" width="107" height="142" rx="17"/></g>
+ <g fill="#153d77" font-family="Arial" font-size="13" text-anchor="middle"><text x="678" y="545">البحث عن دواء</text><text x="814" y="545">حاسبة BMI</text><text x="950" y="545">مخطط ECG</text><text x="1086" y="545">حاسبة الجرعات</text><text x="1212" y="545">تحليل النتائج</text></g>
+ <g fill="#164f98" stroke="#3d92e0"><rect x="682" y="691" width="131" height="128" rx="16"/><rect x="825" y="691" width="131" height="128" rx="16"/><rect x="968" y="691" width="131" height="128" rx="16"/><rect x="1111" y="691" width="143" height="128" rx="16"/></g>
+ <g fill="#fff" font-family="Arial" font-size="13" text-anchor="middle"><text x="747" y="760">أطلس تشريحي</text><text x="890" y="760">تفاعلي ECG</text><text x="1033" y="760">بطاقات تعليمية</text><text x="1182" y="760">دروس فيديو</text></g>
+ <g fill="#123d78" font-family="Arial" font-size="14"><text x="1308" y="501">اكتشاف جديد في علاج القلب</text><text x="1308" y="573">تطورات الذكاء الاصطناعي</text><text x="1308" y="645">نصائح صحية</text><text x="1308" y="788">شارك رأيك أو اقتراحاتك</text></g>
+ <rect x="0" y="854" width="1672" height="87" rx="16" fill="url(#nav)"/><text x="28" y="899" fill="#fff" font-family="Arial" font-size="22" font-weight="bold">Clinova</text><text x="1290" y="901" fill="#fff" font-family="Arial" font-size="15">تابعنا على   ▶   ✈   ☎</text>
+ <g stroke="#7da7d8" stroke-dasharray="5 5" fill="none"><rect x="185" y="0" width="1487" height="410"/><rect x="200" y="425" width="1436" height="193"/><rect x="200" y="633" width="1436" height="205"/></g>
+ <text x="1650" y="18" fill="#44638e" font-family="Arial" font-size="10" text-anchor="end">1672 × 941 REFERENCE GEOMETRY / ENGINEERING SCHEMATIC</text>
 </svg>
