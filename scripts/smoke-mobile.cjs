@@ -102,6 +102,33 @@ const { chromium } = require('playwright');
         new Set(trainingCards.headings).size !== 8 || trainingCards.labels.some(label => !label)) {
       throw new Error('Clinical Training hub structure or mobile layout failed: ' + JSON.stringify(trainingCards));
     }
+    // Assessments hub must expose four accessible practice pathways and adapt to screen size.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#cvMenuToggle').click();
+    await page.locator('#cvSidebar .navitem[data-page="practice"]').click();
+    await page.locator('#page-practice.page.active').waitFor({ state: 'visible' });
+    const assessmentCards = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#page-practice .cv-assessment-card')];
+      const grid = document.querySelector('#page-practice .cv-assessment-grid');
+      return {
+        count: cards.length,
+        headings: cards.map(card => card.querySelector('h3')?.textContent.trim()),
+        labels: cards.map(card => card.getAttribute('aria-label')),
+        columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        allButtons: cards.every(card => card.tagName === 'BUTTON' && card.getAttribute('aria-label'))
+      };
+    });
+    if (assessmentCards.count !== 4 || assessmentCards.columns !== 2 || !assessmentCards.allButtons ||
+        new Set(assessmentCards.headings).size !== 4 || assessmentCards.labels.some(label => !label)) {
+      throw new Error('Assessments hub structure or mobile layout failed: ' + JSON.stringify(assessmentCards));
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const assessmentDesktopColumns = await page.locator('#page-practice .cv-assessment-grid')
+      .evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    if (assessmentDesktopColumns !== 4) {
+      throw new Error('Assessments desktop grid should show four columns, got ' + assessmentDesktopColumns);
+    }
+
     await page.setViewportSize({ width: 1280, height: 900 });
     const trainingDesktopColumns = await page.locator('#page-training .cv-training-grid')
       .evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
