@@ -122,6 +122,22 @@ for marker in (
 if source.count('class="cv-training-card"') != 8:
     fail("Clinical Training must contain exactly eight skill-area entry cards")
 
+# Assessments hub: four accessible practice formats and responsive layout.
+for marker in (
+    'id="cvAssessmentHeading"',
+    'class="cv-assessment-grid"',
+    'aria-label="Open MCQ question bank"',
+    'aria-label="Open clinical cases"',
+    'aria-label="Open mock examinations"',
+    'aria-label="Open interactive ECG studio"',
+    '@media(max-width:900px){.cv-assessment-grid',
+    'prefers-reduced-motion:reduce){.cv-assessment-card',
+):
+    if marker not in source:
+        fail(f"Assessments experience regression: missing {marker}")
+if source.count('class="cv-assessment-card"') != 4:
+    fail("Assessments hub must contain exactly four practice-format cards")
+
 # PlayZone game controls and terminal states must remain wired, not merely styled.
 for marker in (
     "function pzClear2048Input()",
