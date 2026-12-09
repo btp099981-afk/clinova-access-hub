@@ -75,3 +75,5 @@ Production URL: https://btp099981-afk.github.io/clinova-access-hub/
 - Responsive checks pass on phone, tablet and desktop.
 - No unverified claims, fake metrics, broken image references or autoplay promises.
 - Release path and rollback are documented; production remains unchanged until approved.
+
+- Flashcard visual editor now includes a live preview, URL-scheme validation and a dedicated illustration-removal action; automated browser coverage is included. The live database currently has 15 flashcards and zero external illustration URLs, so actual per-card imagery still needs to be curated and added by an administrator.
