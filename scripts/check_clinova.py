@@ -120,6 +120,26 @@ for marker in (
     if marker not in source:
         fail(f"Flashcard visual/readability regression: missing {marker}")
 
+# Admin flashcard visual editor: metadata-only updates guarded by the existing admin role and Supabase RLS.
+for marker in (
+    'id="cvFlashcardVisualAdmin"',
+    'id="cvVisualDeck"',
+    'id="cvVisualCard"',
+    'id="cvVisualUrl"',
+    'id="cvVisualAlt"',
+    'id="cvVisualCaption"',
+    'id="cvVisualPrompt"',
+    "async function cvVisualLoadDecks()",
+    "async function cvVisualSaveCard()",
+    "currentRole!=='admin'",
+    "sb.from('clinova_flashcards').update({metadata})",
+    "cv40ScrollTo('cvFlashcardVisualAdmin')",
+):
+    if marker not in source:
+        fail(f"Flashcard visual admin editor regression: missing {marker}")
+if "front_content" in source[source.index("async function cvVisualLoadDecks()"):source.index("window.addEventListener('clinova-auth-ready',()=>{if(currentRole==='admin'")]:
+    fail("Visual editor must not update or overwrite card question text")
+
 # Flashcards active-recall guide: a short orientation without altering deck access or review controls.
 for marker in (
     'id="cvFlashIntroTitle"',
