@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
         gsrnamespace: "6", gsrlimit: "12", prop: "imageinfo", iiprop: "url|extmetadata",
         iiurlwidth: "720", format: "json", formatversion: "2",
       });
-      const res = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+      const res = await fetch("https://commons.wikimedia.org/w/api.php?" + params, { headers: { "User-Agent": "ClinovaMedicalMedia/1.0 (medical education)" } });
       if (!res.ok) return reply({ error: "Wikimedia Commons search is temporarily unavailable." }, 502);
       const payload = await res.json();
       const pages = Array.isArray(payload?.query?.pages) ? payload.query.pages : [];
@@ -112,7 +112,7 @@ Deno.serve(async (req) => {
         action: "query", titles: title, prop: "imageinfo", iiprop: "url|extmetadata",
         iiurlwidth: "720", format: "json", formatversion: "2",
       });
-      const verify = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+      const verify = await fetch("https://commons.wikimedia.org/w/api.php?" + params, { headers: { "User-Agent": "ClinovaMedicalMedia/1.0 (medical education)" } });
       if (!verify.ok) return reply({ error: "Could not verify the image licence." }, 502);
       const p = (await verify.json())?.query?.pages?.[0];
       const info = p?.imageinfo?.[0], m = info?.extmetadata || {}, license = metaText(m, "LicenseShortName");
