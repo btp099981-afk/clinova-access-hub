@@ -1,0 +1,66 @@
+name: Publish approved Clinova staging release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: "I reviewed the staging site and authorize publishing it to all Clinova visitors."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clinova-production-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ inputs.confirm_release == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch the approved staging branch
+        run: |
+          git fetch origin clinova-redesign-staging
+          git worktree add ../clinova-staging origin/clinova-redesign-staging
+
+      - name: Validate staging source
+        working-directory: ../clinova-staging
+        run: python scripts/check_clinova.py
+
+      - name: Install browser test tools
+        working-directory: ../clinova-staging
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+
+      - name: Run responsive and interaction smoke tests
+        working-directory: ../clinova-staging
+        run: |
+          python -m http.server 8000 > /tmp/clinova-release-http.log 2>&1 &
+          echo $! > /tmp/clinova-release-http.pid
+          sleep 2
+          node scripts/smoke-mobile.cjs
+
+      - name: Merge approved staging into production
+        run: |
+          git merge --no-ff --no-edit origin/clinova-redesign-staging -m "release: publish approved Clinova staging"
+          git push origin HEAD:main
