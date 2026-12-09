@@ -1,0 +1,65 @@
+# Clinova — Project Roadmap & Source of Truth
+
+Last updated: 2026-12-09
+Repository: https://github.com/btp099981-afk/clinova-access-hub
+Production URL: https://btp099981-afk.github.io/clinova-access-hub/
+
+## Non-negotiable principles
+1. Preserve the existing production application, Supabase integrations, authentication, subscriptions, payments, RLS protections, flashcard entitlements, learning progress, admin tools, and PWA behaviour.
+2. Build and verify changes on `clinova-redesign-staging`. Do not publish staging commits to `main`.
+3. A production release requires owner review and an explicit merge/release approval. Never expose a GitHub personal access token or service-role key in browser code.
+4. The public product serves all health professions: Medicine, Dentistry, Pharmacy, Nursing, Medical Laboratory Sciences, Physiotherapy, Radiography and other allied-health programmes. Do not imply that every pathway or tool is already available.
+5. Medical content, images and generated assets require source/provenance and qualified clinical review before public release.
+6. Design target: the approved second reference dashboard, softened for eye comfort: light blue/white working surfaces, deep navy navigation and typography, restrained cyan highlights, calm contrast, low-motion option, responsive layouts.
+
+## Existing production baseline (inspected 2026-12-09)
+- Root production entry: `index.html` (single-page application, approx. 1.16 MB at inspection).
+- Backend: Supabase Auth + PostgreSQL/RLS, RPCs, Storage and Edge Functions.
+- PWA: `manifest.webmanifest` and `sw.js`.
+- Existing features found in source: Home, Discover, Courses, Clinical Training, Flashcards, Practice, PlayLab, subscription, teacher/instructor, community/launch, admin dashboard, product catalogue, payment/pricing administration, announcements, content studio, question bank/exams, feedback, audio library, medical knowledge library, notifications, language/theme controls.
+- Existing global search routes to the Explore page using `clinova_explore_content`; this roadmap calls for inline results without a modal or forced page transition.
+- Existing admin audio library uses Supabase table `clinova_audio_tracks` and Storage bucket `clinova-audio`; public audio is currently user-controlled and not auto-played.
+- Existing quality workflow: `.github/workflows/clinova-quality.yml`, `scripts/check_clinova.py`, `scripts/smoke-mobile.cjs`.
+
+## Workstreams
+### A. Visual system and responsive shell
+- Match the approved second design's composition while adapting it for mobile/tablet/desktop.
+- Keep navigation, profile, language, search and notification functions.
+- Use soft blue-white surfaces and dark navy anchors; avoid excessive neon/glow.
+- Verify no horizontal overflow and usable touch targets at 360/390/430px, tablet widths, and desktop widths.
+
+### B. Home and discovery
+- Hero for all health professions, not medicine-only.
+- Inline global search results; no modal/new window. Results must be sourced from published catalogue/search RPCs.
+- Clear free previews, available resources, and coming-soon labels; never invent availability or metrics.
+- Interactive orientation guide that explains navigation, registration and products in the selected language.
+
+### C. Section experiences
+- Each section receives its own page-level visual hierarchy and an image/illustration plan: Courses, Flashcards, Clinical Training, Assessments, Medical Tools, Health News, Community/Feedback, Store, Profile and Admin.
+- Use lightweight responsive SVG/illustrations and lazy-loaded, licensed images. Maintain a source/asset register.
+- Do not claim a real 3D anatomy model where only a schematic/2.5D experience exists.
+
+### D. Student feedback and roadmap
+- Make the student suggestions path easy to find for guests and signed-in students.
+- Preserve current authenticated feedback submission; evaluate a safe guest-feedback workflow separately (rate limiting, spam protection, privacy, RLS).
+- Admin moderation and status updates must be permission-checked server-side.
+
+### E. Audio
+- Keep existing admin upload/library workflow.
+- Add a visible player and playlist controls (play/pause, next, repeat, volume, mute).
+- Respect browser autoplay restrictions: attempt only where permitted; always provide a clear first-play control and persist the user's choice. Do not force audio on visitors.
+- Only publish music the platform has permission to use.
+
+### F. Release management
+- Staging branch for code and UI work.
+- Automated HTML/JS and Playwright checks before release.
+- Production changes go live only after explicit owner approval and a controlled release to `main`.
+- Supabase content changes can be shared live independently of code; code releases and database migrations need separate review.
+- Keep tagged/commit-based rollback points and update the changelog and asset register.
+
+## Definition of done
+- Existing core features still work; no regression in auth, payment, flashcard access, admin permissions or PWA.
+- Search returns published content inline and can open a selected result within the same tab.
+- Responsive checks pass on phone, tablet and desktop.
+- No unverified claims, fake metrics, broken image references or autoplay promises.
+- Release path and rollback are documented; production remains unchanged until approved.
