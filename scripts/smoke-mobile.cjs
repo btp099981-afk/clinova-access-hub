@@ -106,6 +106,29 @@ const { chromium } = require('playwright');
       throw new Error('Flashcard visual/readability layout failed: ' + JSON.stringify(flashReader));
     }
 
+    // A failed front-side medical image must not leave a broken-image icon or empty visual.
+    const frontVisualFallback = await page.evaluate(() => {
+      activeCards = [{ number: 1, front: 'Test visual question', back: 'Test answer', metadata: {
+        image_url: 'https://example.invalid/missing-medical-image.png', image_caption: 'Test illustration'
+      } }];
+      cardIndex = 0;
+      activeDeck = { total_cards: 1, product_code: 'TEST-001', deck_description: '' };
+      renderCard();
+      const img = document.querySelector('#cardVisualImage');
+      if (typeof img.onerror !== 'function') return { handler: false };
+      img.onerror();
+      return {
+        handler: true,
+        imageHidden: img.classList.contains('hidden'),
+        figureVisible: !document.querySelector('#cardVisual').classList.contains('hidden'),
+        message: document.querySelector('#cardVisualCaption').textContent
+      };
+    });
+    if (!frontVisualFallback.handler || !frontVisualFallback.imageHidden ||
+        !frontVisualFallback.figureVisible || !frontVisualFallback.message.includes('Illustration unavailable')) {
+      throw new Error('Flashcard front-image fallback failed: ' + JSON.stringify(frontVisualFallback));
+    }
+
     // Clinical Training must expose all eight distinct, keyboard-accessible skill collections.
     await page.locator('#cvMenuToggle').click();
     await page.locator('#cvSidebar .navitem[data-page="training"]').click();
