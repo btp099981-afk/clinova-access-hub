@@ -47,3 +47,10 @@
 - Kept printed-card lookup, deck loading, entitlement notices, card flipping, progress, navigation and Again/Difficult/Good/Easy controls unchanged.
 - Added mobile Playwright coverage for the guide and static regression markers.
 - Latest quality runs for the preceding Clinical Training and Assessments work passed on commit `ed54ac250c91564c53618422ed1029001fbbb7fa`; the new flashcards change is awaiting its own CI run.
+
+## 2026-12-09 — Flashcard reader visual and readability upgrade
+- Added an optional per-card illustration slot driven by existing card metadata (`image_url`, `illustration_url` or `visual_url`), with bounded alt text and caption.
+- Only HTTPS and same-origin image URLs are accepted; unsafe URL schemes are ignored.
+- Increased the reader's responsive height and contained long answer content within a scrollable card face to prevent text escaping the card.
+- Preserved the existing RPCs, card content, free-preview/subscription checks, review ratings and printed-card lookup.
+- Added static and mobile Playwright regression coverage; the new CI run is pending.
