@@ -106,6 +106,25 @@ const { chromium } = require('playwright');
       throw new Error('Flashcard visual/readability layout failed: ' + JSON.stringify(flashReader));
     }
 
+    // The administrator visual studio must be present and its data operations wired.
+    const visualStudio = await page.evaluate(() => ({
+      panel: !!document.querySelector('#cvFlashcardVisualAdmin'),
+      deck: !!document.querySelector('#cvVisualDeck'),
+      card: !!document.querySelector('#cvVisualCard'),
+      imageUrl: !!document.querySelector('#cvVisualUrl'),
+      alt: !!document.querySelector('#cvVisualAlt'),
+      caption: !!document.querySelector('#cvVisualCaption'),
+      prompt: !!document.querySelector('#cvVisualPrompt'),
+      loadDecks: typeof window.cvVisualLoadDecks === 'function',
+      loadCards: typeof window.cvVisualLoadCards === 'function',
+      loadCard: typeof window.cvVisualLoadCard === 'function',
+      save: typeof window.cvVisualSaveCard === 'function',
+      clear: typeof window.cvVisualClearFields === 'function'
+    }));
+    if (Object.values(visualStudio).some(value => value !== true)) {
+      throw new Error('Administrator flashcard visual studio is incomplete: ' + JSON.stringify(visualStudio));
+    }
+
     // A failed front-side medical image must not leave a broken-image icon or empty visual.
     const frontVisualFallback = await page.evaluate(() => {
       activeCards = [{ number: 1, front: 'Test visual question', back: 'Test answer', metadata: {
