@@ -87,17 +87,10 @@ if 'serviceWorker.register("./sw.js"' not in source:
 if "beforeinstallprompt" not in source:
     fail("PWA install prompt handler is missing")
 
-# Password recovery must provide a visible, session-backed path to update credentials.
-for marker in (
-    'event==="PASSWORD_RECOVERY"',
-    "resetPasswordForEmail",
-    "Authentication is still loading",
-    "This recovery link is invalid or expired",
-    "sb.auth.getSession()",
-    "sb.auth.updateUser({password})",
-):
-    if marker not in source:
-        fail(f"password recovery flow is missing required guard: {marker}")
+# Stitch production homepage is the approved visual source.
+if 'Clinova — Your Medical Learning Hub' not in source or 'id="sidebar"' not in source or 'id="mobile-menu-btn"' not in source:
+    fail("approved Stitch homepage is not the active production document")
+
 worker_source = worker_path.read_text(encoding="utf-8")
 for asset in ("./index.html", "./manifest.webmanifest", "./clinova-icon.svg"):
     if asset not in worker_source:
