@@ -117,7 +117,7 @@ const { chromium } = require('playwright');
           const style = getComputedStyle(el), rect = el.getBoundingClientRect();
           return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
         }) || null;
-        const useReference = window.innerWidth >= 1200;
+        const useReference = false; // The same reference-composed v3 home is active at every breakpoint.
         const hero = visible(useReference
           ? 'body:has(#page-home.active) #cv-reference-home .cvh2-hero'
           : 'body:has(#page-home.active) #cv-home-v3 .v3-hero');
