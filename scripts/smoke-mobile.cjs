@@ -111,7 +111,7 @@ const { chromium } = require('playwright');
       return { valid, unsafeRejected, hasRemoveAction: typeof cvVisualRemoveImage === 'function' };
     });
     if (!visualEditor.valid || !visualEditor.unsafeRejected || !visualEditor.hasRemoveAction) {
-      throw new Error('Flashcard visual editor preview or URL safety failed: ' + JSON.stringify(visualStudio));
+      throw new Error('Flashcard visual editor preview or URL safety failed: ' + JSON.stringify(visualEditor));
     }
 
     // Flashcard reader must contain an optional visual slot and keep long answers inside the card.
