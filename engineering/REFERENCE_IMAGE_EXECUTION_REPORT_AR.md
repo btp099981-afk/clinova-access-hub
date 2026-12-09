@@ -1,37 +1,39 @@
 # Clinova reference-image execution report — 2026-12-09
 
-## Scope of this pass
-This pass implements a deliberately isolated visual layer on the existing homepage. It does not replace the application, alter navigation logic, or touch Supabase authentication, subscriptions, payment handling, flashcard access, or admin workflows.
+## Current scope
+This work remains isolated on `feat/reference-image-rebuild`. No production deployment or merge has occurred. Supabase authentication, recovery, payments, subscriptions, protected flashcard access and admin workflows were not intentionally changed.
 
 ## Implemented
-- Added an isolated `clinova-reference-parity-pass-1` style block to `index.html`.
-- Desktop geometry at widths >=1200px: sidebar set to 185px; home content capped at the 1642px reference canvas; hero height target set to 323px.
-- Applied layered depth treatment to the hero, medical-art panel, AI panel, feature panels and interactive tiles using inset highlights, contact shadows and restrained hover elevation.
-- Added responsive adjustments for tablet and small screens.
-- Added `prefers-reduced-motion` handling for the new hover transitions.
-- Kept changes CSS-only so existing application event handlers and data integrations remain untouched.
+- Desktop geometry pass: 185px sidebar target and 323px hero target at large desktop widths.
+- Layered CSS depth, restrained hover elevation, responsive rules and reduced-motion handling.
+- Added authored inline SVG artwork for the AI assistant and heart illustration. These are bespoke vector illustrations with gradients/shadows, not physically rendered 3D models and not pixel-identical copies of the reference assets.
+- Corrected the mobile smoke-test selector to target the active `#cv-home-v3 .v3-hero`.
+- Added Playwright screenshots at 1672x941, 1366x768, 768x1024, 390x844 and 360x800.
+- Added Linux Noto fonts to reduce host-dependent emoji rendering in screenshots.
+- Added SSIM and mean absolute pixel error measurement and artifact upload.
 
-## Existing implementation observations
-- The published page already contains multiple legacy homepage implementations and a current `#cv-home-v3` homepage.
-- The current v3 markup uses an emoji robot and generic emoji-based tool illustrations. This is not equivalent to a bespoke rendered 3D robot or the exact photographic/3D assets in the reference.
-- The file contains remote image dependencies. Their availability and visual match need browser verification.
-- The page has existing responsive smoke tests and static source checks.
+## Latest verified CI
+- Workflow run: https://github.com/btp099981-afk/clinova-access-hub/actions/runs/48334817498
+- Result: SUCCESS.
+- HTML and inline JavaScript checks: PASS.
+- Mobile navigation, account access, search routing, notifications, theme toggle, responsive checks, PWA/offline registration and uncaught-JS checks: PASS.
+- Five viewport screenshots: captured.
+- Reference comparison at 1672x941:
+  - SSIM: 0.411231
+  - Mean absolute pixel error: 66.03 / 255
+  - Mean absolute similarity: 74.11%
+- Evidence artifact: https://github.com/btp099981-afk/clinova-access-hub/actions/runs/48334817498/artifacts/16300821400
 
-## Verification status
-- Source-level patch inserted and committed on `feat/reference-image-rebuild`.
-- No production deployment was performed.
-- Pixel-difference score is **not measured**: this execution environment did not produce a browser screenshot of the candidate build at the reference canvas size.
-- Desktop/tablet/mobile browser smoke tests are **pending** until the GitHub Actions run completes.
-- Supabase authentication, payments, subscriptions and protected-deck access were not modified; they still require end-to-end staging verification.
+## Interpretation
+The automated pipeline works and the latest source checks pass, but the measured structural similarity remains low. The 74.11% mean absolute similarity is a simple pixel-error transform, not a human visual match score or a 100% parity claim. The present candidate still needs substantial visual work.
 
-## Remaining work before claiming visual parity
-1. Capture the original PNG and candidate page at identical 1672x941 viewport and device scale factor.
-2. Generate 50% alpha overlay and SSIM/per-pixel difference report.
-3. Replace emoji and generic art with matching licensed/source assets or newly rendered assets based on the actual reference.
-4. Tune exact x/y/width/height, colors, typography, radii and shadows from sampled image data.
-5. Run desktop, tablet, mobile, RTL/LTR, keyboard, reduced-motion and offline tests.
-6. Verify auth, recovery, payment proof, admin approval, subscription and card-lock workflows on staging.
-7. Merge and publish only after CI passes and the owner approves deployment.
+## Remaining blockers before release
+1. Obtain/inspect the original reference image alongside the candidate at identical scale and generate an alpha overlay/difference heatmap.
+2. Measure and tune each major region's exact geometry, colors, typography, borders and spacing from the source pixels.
+3. Replace generic emoji tiles with consistent local SVG/icon assets and match the reference's actual imagery and composition.
+4. Validate every target viewport visually; screenshots alone do not prove layout quality.
+5. Run end-to-end staging checks for signup/login, password recovery, payment proof upload, admin approval/rejection, subscription expiry, flashcard locks, Arabic/English toggle and admin controls.
+6. Review and approve the pull request, then deploy only after owner approval and post-deploy smoke tests.
 
-## Acceptance statement
-This is an implementation pass, not a claim of 100% pixel identity. A measured screenshot comparison is required before assigning a similarity percentage.
+## Release decision
+Do not merge or deploy based solely on the passing CI. The visual score (SSIM 0.411231) does not support a claim of close or 100% visual identity. Keep the PR open for further visual refinement and owner review.
