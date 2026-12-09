@@ -83,6 +83,29 @@ const { chromium } = require('playwright');
       throw new Error('PlayLab card heading contrast is not the expected white: ' + headingColor);
     }
 
+    // Bloodstream Runner must initialise its canvas, respond to Start, and reset cleanly.
+    await page.locator('#cvBloodGameCanvas').waitFor({ state: 'visible' });
+    const bloodCanvas = await page.locator('#cvBloodGameCanvas').evaluate(el => ({
+      width: el.width,
+      height: el.height,
+      cssWidth: Math.round(el.getBoundingClientRect().width)
+    }));
+    if (bloodCanvas.width < 100 || bloodCanvas.height < 100 || bloodCanvas.cssWidth < 100) {
+      throw new Error('Bloodstream Runner canvas did not initialise at a usable size: ' + JSON.stringify(bloodCanvas));
+    }
+    await page.locator('#cvBloodStart').click();
+    await page.waitForFunction(() => Number(document.getElementById('cvBloodScore')?.textContent || 0) > 0, null, { timeout: 5000 });
+    await page.locator('#page-playlab button[onclick="cvBloodReset()"]').click();
+    if (await page.locator('#cvBloodScore').innerText() !== '0' ||
+        await page.locator('#cvBloodOxygen').innerText() !== '0' ||
+        await page.locator('#cvBloodLevel').innerText() !== '1') {
+      throw new Error('Bloodstream Runner did not reset its score, oxygen, and level.');
+    }
+    const bloodHelp = await page.locator('#cvBloodHelp').innerText();
+    if (!bloodHelp.toLowerCase().includes('ready')) {
+      throw new Error('Bloodstream Runner reset guidance is missing: ' + bloodHelp);
+    }
+
     // Exercise the layout at common phone, tablet, laptop, and desktop widths.
     // This catches horizontal page overflow rather than relying only on CSS breakpoint presence.
     const responsiveWidths = [320, 360, 375, 390, 430, 600, 768, 820, 900, 1024, 1280, 1440, 1920];
