@@ -77,3 +77,5 @@ Production URL: https://btp099981-afk.github.io/clinova-access-hub/
 - Release path and rollback are documented; production remains unchanged until approved.
 
 - Flashcard visual editor now includes a live preview, URL-scheme validation and a dedicated illustration-removal action; automated browser coverage is included. The live database currently has 15 flashcards and zero external illustration URLs, so actual per-card imagery still needs to be curated and added by an administrator.
+
+- Follow-up repair: visual editor deck/card loading and saving handlers now correctly declare `async` before using `await`; the static quality gate explicitly guards the async card loader. Awaiting the fresh CI result on the corrected staging head.
