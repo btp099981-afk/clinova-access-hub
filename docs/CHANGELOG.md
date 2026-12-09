@@ -82,3 +82,10 @@
 - Validation is running on staging; production remains unchanged.
 
 - Follow-up validation fix: narrowed the static safety assertion to the visual editor's save handler, avoiding false positives from unrelated existing flashcard code. The corrected check is included in the current staging head and awaits a fresh CI run.
+
+
+## 2026-12-09 — Flashcard visual editor usability
+- Added a live illustration preview with safe URL validation, accessible alt text and a visible caption before saving card metadata.
+- Added a dedicated remove-illustration action; clearing fields no longer silently deselects the card, and existing metadata-only saving remains unchanged.
+- Added Playwright coverage for HTTPS preview rendering, caption/alt text, unsafe URL rejection and the remove action.
+- Verified the live Supabase schema and existing administrator RLS path. No schema changes or production updates were made.
