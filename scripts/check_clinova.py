@@ -133,6 +133,7 @@ for marker in (
     "function cvVisualPreview()",
     "async function cvVisualRemoveImage()",
     "async function cvVisualLoadDecks()",
+    "async function cvVisualLoadCards()",
     "async function cvVisualSaveCard()",
     "currentRole!=='admin'",
     "sb.from('clinova_flashcards').update({metadata})",
