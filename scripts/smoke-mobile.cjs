@@ -22,12 +22,15 @@ const { chromium } = require('playwright');
     await page.locator('#cvMobileAccount').waitFor({ state: 'visible' });
     await page.locator('#cvDrawerSearch').fill('cardiology');
     await page.locator('#cvDrawerSearch').press('Enter');
-    await page.locator('#page-explore.page.active').waitFor({ state: 'visible' });
-    await page.waitForFunction(
-      () => document.getElementById('cxSearch')?.value === 'cardiology',
-      { timeout: 7000 }
-    );
+    await page.locator('#cvGlobalSearchResults').waitFor({ state: 'visible' });
     await page.locator('#cvSidebar:not(.open)').waitFor({ state: 'visible' });
+    const drawerSearch = await page.evaluate(() => ({
+      activePage: document.querySelector('.page.active')?.id,
+      resultsVisible: !document.getElementById('cvGlobalSearchResults')?.hidden
+    }));
+    if (drawerSearch.activePage !== 'page-home' || !drawerSearch.resultsVisible) {
+      throw new Error('Drawer search did not show inline results on the current page: ' + JSON.stringify(drawerSearch));
+    }
 
     // Global header search renders inline results without opening a modal or navigating away.
     await page.locator('#cvGlobalSearch').fill('cardiology');
