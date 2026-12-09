@@ -1050,30 +1050,21 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
-<div id="cv-home-v4" dir="rtl">
-<header class="cv4-top">
-  <button class="cv4-menu" type="button" aria-label="القائمة" onclick="cvToggleDrawer()">☰</button>
-  <label class="cv4-search"><input id="cv4Search" type="search" placeholder="ابحث عن درس، أداة أو أي محتوى..." onkeydown="if(event.key==='Enter'){go('discover');}"><button type="button" onclick="go('discover')" aria-label="بحث">⌕</button></label>
-  <div class="cv4-actions"><button class="cv4-pill" onclick="toggleLang()">🌐 <span id="cv4Lang">العربية</span>⌄</button><button class="cv4-bell" onclick="cvOpenNotifications()">♟<i>3</i></button><button class="cv4-account" onclick="openAuth()"><b id="cv4Avatar">B</b><span id="cv4AccountText">حسابي</span>⌄</button></div>
-</header>
-<section class="cv4-hero">
-  <div class="cv4-medical-art"><div class="cv4-books">📚</div><div class="cv4-body">🧍🏻‍⚕️</div><div class="cv4-dna">〰</div><div class="cv4-stetho">🩺</div></div>
-  <div class="cv4-brand-copy"><h1>Clinova</h1><h2>Your Medical Learning Hub</h2><p>تعلّم أعمق .. تدرب بذكاء .. وحقق مستقبلك</p><div class="cv4-trust"><span>✓ معايير علمية</span><span>✓ محتوى تفاعلي متطور</span><span>✓ جميع التخصصات الصحية</span></div><div class="cv4-hero-actions"><button class="cv4-outline" onclick="go('about')">▶ شاهد العرض التوضيحي</button><button class="cv4-primary" onclick="go('courses')">ابدأ رحلتك الآن 🚀</button></div></div>
-  <aside class="cv4-ai"><div class="cv4-ai-head"><span>مساعد Clinova الذكي</span><b>🤖</b><small>● متصل</small></div><div class="cv4-ai-body"><div class="cv4-bubble">👋 مرحباً بك في Clinova<br>أنا مساعدك الذكي، هنا لمساعدتك في استكشاف المنصة والتعرّف على كل ما فيها.</div><div class="cv4-robot">🤖</div></div><div class="cv4-ai-links"><button onclick="go('courses')">كيف أبدأ؟　▶</button><button onclick="go('discover')">ما هي المنتجات؟　◇</button><button onclick="go('training')">اعرض الأدوات الطبية　⚒</button></div></aside>
-</section>
-<section class="cv4-row">
-  <article class="cv4-app"><div class="cv4-play">▶</div><div><b>حمّل تطبيق Clinova</b><h3>Google Play</h3><p>تجربة تعليمية أفضل في جيبك</p><button onclick="cvInstallClinova()">تحميل التطبيق ↓</button></div><div class="cv4-phone">📱</div></article>
-  <article class="cv4-tools"><h3>⚡ أدوات طبية مصغّرة</h3><div class="cv4-tool-grid">
-    <button onclick="go('discover')"><span>💊</span><b>البحث عن دواء</b><small>المعلومات والبدائل</small></button><button onclick="go('training')"><span>▦</span><b>حاسبة BMI</b><small>ومؤشرات الصحة</small></button><button onclick="go('practice')"><span>〰️</span><b>مخطط ECG</b><small>تفاعلي</small></button><button onclick="go('training')"><span>❤️</span><b>حاسبة الجرعات</b><small>والجرعات الآمنة</small></button><button onclick="go('practice')"><span>⚗️</span><b>تحليل النتائج</b><small>وتفسيرها</small></button>
-  </div></article>
-  <article class="cv4-news"><h3>🌐 أحدث المحتوى الصحي <button onclick="go('courses')">عرض الكل ←</button></h3><div class="cv4-news-item"><span>🫀</span><div><b>مكتبة القلب والأوعية الدموية</b><small>دروس وموارد سريرية</small></div></div><div class="cv4-news-item"><span>🧠</span><div><b>الذكاء الاصطناعي في التعليم الطبي</b><small>تعلّم تفاعلي متطور</small></div></div><div class="cv4-news-item"><span>🩺</span><div><b>مهارات الفحص السريري</b><small>تدرّب خطوة بخطوة</small></div></div></article>
-</section>
-<section class="cv4-bottom">
- <article class="cv4-experience"><div><h3>★ تجربة تعليمية تفاعلية</h3><p>مع بطاقات تعليمية، ألعاب، وفيديوهات علمية تساعدك على الفهم والتذكر!</p><button onclick="go('playlab')">اكتشف المزيد ←</button></div><div class="cv4-heart">🫀<span>🩻</span></div></article>
- <article class="cv4-free"><h3>🎁 محتوى المنصة المجاني</h3><div class="cv4-free-grid"><button onclick="go('training')"><span>💀</span><b>أطلس تشريحي</b><small>ثلاثي الأبعاد</small><i>مجاني</i></button><button onclick="go('practice')"><span>〰️</span><b>تفاعل ECG</b><small>تعلّم وحلّل</small><i>مجاني</i></button><button onclick="go('flashcards')"><span>🗂️</span><b>بطاقات تعليمية</b><small>Flashcards</small><i>مجاني</i></button><button onclick="go('courses')"><span>▶️</span><b>دروس فيديو</b><small>تفاعلية</small><i>مجاني</i></button></div></article>
- <article class="cv4-community"><h3>👥 مجتمع Clinova</h3><div class="cv4-chat">● ●</div><p>شارك رأيك أو اقتراحاتك هنا...</p><button onclick="go('community-launch')">إرسال ↗</button></article>
-</section>
-<footer class="cv4-footer"><b>♧ Clinova <small>by Bilzavo</small></b><span>Learn Better. Practice Smarter. Grow Together.</span><span>🎓 +1000 مستخدم نشط</span><span>⭐ +50 دورة تعليمية</span><span>🏆 مجتمع طبي متميز</span><span>تابعنا على　▶　➤　◎</span><button onclick="cvInstallClinova()">تثبيت التطبيق　♟</button></footer>
+<div id="cv-home-v4" dir="rtl" aria-label="Clinova home">
+  <div class="cv-exact-stage">
+    <img class="cv-exact-reference" src="./file_00000000378481f4aa42572e57b3cb21.png" alt="Clinova medical learning dashboard" fetchpriority="high">
+    <button class="cv-hotspot cv-hotspot-menu" aria-label="Open courses navigation" onclick="go('courses')"></button>
+    <button class="cv-hotspot cv-hotspot-training" aria-label="Clinical training" onclick="go('training')"></button>
+    <button class="cv-hotspot cv-hotspot-flashcards" aria-label="Flashcards" onclick="go('flashcards')"></button>
+    <button class="cv-hotspot cv-hotspot-assess" aria-label="Assessments" onclick="go('practice')"></button>
+    <button class="cv-hotspot cv-hotspot-courses" aria-label="Courses" onclick="go('courses')"></button>
+    <button class="cv-hotspot cv-hotspot-tools" aria-label="Medical tools" onclick="go('training')"></button>
+    <button class="cv-hotspot cv-hotspot-news" aria-label="Health resources" onclick="go('discover')"></button>
+    <button class="cv-hotspot cv-hotspot-community" aria-label="Clinova community" onclick="go('community-launch')"></button>
+    <button class="cv-hotspot cv-hotspot-ai" aria-label="Clinova assistant" onclick="go('about')"></button>
+    <button class="cv-hotspot cv-hotspot-install" aria-label="Install Clinova" onclick="cvInstallClinova()"></button>
+    <button class="cv-hotspot cv-hotspot-account" aria-label="Account" onclick="openAuth()"></button>
+  </div>
 </div>
 
 <div id="cv-home-v3" dir="auto">
@@ -1945,7 +1936,34 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
   const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}
   const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');
   w.document.open();
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'<style id="clinova-screenshot-match-v4">
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style>
+<style id="cv-exact-reference-overrides">
+#cv-home-v4{display:block!important;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;background:#071b48!important}
+#page-home.active>#cv-home-v4{display:block!important}
+#page-home.active>#cv-home-v3,#page-home.active>.cv-reference-home{display:none!important}
+#page-home.active>*:not(#cv-home-v4){display:none!important}
+.cv-exact-stage{position:relative;width:100%;max-width:1600px;margin:0 auto;line-height:0;overflow:hidden;background:#071b48;box-shadow:0 18px 48px #020d2c66}
+.cv-exact-reference{display:block;width:100%;height:auto;aspect-ratio:1000/550;object-fit:contain}
+.cv-hotspot{position:absolute;display:block;border:0!important;border-radius:10px;background:transparent!important;box-shadow:none!important;cursor:pointer;z-index:5;padding:0!important;min-width:0!important}
+.cv-hotspot:focus-visible{outline:3px solid #62eaff!important;background:#ffffff20!important}
+.cv-hotspot-menu{left:0.5%;top:17%;width:10.5%;height:56%}
+.cv-hotspot-training{left:1%;top:26%;width:9%;height:7%}
+.cv-hotspot-flashcards{left:1%;top:33%;width:9%;height:7%}
+.cv-hotspot-assess{left:1%;top:40%;width:9%;height:7%}
+.cv-hotspot-courses{left:1%;top:18%;width:9%;height:7%}
+.cv-hotspot-tools{left:37%;top:48%;width:39%;height:21%}
+.cv-hotspot-news{left:78%;top:48%;width:21%;height:32%}
+.cv-hotspot-community{left:78%;top:80%;width:21%;height:12%}
+.cv-hotspot-ai{left:67%;top:10%;width:32%;height:35%}
+.cv-hotspot-install{left:1%;top:47%;width:35%;height:20%}
+.cv-hotspot-account{right:1%;top:0.5%;width:10%;height:8%}
+@media(max-width:600px){
+ .cv-exact-stage{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ .cv-exact-reference{width:100%;min-width:600px;max-width:none}
+ .cv-hotspot{min-height:0}
+}
+</style>
+</head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'<style id="clinova-screenshot-match-v4">
 /* Clinova home — rebuilt to follow the supplied reference dashboard */
 :root{--cv4-blue:#0878ef;--cv4-cyan:#13c8f6;--cv4-ink:#082d68;--cv4-line:#c7dcff}
 body{background:#eaf3ff!important}
