@@ -115,6 +115,7 @@ const { chromium } = require('playwright');
     await page.locator('#cvSidebar .navitem[data-page="playlab"]').click();
     await page.locator('#page-playlab.page.active').waitFor({ state: 'visible' });
     await page.locator('#cvBloodGameCanvas').waitFor({ state: 'visible' });
+    await page.locator('#cvBloodStart').click();
     const bloodCanvas = await page.locator('#cvBloodGameCanvas').evaluate(el => ({
       width: el.width,
       height: el.height,
@@ -123,7 +124,6 @@ const { chromium } = require('playwright');
     if (bloodCanvas.width < 100 || bloodCanvas.height < 100 || bloodCanvas.cssWidth < 100) {
       throw new Error('Bloodstream Runner canvas did not initialise at a usable size: ' + JSON.stringify(bloodCanvas));
     }
-    await page.locator('#cvBloodStart').click();
     await page.waitForFunction(() => Number(document.getElementById('cvBloodScore')?.textContent || 0) > 0, null, { timeout: 5000 });
     await page.locator('#page-playlab button[onclick="cvBloodReset()"]').click();
     if (await page.locator('#cvBloodScore').innerText() !== '0' ||
