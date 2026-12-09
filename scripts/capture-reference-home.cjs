@@ -17,6 +17,19 @@ const { chromium } = require('playwright');
     });
     await page.locator('#page-home').waitFor({ state: 'visible' });
     await page.locator('#cv-home-v3 .v3-hero').waitFor({ state: 'visible' });
+    if (viewport.name === 'desktop-reference') {
+      const diagnostics = await page.evaluate(() => {
+        const ids = ['cv-home-v3', 'cv-reference-home', 'page-home'];
+        return Object.fromEntries(ids.map(id => {
+          const el = document.getElementById(id);
+          const cs = el ? getComputedStyle(el) : null;
+          const r = el ? el.getBoundingClientRect() : null;
+          return [id, { exists: !!el, display: cs?.display, visibility: cs?.visibility,
+            rect: r ? { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) } : null }];
+        }));
+      });
+      console.log('VISUAL DOM DIAGNOSTICS: ' + JSON.stringify(diagnostics));
+    }
     await page.screenshot({ path: 'artifacts/clinova-' + viewport.name + '.png', animations: 'disabled', fullPage: false });
     await page.close();
   }
