@@ -100,6 +100,28 @@ for marker in (
         fail(f"password recovery flow is missing required guard: {marker}")
 worker_source = worker_path.read_text(encoding="utf-8")
 
+# Clinical Training hub: distinct, accessible categories and responsive design.
+for marker in (
+    'id="cvTrainingHeading"',
+    'class="cv-training-grid"',
+    'class="cv-training-note"',
+    'aria-label="Open OSCE learning collection"',
+    'aria-label="Open OSPE learning collection"',
+    'aria-label="Open OSCP learning collection"',
+    'aria-label="Open history taking learning collection"',
+    'aria-label="Open clinical examination learning collection"',
+    'aria-label="Open clinical procedures learning collection"',
+    'aria-label="Open communication skills learning collection"',
+    'aria-label="Open clinical cases learning collection"',
+    '@media(max-width:1050px){.cv-training-grid',
+    '@media(max-width:480px){.cv-training-hub',
+    'prefers-reduced-motion:reduce){.cv-training-card',
+):
+    if marker not in source:
+        fail(f"Clinical Training experience regression: missing {marker}")
+if source.count('class="cv-training-card"') != 8:
+    fail("Clinical Training must contain exactly eight skill-area entry cards")
+
 # PlayZone game controls and terminal states must remain wired, not merely styled.
 for marker in (
     "function pzClear2048Input()",
