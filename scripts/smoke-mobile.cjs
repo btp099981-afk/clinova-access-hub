@@ -20,6 +20,21 @@ const { chromium } = require('playwright');
     const homeMusicState = await musicButton.evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
     if (homeMusicState.title !== 'Educational song') throw new Error('Homepage music track did not load: '+JSON.stringify(homeMusicState));
     if (!audioRestStatuses.includes(200)) throw new Error('Homepage Supabase audio metadata request did not return HTTP 200: '+JSON.stringify(audioRestStatuses));
+    // Regression test the public-read RLS policies that previously called admin-only helpers.
+    const publicReadChecks = await page.evaluate(async () => {
+      const key = 'sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J';
+      const tables = ['clinova_announcements','clinova_audio_tracks','clinova_product_reviews','clinova_social_posts'];
+      const results = [];
+      for (const table of tables) {
+        const response = await fetch('https://ovuorbmfyzunjibnnmoh.supabase.co/rest/v1/'+table+'?select=*&limit=1', {
+          headers: { apikey: key, Authorization: 'Bearer '+key }
+        });
+        results.push({table,status:response.status});
+      }
+      return results;
+    });
+    const deniedPublicReads = publicReadChecks.filter(x => x.status !== 200);
+    if (deniedPublicReads.length) throw new Error('Public-read RLS regression: '+JSON.stringify(deniedPublicReads));
     // Stub media playback in CI; the configured public MP3 object is checked separately in Supabase.
     await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
     if (await musicButton.getAttribute('aria-pressed') !== 'false') throw new Error('Music must not autoplay.');
