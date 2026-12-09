@@ -2,7 +2,7 @@ name: Clinova quality gate
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/reference-image-rebuild]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -27,6 +27,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install consistent emoji fonts for Linux screenshots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-color-emoji fonts-noto-core
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -41,11 +45,26 @@ jobs:
         run: python scripts/check_clinova.py
       - name: Install Playwright
         run: |
-          npm install --no-save playwright@1.57.0
-          npx playwright install --with-deps chromium
+          npm install --no-save --prefer-offline --no-audit --no-fund playwright@1.57.0
+          npx playwright install chromium
       - name: Start local site
         run: |
           python -m http.server 8000 > /tmp/clinova-http.log 2>&1 &
           echo $! > /tmp/clinova-http.pid
       - name: Test mobile navigation and page interactions
         run: node scripts/smoke-mobile.cjs
+      - name: Capture reference-size desktop screenshot
+        run: |
+          mkdir -p artifacts
+          node scripts/capture-reference-home.cjs
+      - name: Measure reference similarity
+        run: |
+          pip install pillow scikit-image numpy
+          python scripts/compare-reference-image.py
+      - name: Upload visual parity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clinova-visual-parity-evidence
+          path: artifacts/
+          if-no-files-found: warn

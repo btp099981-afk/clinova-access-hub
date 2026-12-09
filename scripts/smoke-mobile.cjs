@@ -113,8 +113,17 @@ const { chromium } = require('playwright');
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(60);
       const homeMetrics = await page.evaluate(() => {
-        const hero = document.querySelector('#page-home .cvh2-hero');
-        const specialties = document.querySelector('#page-home .cvh2-sp-grid, #page-home .cvh2-sp');
+        const visible = selector => [...document.querySelectorAll(selector)].find(el => {
+          const style = getComputedStyle(el), rect = el.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+        }) || null;
+        const useReference = false; // The same reference-composed v3 home is active at every breakpoint.
+        const hero = visible(useReference
+          ? 'body:has(#page-home.active) #cv-reference-home .cvh2-hero'
+          : 'body:has(#page-home.active) #cv-home-v3 .v3-hero');
+        const specialties = visible(useReference
+          ? 'body:has(#page-home.active) #cv-reference-home .cvh2-sp-grid'
+          : 'body:has(#page-home.active) #cv-home-v3 .v3-row');
         const rect = el => el ? {
           left: Math.round(el.getBoundingClientRect().left),
           right: Math.round(el.getBoundingClientRect().right),
@@ -122,6 +131,7 @@ const { chromium } = require('playwright');
         } : null;
         return {
           viewport: window.innerWidth,
+          expectedHome: useReference ? 'reference' : 'v3',
           documentWidth: document.documentElement.scrollWidth,
           hero: rect(hero),
           specialties: rect(specialties)
@@ -135,6 +145,27 @@ const { chromium } = require('playwright');
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
+    // Desktop reference skin must load the exact source image and its hotspots must navigate to real pages.
+    await page.setViewportSize({ width: 1672, height: 941 });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#clinova-reference-skin').waitFor({ state: 'visible' });
+    const referenceSkin = await page.evaluate(() => {
+      const image = document.querySelector('#clinova-reference-skin img');
+      return {
+        visible: getComputedStyle(document.querySelector('#clinova-reference-skin')).display !== 'none',
+        imageLoaded: !!image?.complete && image.naturalWidth === 1672 && image.naturalHeight === 941
+      };
+    });
+    if (!referenceSkin.visible || !referenceSkin.imageLoaded) {
+      throw new Error('Desktop reference skin failed to load: ' + JSON.stringify(referenceSkin));
+    }
+    await page.locator('#clinova-reference-skin button[aria-label="مقرراتي"]').click();
+    await page.locator('#page-courses.page.active').waitFor({ state: 'visible' });
+    const routedPage = await page.evaluate(() => document.querySelector('.page.active')?.id || null);
+    if (!routedPage) throw new Error('Desktop reference hotspot did not route into a real Clinova page.');
+    await page.evaluate(() => go('home'));
+    await page.locator('#clinova-reference-skin').waitFor({ state: 'visible' });
+
     // PWA metadata and offline shell registration must be available on mobile.
     await page.waitForFunction(() => !!window.cvOfflineReady || !!window.cvOfflineError, null, { timeout: 12000 });
     const pwa = await page.evaluate(async () => {
