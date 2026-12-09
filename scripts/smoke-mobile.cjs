@@ -12,12 +12,20 @@ const { chromium } = require('playwright');
     await page.locator('#mobile-menu-btn').click();
     await page.locator('#sidebar.open').waitFor({ state: 'visible' });
     await page.locator('#clinova-mobile-backdrop.show').waitFor({ state: 'visible' });
-    await page.locator('#sidebar a[href="#courses"]').click();
-    await page.locator('#sidebar:not(.open)').waitFor({ state: 'attached' });
+    const courseLink = page.locator('#sidebar a[href="./app.html#courses"]');
+    await courseLink.waitFor({ state: 'visible' });
+    await courseLink.click();
+    await page.waitForURL('**/app.html#courses');
+    await page.locator('#page-courses.active').waitFor({ state: 'visible' });
+    if (!(await page.locator('.clinova-return-bar a').count())) throw new Error('Return link to Stitch homepage is missing.');
+    await page.goto('http://127.0.0.1:8000/app.html#auth', { waitUntil: 'domcontentloaded' });
+    await page.locator('#authModal:not(.hidden)').waitFor({ state: 'visible' });
+    await page.locator('.clinova-return-bar a').click();
+    await page.waitForURL('**/index.html');
     const widths = [320,360,375,390,430,600,700,768,820,900,1023,1024,1100,1280,1440,1920];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      await page.waitForTimeout(50);
+      await page.waitForTimeout(40);
       const metrics = await page.evaluate(() => ({
         viewport: innerWidth,
         document: document.documentElement.scrollWidth,
@@ -32,6 +40,6 @@ const { chromium } = require('playwright');
     const pwa = await page.evaluate(async()=>({manifest:!!document.querySelector('link[rel="manifest"]'),registered:!!(await navigator.serviceWorker.getRegistration())}));
     if(!pwa.manifest)throw new Error('PWA manifest link missing.');
     if(errors.length)throw new Error('Browser errors: '+errors.join(' | '));
-    console.log('PASS: approved Stitch design, mobile drawer, navigation close, responsive widths 320–1920px, desktop sidebar and PWA manifest.');
+    console.log('PASS: Stitch homepage, responsive drawer, connected learning routes, legacy Supabase auth modal, return navigation, widths 320–1920px and PWA manifest.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1)});
