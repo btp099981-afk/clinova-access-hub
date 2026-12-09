@@ -1381,6 +1381,15 @@ html{scroll-behavior:smooth}body{background:#f2f7fc!important;color:#183653!impo
     <a class="cvh2-news-item" href="https://www.who.int/publications/m/item/global-respiratory-virus-activity--weekly-update-n--606" target="_blank" rel="noopener noreferrer"><span class="cvh2-news-date">04 DEC 2026 · WHO</span><b>Global respiratory virus activity: weekly update</b><small>Influenza, SARS-CoV-2 and RSV activity in the latest reporting period.</small></a>
     <small class="cvh2-news-disclaimer">News summaries are brief editorial descriptions. Open the original source for full details and context.</small>
    </article>
+   <article class="cvh2-tools-card cvh2-recommendations-card">
+    <div class="cvh2-card-top"><span class="cvh2-card-icon">✦</span><div><b>Clinova Recommendations · مقترحات Clinova</b><small>Curated next steps for your learning journey</small></div></div>
+    <div class="cvh2-tool-links">
+     <button type="button" onclick="go('training')"><i>◉</i><span><b>Build clinical skills</b><small>History taking and examination</small></span><em>→</em></button>
+     <button type="button" onclick="go('flashcards')"><i>▤</i><span><b>Strengthen recall</b><small>Review high-yield flashcards</small></span><em>→</em></button>
+     <button type="button" onclick="go('practice')"><i>⌁</i><span><b>Test your knowledge</b><small>Cases and clinical questions</small></span><em>→</em></button>
+     <button type="button" onclick="go('community-launch')"><i>＋</i><span><b>Suggest what comes next</b><small>Request a topic or improvement</small></span><em>→</em></button>
+    </div>
+   </article>
   </div>
  </section>
  <div class="cvh2-foot">Clinova by Bilzavo <span>·</span> Medical learning built around evidence, practice and progress</div>
@@ -2875,6 +2884,11 @@ img{max-width:100%}
 #cvCardVisual .cv-viz-caption{font-size:11px;line-height:1.5;color:#547078;margin-top:7px}
 #flashArea .face.back .tap-hint{position:sticky;bottom:-38px;align-self:center;margin-top:8px;background:#e9fbf7ed;padding:5px 12px;border-radius:30px}
 @media(max-width:600px){#flashArea .flashcard,#flashArea .flash-inner{min-height:500px}#flashArea .flashcard{height:500px}#flashArea .face{padding:54px 15px 48px}#flashArea .face .answer{font-size:14px;line-height:1.65}#cvCardVisual{padding:9px}#cvCardVisual svg{max-height:175px}}
+
+.cvh2-recommendations-card{grid-column:1/-1}
+.cvh2-recommendations-card .cvh2-tool-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.cvh2-recommendations-card .cvh2-tool-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cvh2-recommendations-card .cvh2-tool-links{grid-template-columns:1fr}}
 </style>
 <script id="clinova-visual-flashcards-js">
 (function(){
