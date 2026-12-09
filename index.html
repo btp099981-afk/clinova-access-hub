@@ -1037,6 +1037,10 @@ html{scroll-behavior:smooth}body{background:#f2f7fc!important;color:#183653!impo
 @media(max-width:600px){.cv-section-visual{min-height:98px;padding:14px 15px;gap:10px;border-radius:16px}.cv-section-visual-art{flex-basis:70px;width:70px;height:66px;border-radius:14px}.cv-section-visual-art svg{width:55px;height:55px}.cv-section-visual-copy p{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.cv-section-visual-art{transition:transform .25s ease,box-shadow .25s ease}.cv-section-visual-art:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,88,130,.13)}}
 </style>
+<style id="clinova-search-results-overlay-fix">
+.cv-live-search-results{position:fixed!important;top:76px!important;right:24px!important;left:auto!important;width:min(640px,calc(100vw - 48px))!important;max-height:min(68vh,520px);z-index:500}
+@media(max-width:600px){.cv-live-search-results{top:66px!important;left:10px!important;right:10px!important;width:auto!important;max-height:65vh}}
+</style>
 </head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
@@ -1935,7 +1939,7 @@ window.cvRunGlobalSearch=async function(queryOverride){
  let panel=document.getElementById('cvGlobalSearchResults');
  if(!panel){
   const host=document.querySelector('.cv-top-search');
-  if(host){panel=document.createElement('div');panel.id='cvGlobalSearchResults';panel.className='cv-live-search-results';panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Search results');host.appendChild(panel)}
+  if(host){panel=document.createElement('div');panel.id='cvGlobalSearchResults';panel.className='cv-live-search-results';panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Search results');document.body.appendChild(panel)}
  }
  if(!panel){go('explore');setTimeout(()=>{const f=document.getElementById('cxSearch');if(f){f.value=q;cxLoadContent?.()}},100);return}
  panel.hidden=false;panel.innerHTML='<div class="cv-live-search-head"><strong>Searching Clinova</strong><span>'+escapeHtml(q)+'</span></div><div class="cv-live-search-state">Finding published learning resources…</div>';
