@@ -339,8 +339,8 @@ const { chromium } = require('playwright');
       await page.waitForTimeout(60);
       const homeMetrics = await page.evaluate(() => {
         // Test the active Clinova dashboard, not the retained hidden legacy hero.
-        const hero = document.querySelector('#page-home .cv-dashboard-hero');
-        const specialties = document.querySelector('#page-home .cv-home-profession-list');
+        const hero = document.querySelector('#page-home .clinova-reference-dashboard .crd-hero');
+        const specialties = document.querySelector('#page-home .clinova-reference-dashboard .crd-hero-copy');
         const rect = el => el ? {
           left: Math.round(el.getBoundingClientRect().left),
           right: Math.round(el.getBoundingClientRect().right),
