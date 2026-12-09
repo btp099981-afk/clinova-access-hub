@@ -953,6 +953,76 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 @media(max-width:900px){#cv-reference-home .cvh2-top{display:none}.cvh2-hero{height:auto;min-height:330px;padding-bottom:20px}.cvh2-hero-copy{position:relative;left:0;top:0;padding:26px 18px 0}.cvh2-hero-art{width:100%;opacity:.45;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}.cvh2-hero h1{font-size:34px}.cvh2-hero h2{font-size:18px}.cvh2-hero p{font-size:15px}.cvh2-btn-main,.cvh2-btn-ghost{height:46px;padding:0 20px;font-size:16px}.cvh2-hero-actions{gap:12px;flex-wrap:wrap}}
 @media(max-width:700px){.cvh2-mid{padding:0 12px}.cvh2-sp-grid{grid-template-columns:repeat(2,1fr)}.cvh2-panels{grid-template-columns:1fr}.cvh2-panels>.cvh2-panel:last-child{grid-column:auto}.cvh2-bottom{grid-template-columns:1fr}.cvh2-head h3{font-size:17px}.cvh2-link{font-size:13px}.cvh2-lab-list{left:150px}.cvh2-lab-art{width:150px;background-size:cover}}
 </style>
+
+<style id="cv-home-v3-styles">
+/* Clinova reference dashboard — responsive implementation */
+#page-home.active>#cv-home-v3{display:block!important}
+#page-home.active>*:not(#cv-home-v3){display:none!important}
+#cv-home-v3{--v3-navy:#08285b;--v3-blue:#0877ef;--v3-cyan:#20c8ff;--v3-line:#c8dcfa;--v3-ink:#09295d;color:var(--v3-ink);font-family:Inter,Arial,sans-serif;padding:0 14px 28px;max-width:1800px;margin:0 auto}
+#cv-home-v3 *{box-sizing:border-box}
+#cv-home-v3 .v3-hero{display:grid;grid-template-columns:minmax(190px,1.05fr) minmax(280px,1.2fr) minmax(250px,.95fr);gap:12px;align-items:stretch;min-height:290px;border:1px solid #b9d6ff;border-radius:22px;overflow:hidden;background:linear-gradient(115deg,#d6eaff 0%,#f7fbff 46%,#cce7ff 100%);box-shadow:0 10px 30px #164e9b16}
+#cv-home-v3 .v3-medical-art{position:relative;min-height:290px;overflow:hidden;background:radial-gradient(ellipse at 55% 40%,#baf4ff 0,#78c9ff 30%,#1a6cb7 65%,#082b68 100%)}
+#cv-home-v3 .v3-medical-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071e4b25,transparent),repeating-linear-gradient(120deg,transparent 0 32px,#ffffff18 33px 34px)}
+#cv-home-v3 .v3-medical-art img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 18px #001e5b66);mix-blend-mode:screen}
+#cv-home-v3 .v3-dna{position:absolute;right:5%;top:5%;font-size:118px;line-height:1;color:#c5f7ff66;text-shadow:0 0 22px #7deaff}
+#cv-home-v3 .v3-hero-copy{align-self:center;text-align:center;padding:25px 10px}
+#cv-home-v3 .v3-brandword{font-size:clamp(43px,5vw,76px);line-height:1;font-weight:950;letter-spacing:-3px;background:linear-gradient(100deg,#09265c,#0874e8 65%,#12a8ef);background-clip:text;-webkit-background-clip:text;color:transparent;margin:0}
+#cv-home-v3 .v3-subtitle{font-size:clamp(17px,2vw,25px);font-weight:850;margin:7px 0;color:#092b63}
+#cv-home-v3 .v3-arabic{font-size:16px;font-weight:800;color:#0755a7;margin:9px 0 15px}
+#cv-home-v3 .v3-proof{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:12px 0 20px}
+#cv-home-v3 .v3-proof span{font-size:11px;font-weight:800;padding:6px 10px;border-radius:30px;background:#e1f1ff;border:1px solid #b6d9ff;color:#07549c}
+#cv-home-v3 .v3-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+#cv-home-v3 .v3-btn{border:1px solid #a9cbfa;border-radius:28px;padding:11px 18px;font-weight:850;color:#0b397e;background:#f5faff;box-shadow:0 4px 12px #164b9020}
+#cv-home-v3 .v3-btn.primary{background:linear-gradient(110deg,#0785fa,#0754c8);border-color:#0877ef;color:#fff;box-shadow:0 6px 18px #0877ef55}
+#cv-home-v3 .v3-ai{position:relative;min-height:290px;padding:17px;border:1px solid #a9d3ff;border-radius:18px;background:radial-gradient(circle at 78% 65%,#1e91ee,#0c4b9d 58%,#08295f);color:#fff;overflow:hidden}
+#cv-home-v3 .v3-ai-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15px}
+#cv-home-v3 .v3-online{font-size:10px;color:#8bffca}
+#cv-home-v3 .v3-ai-body{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:center;margin-top:18px}
+#cv-home-v3 .v3-chatbubble{padding:13px;border-radius:17px;background:#eaf4ff;color:#12386f;font-size:12px;line-height:1.7;box-shadow:0 8px 20px #001a4938}
+#cv-home-v3 .v3-robot{font-size:86px;line-height:1;text-align:center;filter:drop-shadow(0 8px 8px #001a5566)}
+#cv-home-v3 .v3-ai-links{display:grid;gap:7px;margin-top:11px}
+#cv-home-v3 .v3-ai-links button{border:1px solid #c4ddff;border-radius:20px;background:#e9f4ff;color:#123c79;padding:8px 12px;text-align:center;font-size:11px;font-weight:850}
+#cv-home-v3 .v3-row{display:grid;grid-template-columns:1.15fr 2fr 1.15fr;gap:12px;margin-top:13px;align-items:stretch}
+#cv-home-v3 .v3-panel{border:1px solid var(--v3-line);border-radius:18px;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 7px 20px #164e9b12;padding:14px;min-width:0}
+#cv-home-v3 .v3-panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:950;color:#092c68;margin-bottom:11px}
+#cv-home-v3 .v3-panel-title small{font-size:10px;color:#0875d9;font-weight:800}
+#cv-home-v3 .v3-download{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:154px;overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 45%,#187ee6,#063a87 68%,#05265f);border-color:#0b65c6}
+#cv-home-v3 .v3-download:after{content:"📱";position:absolute;right:10px;bottom:5px;font-size:72px;opacity:.85;transform:rotate(-9deg)}
+#cv-home-v3 .v3-download h3{font-size:18px;margin:0 0 6px;max-width:70%}
+#cv-home-v3 .v3-download p{font-size:11px;max-width:70%;margin:0 0 12px;color:#d7ecff}
+#cv-home-v3 .v3-download button{align-self:flex-start;border:0;border-radius:20px;background:#0788ff;color:white;padding:8px 14px;font-weight:900;z-index:1}
+#cv-home-v3 .v3-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#cv-home-v3 .v3-tool{border:1px solid #c8ddfb;border-radius:15px;background:linear-gradient(180deg,#f8fcff,#e5f1ff);min-height:120px;padding:12px 7px;text-align:center;color:#0b326d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#cv-home-v3 .v3-tool .v3-emoji{font-size:30px;line-height:1.2}
+#cv-home-v3 .v3-tool b{font-size:12px}
+#cv-home-v3 .v3-tool small{font-size:10px;color:#4a6489}
+#cv-home-v3 .v3-news{display:grid;gap:9px}
+#cv-home-v3 .v3-news-item{display:grid;grid-template-columns:46px 1fr;gap:9px;align-items:center;padding:8px;border-radius:12px;background:#f2f7ff;border:1px solid #d6e5fb}
+#cv-home-v3 .v3-news-icon{height:44px;border-radius:10px;background:linear-gradient(145deg,#d8efff,#83c7ff);display:grid;place-items:center;font-size:25px}
+#cv-home-v3 .v3-news-item b{display:block;font-size:11px;line-height:1.4}
+#cv-home-v3 .v3-news-item small{font-size:9px;color:#7186a4}
+#cv-home-v3 .v3-bottom{display:grid;grid-template-columns:1.15fr 2fr 1.15fr;gap:12px;margin-top:13px}
+#cv-home-v3 .v3-play{min-height:178px;background:radial-gradient(circle at 75% 50%,#1779d8,#092e70 75%);color:#fff;position:relative;overflow:hidden}
+#cv-home-v3 .v3-play h3{font-size:18px;margin:5px 0}
+#cv-home-v3 .v3-play p{font-size:11px;color:#d6eaff;max-width:72%}
+#cv-home-v3 .v3-play .v3-bigicon{position:absolute;right:12px;bottom:18px;font-size:76px;filter:drop-shadow(0 0 15px #45d7ff)}
+#cv-home-v3 .v3-play button{border:0;border-radius:22px;padding:9px 15px;background:#0787ff;color:#fff;font-weight:900}
+#cv-home-v3 .v3-free{background:linear-gradient(145deg,#06265b,#0c438b);color:#fff;border-color:#1468c0}
+#cv-home-v3 .v3-free .v3-panel-title{color:#fff}
+#cv-home-v3 .v3-free-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#cv-home-v3 .v3-free-card{border:1px solid #2c84d7;border-radius:14px;background:linear-gradient(150deg,#124c91,#082e6d);padding:12px 8px;text-align:center;color:#fff;min-height:125px}
+#cv-home-v3 .v3-free-card .v3-emoji{font-size:32px;display:block;margin-bottom:6px}
+#cv-home-v3 .v3-free-card b{font-size:11px;display:block}
+#cv-home-v3 .v3-free-card small{font-size:9px;color:#b9ddff}
+#cv-home-v3 .v3-community{min-height:178px}
+#cv-home-v3 .v3-community p{font-size:11px;color:#617b9f}
+#cv-home-v3 .v3-community button{border:0;border-radius:22px;padding:9px 15px;background:#0878e9;color:white;font-weight:900}
+#cv-home-v3 .v3-footer{margin-top:14px;border-radius:16px;padding:13px 18px;background:linear-gradient(90deg,#061b45,#0b3b83);color:#e6f5ff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px}
+#cv-home-v3 .v3-footer strong{font-size:16px}
+@media(max-width:1050px){#cv-home-v3 .v3-hero{grid-template-columns:.8fr 1.2fr}#cv-home-v3 .v3-ai{grid-column:1/-1;min-height:170px}#cv-home-v3 .v3-ai-body{grid-template-columns:1fr 90px;margin-top:8px}#cv-home-v3 .v3-robot{font-size:62px}#cv-home-v3 .v3-row,#cv-home-v3 .v3-bottom{grid-template-columns:1fr 1.7fr}#cv-home-v3 .v3-news{grid-column:1/-1}}
+@media(max-width:700px){#cv-home-v3{padding:0 8px 18px}#cv-home-v3 .v3-hero{grid-template-columns:1fr;gap:0}#cv-home-v3 .v3-medical-art{min-height:155px}#cv-home-v3 .v3-medical-art img{object-position:center 42%}#cv-home-v3 .v3-hero-copy{padding:20px 12px}#cv-home-v3 .v3-ai{grid-column:auto;min-height:0;border-radius:0 0 16px 16px}#cv-home-v3 .v3-row,#cv-home-v3 .v3-bottom{grid-template-columns:1fr}#cv-home-v3 .v3-tools{grid-template-columns:repeat(2,minmax(0,1fr))}#cv-home-v3 .v3-tool:last-child{grid-column:1/-1}#cv-home-v3 .v3-free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#cv-home-v3 .v3-download{min-height:140px}#cv-home-v3 .v3-play{min-height:150px}#cv-home-v3 .v3-footer{justify-content:center;text-align:center}}
+@media(min-width:701px) and (max-width:1050px){#cv-home-v3 .v3-tools{grid-template-columns:repeat(3,minmax(0,1fr))}#cv-home-v3 .v3-free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
