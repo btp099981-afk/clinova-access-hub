@@ -2,7 +2,7 @@ name: Clinova quality gate
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/reference-image-rebuild]
   pull_request:
     branches: [main]
   workflow_dispatch:
