@@ -2328,6 +2328,19 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
 }
 </style>
 
+
+<style id="clinova-reference-desktop-layer-final">
+/* One source of truth: the reference-composed v3 home is active on desktop and mobile. */
+@media (min-width:1200px) {
+ body:has(#page-home.active) #cv-reference-home {display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+ body:has(#page-home.active) #cv-home-v3 {display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+}
+@media (max-width:1199px) {
+ body:has(#page-home.active) #cv-reference-home {display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+ body:has(#page-home.active) #cv-home-v3 {display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+}
+</style>
+
 </body></html>`);
   w.document.close();w.focus();w.print()
  };;
