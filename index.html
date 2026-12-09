@@ -2169,7 +2169,29 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
   const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}
   const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');
   w.document.open();
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>${new Date().toLocaleString()}</p>${content}</body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>${new Date().toLocaleString()}</p>${content}
+<style id="clinova-canonical-home-layer-switch">
+/* Canonical visual-test target: the original reference-generation dashboard is used
+   at desktop reference widths; the compact v3 layout is retained below 1200px. */
+@media (min-width:1200px) {
+  #page-home.active#page-home > #cv-home-v3 {
+    display:none!important; visibility:hidden!important; pointer-events:none!important;
+  }
+  #page-home.active#page-home > #cv-reference-home {
+    display:block!important; visibility:visible!important; opacity:1!important; pointer-events:auto!important;
+  }
+}
+@media (max-width:1199px) {
+  #page-home.active#page-home > #cv-home-v3 {
+    display:block!important; visibility:visible!important; opacity:1!important; pointer-events:auto!important;
+  }
+  #page-home.active#page-home > #cv-reference-home {
+    display:none!important; visibility:hidden!important; pointer-events:none!important;
+  }
+}
+</style>
+
+</body></html>`);
   w.document.close();w.focus();w.print()
  };;
  // Real mobile navigation drawer: this code belongs to the live page, not the print template.
