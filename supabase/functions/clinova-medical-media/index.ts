@@ -14,6 +14,34 @@ const uuid = (v: unknown): v is string => typeof v === "string" &&
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 const metaText = (m: any, k: string) => clean(m?.[k]?.value, 1000);
 
+// Enforce the image limit while streaming, before buffering an untrusted response.
+const readBounded = async (res: Response, maxBytes = 8 * 1024 * 1024) => {
+  const declared = Number(res.headers.get("content-length") || 0);
+  if (declared > maxBytes) throw new Error("Image must be 8 MB or smaller.");
+  if (!res.body) throw new Error("Image response was empty.");
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("Image must be 8 MB or smaller.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const output = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { output.set(chunk, offset); offset += chunk.byteLength; }
+  return output;
+};
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return reply({ error: "Method not allowed." }, 405);
@@ -123,7 +151,7 @@ Deno.serve(async (req) => {
       if (!res.ok) return reply({ error: "The source image could not be downloaded." }, 502);
       const mime = (res.headers.get("content-type") || "").split(";")[0].toLowerCase();
       if (!["image/jpeg", "image/png", "image/webp"].includes(mime)) return reply({ error: "Unsupported image format." }, 415);
-      const bytes = new Uint8Array(await res.arrayBuffer());
+      const bytes = await readBounded(res);
       const attribution = [metaText(m, "Artist"), license, metaText(m, "LicenseUrl"), info.descriptionurl || pageUrl.href]
         .filter(Boolean).join(" · ");
       const saved = await save(bytes, mime as "image/jpeg" | "image/png" | "image/webp",
@@ -151,6 +179,7 @@ Deno.serve(async (req) => {
     if (!generated.ok) return reply({ error: image?.error?.message || "Image generation failed." }, 502);
     const b64 = image?.data?.[0]?.b64_json;
     if (!b64) return reply({ error: "Image provider returned no image data." }, 502);
+    if (b64.length > Math.ceil((8 * 1024 * 1024) / 3) * 4) return reply({ error: "Generated image exceeds the 8 MB limit." }, 502);
     const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const saved = await save(bytes, "image/webp",
       "Medical teaching illustration: " + clean(lesson.title, 160),
