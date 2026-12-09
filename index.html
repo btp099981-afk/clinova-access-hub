@@ -1028,6 +1028,15 @@ html{scroll-behavior:smooth}body{background:#f2f7fc!important;color:#183653!impo
 #page-playlab .cv-global-audio,#page-playlab .cv-global-audio *{color:inherit}
 @media(max-width:600px){.page:not(#page-playlab){padding-left:12px!important;padding-right:12px!important}.page:not(#page-playlab) .section-head{gap:10px}.page:not(#page-playlab) .panel{padding:14px!important}}
 </style>
+<style id="clinova-section-visuals-style">
+.cv-section-visual{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:116px;margin:14px 0 20px;padding:18px 22px;overflow:hidden;border:1px solid #d2e4f2;border-radius:20px;background:linear-gradient(105deg,#edf7ff 0%,#e3f1fc 58%,#d7eafa 100%);box-shadow:0 8px 24px rgba(32,79,120,.06)}
+.cv-section-visual:after{content:"";position:absolute;width:220px;height:220px;right:8%;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(80,170,220,.18),transparent 70%);pointer-events:none}
+.cv-section-visual-copy{position:relative;z-index:1;max-width:640px}.cv-section-visual-kicker{font-size:9px;font-weight:900;letter-spacing:1.6px;color:#2785b9}.cv-section-visual-copy strong{display:block;margin:6px 0 4px;color:#173f64;font-size:clamp(15px,2vw,19px)}.cv-section-visual-copy p{margin:0;color:#597894;font-size:12px;line-height:1.65}
+.cv-section-visual-art{position:relative;z-index:1;flex:0 0 100px;width:100px;height:82px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#fff,#e4f3fd);border:1px solid #c9dfef;box-shadow:0 7px 20px rgba(35,88,130,.08)}
+.cv-section-visual-art svg{width:72px;height:72px;overflow:visible}.cv-section-visual-art .stroke{fill:none;stroke:#2487bd;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.cv-section-visual-art .fill{fill:#b8e2f8;stroke:#398fbe;stroke-width:2}.cv-section-visual-art .accent{fill:#d9f1ff;stroke:#176da7;stroke-width:2}
+@media(max-width:600px){.cv-section-visual{min-height:98px;padding:14px 15px;gap:10px;border-radius:16px}.cv-section-visual-art{flex-basis:70px;width:70px;height:66px;border-radius:14px}.cv-section-visual-art svg{width:55px;height:55px}.cv-section-visual-copy p{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.cv-section-visual-art{transition:transform .25s ease,box-shadow .25s ease}.cv-section-visual-art:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,88,130,.13)}}
+</style>
 </head>
 <body><div class="shell">
 <header class="topbar cv-ref-topbar">
@@ -1868,7 +1877,52 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
   const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}
   const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');
   w.document.open();
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'</body></html>');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'<script id="clinova-section-visuals-script">
+(function(){
+const sections={
+discover:{title:"Explore the knowledge library",desc:"Find trusted learning resources across health disciplines.",k:"microscope"},
+subscribe:{title:"Choose your learning access",desc:"Explore transparent plans, previews and learning products.",k:"ticket"},
+courses:{title:"Build knowledge step by step",desc:"Structured learning paths for every health profession.",k:"book"},
+training:{title:"Practise clinical thinking",desc:"History taking, examination skills and structured clinical stations.",k:"stethoscope"},
+flashcards:{title:"Learn actively and remember longer",desc:"Visual flashcards, recall practice and focused review.",k:"cards"},
+practice:{title:"Test understanding with purpose",desc:"Questions, clinical cases and feedback for your next revision.",k:"ecg"},
+playlab:{title:"Learn through interaction",desc:"Educational games and visual simulations with clear learning goals.",k:"molecule"},
+agent:{title:"Your interactive Clinova guide",desc:"Get help navigating sections, registration and learning products.",k:"bot"},
+teacher:{title:"Share your expertise",desc:"Apply to contribute educational content to the health community.",k:"cap"},
+dashboard:{title:"Manage learning and platform activity",desc:"A protected workspace for student progress and administration.",k:"chart"},
+explore:{title:"Search across published resources",desc:"Discover lessons and references using one focused search.",k:"microscope"},
+instructor:{title:"Create and organise learning content",desc:"A workspace for approved educators and contributors.",k:"pencil"},
+about:{title:"A shared home for health education",desc:"Built for learners across medicine and allied health disciplines.",k:"shield"},
+"community-launch":{title:"Help shape the next Clinova releases",desc:"Share feedback, ideas and learning needs with the Clinova team.",k:"community"}
+};
+const drawings={
+book:'<path class="stroke" d="M13 19q13-7 23 1v34q-10-8-23-1zM59 19q-13-7-23 1v34q10-8 23-1zM36 21v32"/><path class="stroke" d="M19 29l9-3M19 37l9-3M44 26l9 3M44 34l9 3"/>',
+stethoscope:'<path class="stroke" d="M15 13v16a12 12 0 0 0 24 0V13M15 13h-5M39 13h5M27 41v6a12 12 0 0 0 24 0v-5"/><circle class="accent" cx="51" cy="37" r="6"/><circle class="fill" cx="15" cy="13" r="4"/><circle class="fill" cx="39" cy="13" r="4"/>',
+cards:'<rect class="accent" x="14" y="12" width="35" height="43" rx="5"/><rect class="fill" x="22" y="19" width="35" height="43" rx="5"/><path class="stroke" d="M30 31h19M30 39h19M30 47h12"/>',
+ecg:'<path class="stroke" d="M7 38h12l7-17 10 34 9-25 6 8h12"/><circle class="accent" cx="36" cy="38" r="30" opacity=".18"/>',
+molecule:'<circle class="accent" cx="36" cy="36" r="10"/><circle class="fill" cx="15" cy="18" r="7"/><circle class="fill" cx="58" cy="16" r="7"/><circle class="fill" cx="58" cy="56" r="7"/><circle class="fill" cx="14" cy="56" r="7"/><path class="stroke" d="M22 23l8 8M50 23l-7 8M50 50l-7-8M21 51l9-9"/>',
+bot:'<rect class="accent" x="13" y="19" width="46" height="36" rx="10"/><path class="stroke" d="M36 19V11M31 11h10M23 33h1M48 33h1M26 44q10 8 20 0"/><circle class="fill" cx="36" cy="10" r="3"/>',
+cap:'<path class="fill" d="M7 28l29-15 29 15-29 15z"/><path class="stroke" d="M20 35v12q16 12 32 0V35M64 29v17"/><circle class="fill" cx="64" cy="49" r="4"/>',
+chart:'<rect class="accent" x="10" y="10" width="52" height="52" rx="8"/><path class="stroke" d="M19 52V39h8v13M33 52V28h8v24M47 52V19h8v33"/>',
+microscope:'<path class="stroke" d="M28 12l13 13-8 8-13-13zM40 25l8 8M27 34q-10 6-8 18M19 52h38M43 40q11 0 11 12M34 52v6"/><circle class="fill" cx="28" cy="12" r="4"/>',
+pencil:'<path class="fill" d="M16 51l4-14 27-27 11 11-27 27z"/><path class="stroke" d="M20 37l11 11M44 14l11 11M14 58l12-3"/>',
+shield:'<path class="accent" d="M36 8l24 9v17q-2 18-24 27Q14 52 12 34V17z"/><path class="stroke" d="M36 23v24M24 35h24"/>',
+community:'<circle class="fill" cx="36" cy="17" r="8"/><circle class="fill" cx="15" cy="48" r="7"/><circle class="fill" cx="57" cy="48" r="7"/><path class="stroke" d="M31 24L19 41M41 24l12 17M22 48h28"/>',
+ticket:'<path class="accent" d="M10 20h52v11a7 7 0 0 0 0 14v11H10V45a7 7 0 0 0 0-14z"/><path class="stroke" d="M36 22v7M36 36v7M36 50v4"/>'
+};
+document.addEventListener('DOMContentLoaded',function(){
+ Object.entries(sections).forEach(([id,item])=>{
+  const page=document.getElementById('page-'+id),title=page?.querySelector('.page-title');
+  if(!page||!title||page.querySelector('.cv-section-visual'))return;
+  const art=drawings[item.k]||drawings.book;
+  const node=document.createElement('div');node.className='cv-section-visual';
+  node.innerHTML='<div class="cv-section-visual-copy"><span class="cv-section-visual-kicker">CLINOVA · LEARNING SPACE</span><strong>'+item.title+'</strong><p>'+item.desc+'</p></div><div class="cv-section-visual-art" aria-hidden="true"><svg viewBox="0 0 72 72" role="presentation">'+art+'</svg></div>';
+  title.after(node);
+ });
+});
+})();
+</script>
+</body></html>');
   w.document.close();w.focus();w.print()
  };
  // Real mobile navigation drawer: this code belongs to the live page, not the print template.
