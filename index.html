@@ -1868,7 +1868,8 @@ if(node.nodeType===Node.ELEMENT_NODE){let saved=originalAttrs.get(node);if(!save
 for(const child of [...node.childNodes])translateNode(child);
 }
 window.applyClinovaLanguage=function(){document.documentElement.lang=isArabic?"ar":"en";document.documentElement.dir=isArabic?"rtl":"ltr";document.body.classList.toggle("rtl",isArabic);const btn=document.getElementById("langBtn");if(btn)btn.textContent=isArabic?"English":"العربية";translateNode(document.body);populateCountrySelector()};
-const saved=localStorage.getItem("clinova-language");if(saved==="ar")isArabic=true;else if(saved==="en")isArabic=false;
+const saved=localStorage.getItem("clinova-language");if(saved==="ar")isArabic=true;else if(saved==="en")isArabic=false;else isArabic=true;
+const cvh2LanguageLabel=document.getElementById("cvh2Lang");if(cvh2LanguageLabel)cvh2LanguageLabel.textContent=isArabic?"العربية":"English";
 populateCountrySelector();
 window.applyClinovaLanguage();
 const observer=new MutationObserver(records=>{for(const record of records){for(const node of record.addedNodes)translateNode(node)}});observer.observe(document.body,{childList:true,subtree:true});
