@@ -21,7 +21,7 @@ Production URL: https://btp099981-afk.github.io/clinova-access-hub/
 - Existing admin audio library uses Supabase table `clinova_audio_tracks` and Storage bucket `clinova-audio`; public audio is currently user-controlled and not auto-played.
 - Existing quality workflow: `.github/workflows/clinova-quality.yml`, `scripts/check_clinova.py`, `scripts/smoke-mobile.cjs`.
 
-## Workstreams
+## Current implementation status (2026-12-09)\n- Staging branch contains the first shared visual refresh, inline search and persistent audio player.\n- Static HTML/inline JavaScript validation passed in GitHub Actions.\n- Playwright test revealed an outdated drawer-search assertion; updated smoke test is awaiting rerun.\n- Per-section design/illustration and responsive acceptance criteria are documented in `docs/SECTION_DESIGN_SPEC.md`; detailed section-by-section visual implementation remains in progress.\n- Production remains unchanged.\n\n## Workstreams
 ### A. Visual system and responsive shell
 - Match the approved second design's composition while adapting it for mobile/tablet/desktop.
 - Keep navigation, profile, language, search and notification functions.
