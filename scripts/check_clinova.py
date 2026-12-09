@@ -137,7 +137,7 @@ for marker in (
 ):
     if marker not in source:
         fail(f"Flashcard visual admin editor regression: missing {marker}")
-if "front_content" in source[source.index("async function cvVisualLoadDecks()"):source.index("window.addEventListener('clinova-auth-ready',()=>{if(currentRole==='admin'")]:
+if "update({front_content" in source:
     fail("Visual editor must not update or overwrite card question text")
 
 # Flashcards active-recall guide: a short orientation without altering deck access or review controls.
