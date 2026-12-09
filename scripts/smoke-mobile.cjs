@@ -20,6 +20,8 @@ const { chromium } = require('playwright');
     if (!(await page.locator('.clinova-return-bar a').count())) throw new Error('Return link to Stitch homepage is missing.');
     await page.goto('http://127.0.0.1:8000/app.html#auth', { waitUntil: 'domcontentloaded' });
     await page.locator('#authModal:not(.hidden)').waitFor({ state: 'visible' });
+    await page.locator('#authModal button[onclick="closeAuth()"]', { hasText: '✕' }).click();
+    await page.locator('#authModal.hidden').waitFor({ state: 'attached' });
     await page.locator('.clinova-return-bar a').click();
     await page.waitForURL('**/index.html');
     const widths = [320,360,375,390,430,600,700,768,820,900,1023,1024,1100,1280,1440,1920];
