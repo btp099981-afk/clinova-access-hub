@@ -145,6 +145,27 @@ const { chromium } = require('playwright');
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
+    // Desktop reference skin must load the exact source image and its hotspots must navigate to real pages.
+    await page.setViewportSize({ width: 1672, height: 941 });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#clinova-reference-skin').waitFor({ state: 'visible' });
+    const referenceSkin = await page.evaluate(() => {
+      const image = document.querySelector('#clinova-reference-skin img');
+      return {
+        visible: getComputedStyle(document.querySelector('#clinova-reference-skin')).display !== 'none',
+        imageLoaded: !!image?.complete && image.naturalWidth === 1672 && image.naturalHeight === 941
+      };
+    });
+    if (!referenceSkin.visible || !referenceSkin.imageLoaded) {
+      throw new Error('Desktop reference skin failed to load: ' + JSON.stringify(referenceSkin));
+    }
+    await page.locator('#clinova-reference-skin button[aria-label="مقرراتي"]').click();
+    await page.waitForFunction(() => document.querySelector('.page.active')?.id !== 'page-home');
+    const routedPage = await page.evaluate(() => document.querySelector('.page.active')?.id || null);
+    if (!routedPage) throw new Error('Desktop reference hotspot did not route into a real Clinova page.');
+    await page.evaluate(() => go('home'));
+    await page.locator('#clinova-reference-skin').waitFor({ state: 'visible' });
+
     // PWA metadata and offline shell registration must be available on mobile.
     await page.waitForFunction(() => !!window.cvOfflineReady || !!window.cvOfflineError, null, { timeout: 12000 });
     const pwa = await page.evaluate(async () => {
