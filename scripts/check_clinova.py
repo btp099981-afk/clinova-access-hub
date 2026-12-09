@@ -103,7 +103,7 @@ worker_source = worker_path.read_text(encoding="utf-8")
 # PlayZone game controls and terminal states must remain wired, not merely styled.
 for marker in (
     "function pzClear2048Input()",
-    "window.addEventListener('keydown',pz2048KeyHandler)",
+    "document.addEventListener('keydown',pz2048KeyHandler)",
     "function pz2048HasMoves()",
     "pz2048Ended=true",
     "window.removeEventListener('resize',pzRunner.resize)",
