@@ -1968,10 +1968,11 @@ document.addEventListener('click',function(e){
  if(!e.target.closest('.cv-top-search')&&!e.target.closest('.cv-drawer-search'))p.hidden=true;
 });
 window.cvRunDrawerSearch=function(){
- const q=document.getElementById('cvDrawerSearch')?.value||'';
+ const q=(document.getElementById('cvDrawerSearch')?.value||'').trim();
  const top=document.getElementById('cvGlobalSearch');if(top)top.value=q;
- window.cvRunGlobalSearch();
  cvCloseDrawer();
+ window.cvRunGlobalSearch(q);
+ requestAnimationFrame(()=>{const panel=document.getElementById('cvGlobalSearchResults');if(panel)panel.hidden=false});
 };
 window.cvRefreshNotificationBadge=async function(){
  const badge=document.getElementById('cvNotificationCount');
