@@ -2825,4 +2825,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    Hide it while v3 is active to prevent two home generations painting over each other. */
 body:has(#page-home.active) #cv-reference-home{display:none!important}
 </style>
+
+<style id="clinova-legacy-dashboard-hard-hide">
+/* The obsolete dashboard is not part of the active v3 composition. Hide the duplicate root unconditionally. */
+#cv-reference-home{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
 </body></html>
