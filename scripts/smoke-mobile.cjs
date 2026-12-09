@@ -50,18 +50,19 @@ const { chromium } = require('playwright');
     await page.locator('#authModal .page-title button').click();
     await page.locator('#authModal.hidden').waitFor({ state: 'attached' });
 
-    // The profile dropdown is intentionally hidden on phones; verify it at desktop width.
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.locator('#userChip').click();
-    await page.locator('#cvProfileMenu:not([hidden])').waitFor({ state: 'visible' });
-    const profileText = await page.locator('#cvProfileMenu').innerText();
+    // The profile dropdown is intentionally hidden on phones; verify it in a separate desktop context.
+    const desktopProfilePage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await desktopProfilePage.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
+    await desktopProfilePage.locator('#userChip').click();
+    await desktopProfilePage.locator('#cvProfileMenu:not([hidden])').waitFor({ state: 'visible' });
+    const profileText = await desktopProfilePage.locator('#cvProfileMenu').innerText();
     if (!profileText.includes('My learning progress') || !profileText.includes('My purchases')) {
       throw new Error('Account profile menu is missing expected actions.');
     }
-    await page.locator('#cvProfileMenu [role="menuitem"]').filter({ hasText: 'My learning progress' }).click();
-    await page.locator('#page-dashboard.page.active').waitFor({ state: 'visible' });
-    await page.locator('#cvProfileMenu[hidden]').waitFor({ state: 'attached' });
-    await page.setViewportSize({ width: 390, height: 844 });
+    await desktopProfilePage.locator('#cvProfileMenu [role="menuitem"]').filter({ hasText: 'My learning progress' }).click();
+    await desktopProfilePage.locator('#page-dashboard.page.active').waitFor({ state: 'visible' });
+    await desktopProfilePage.locator('#cvProfileMenu[hidden]').waitFor({ state: 'attached' });
+    await desktopProfilePage.close();
 
     // Theme toggle changes the actual document theme.
     const themeBefore = await page.locator('html').getAttribute('data-theme');
