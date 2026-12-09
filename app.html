@@ -2033,19 +2033,7 @@ body{background:#eaf3ff!important}
 @media(max-width:720px){#cvLayout{display:block!important}.main{padding:0 10px 90px!important}.cv4-top{height:60px!important;padding:0 2px!important;gap:7px!important}.cv4-menu{display:block!important;border:0;background:#0a3d80;color:white;border-radius:10px;width:40px;height:40px;font-size:21px}.cv4-search{width:auto;flex:1;height:40px}.cv4-search input{font-size:11px}.cv4-actions{gap:4px}.cv4-actions button{padding:7px 8px;font-size:11px}.cv4-bell{display:none}.cv4-account span{display:none}.cv4-hero{grid-template-columns:1fr;gap:0}.cv4-medical-art{min-height:155px;order:2}.cv4-body{font-size:100px}.cv4-brand-copy{padding:20px 10px;order:1}.cv4-ai{display:flex;grid-column:auto;min-height:235px;border-radius:0 0 17px 17px;order:3}.cv4-ai-body{justify-content:space-around}.cv4-robot{font-size:58px}.cv4-row{grid-template-columns:1fr;gap:9px}.cv4-app{min-height:145px}.cv4-tools{order:1}.cv4-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cv4-tool-grid button{min-height:110px}.cv4-news{grid-column:auto}.cv4-bottom{grid-template-columns:1fr;gap:9px}.cv4-community{grid-column:auto}.cv4-free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cv4-footer{flex-wrap:wrap;justify-content:center;text-align:center}.cv4-footer span{display:none}#cvSidebar{top:0!important;bottom:0!important;height:100dvh!important;width:min(290px,86vw)!important;z-index:60!important}.cv4-hero-actions{flex-wrap:wrap}.cv4-brand-copy h1{font-size:54px}.cv4-brand-copy h2{font-size:20px}}
 @media(min-width:721px){.cv-ref-topbar{display:none!important}.layout{min-height:100vh!important}.sidebar{position:sticky!important;top:0!important;height:100vh!important;overflow-y:auto}.main{padding:0 12px 35px!important}.cv4-menu{display:none}}
 </style>
-<script>
-(function(){
-  function routeClinovaLegacy(){
-    var route=(location.hash||"").replace(/^#/,"").split("?")[0];
-    if(route==="auth"){if(typeof openAuth==="function")openAuth();return}
-    var allowed=["home","discover","subscribe","courses","training","flashcards","practice","playlab","agent","teacher","dashboard","explore","instructor","about","community-launch"];
-    if(allowed.indexOf(route)>=0&&typeof showPage==="function")showPage(route);
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",routeClinovaLegacy,{once:true});
-  else routeClinovaLegacy();
-  window.addEventListener("hashchange",routeClinovaLegacy);
-})();
-</script></body></html>');
+</body></html>');
   w.document.close();w.focus();w.print()
  };
  // Real mobile navigation drawer: this code belongs to the live page, not the print template.
@@ -2621,4 +2609,16 @@ function install(){const answer=$("cardAnswer");if(!answer)return;const original
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();window.addEventListener("resize",resize,{passive:true});
 })();
 </script>
-</body></html>
+<script>
+(function(){
+  function routeClinovaLegacy(){
+    var route=(location.hash||"").replace(/^#/,"").split("?")[0];
+    if(route==="auth"){if(typeof openAuth==="function")openAuth();return}
+    var allowed=["home","discover","subscribe","courses","training","flashcards","practice","playlab","agent","teacher","dashboard","explore","instructor","about","community-launch"];
+    if(allowed.indexOf(route)>=0&&typeof showPage==="function")showPage(route);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",routeClinovaLegacy,{once:true});
+  else routeClinovaLegacy();
+  window.addEventListener("hashchange",routeClinovaLegacy);
+})();
+</script></body></html>
