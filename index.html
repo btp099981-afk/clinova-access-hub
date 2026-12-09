@@ -1050,6 +1050,41 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
+
+<div id="cv-home-v3" dir="auto">
+ <section class="v3-hero">
+  <div class="v3-medical-art"><span class="v3-dna">〰</span><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Human_Heart_and_Circulatory_System.png" alt="Human cardiovascular anatomy" loading="eager"></div>
+  <div class="v3-hero-copy"><h1 class="v3-brandword">Clinova</h1><div class="v3-subtitle">Your Medical Learning Hub</div><div class="v3-arabic">تعلّم أعمق .. تدرب بذكاء .. وحقق مستقبلك</div><div class="v3-proof"><span>✓ جميع التخصصات الصحية</span><span>✓ محتوى تفاعلي متطور</span><span>✓ معايير علمية</span></div><div class="v3-actions"><button class="v3-btn" onclick="cvOpenGuide()">▶ شاهد العرض التوضيحي</button><button class="v3-btn primary" onclick="go('courses')">ابدأ رحلتك الآن ↗</button></div></div>
+  <aside class="v3-ai"><div class="v3-ai-head"><span>مساعد Clinova الذكي</span><span class="v3-online">● متصل</span></div><div class="v3-ai-body"><div class="v3-chatbubble">👋 مرحباً بك في Clinova!<br>أنا مساعدك الذكي، هنا لمساعدتك في استكشاف المنصة والتعرّف على كل ما فيها.</div><div class="v3-robot" aria-hidden="true">🤖</div></div><div class="v3-ai-links"><button onclick="cvOpenGuide()">كيف أبدأ؟　▶</button><button onclick="go('discover')">ما هي المنتجات؟　◇</button><button onclick="go('training')">اعرض الأدوات الطبية　⚒</button></div></aside>
+ </section>
+ <section class="v3-row">
+  <article class="v3-panel v3-download"><h3>حمّل تطبيق Clinova</h3><p>تجربة تعليمية أفضل في جيبك — تابع تعلّمك أينما كنت.</p><button onclick="cvInstallClinova()">تحميل التطبيق ↓</button></article>
+  <article class="v3-panel"><div class="v3-panel-title"><span>⚡ أدوات طبية مصغّرة</span><small>استكشف وتدرّب</small></div><div class="v3-tools">
+   <button class="v3-tool" onclick="go('discover')"><span class="v3-emoji">💊</span><b>البحث عن دواء</b><small>المعلومات والبدائل</small></button>
+   <button class="v3-tool" onclick="go('training')"><span class="v3-emoji">🧮</span><b>أدوات القياسات</b><small>BMI ومؤشرات الصحة</small></button>
+   <button class="v3-tool" onclick="go('practice')"><span class="v3-emoji">〰️</span><b>مخطط ECG</b><small>تعلّم تفاعلي</small></button>
+   <button class="v3-tool" onclick="go('training')"><span class="v3-emoji">❤️</span><b>التدريب السريري</b><small>مهارات سريرية آمنة</small></button>
+   <button class="v3-tool" onclick="go('practice')"><span class="v3-emoji">🧪</span><b>تحليل النتائج</b><small>تعلّم تفسير الفحوصات</small></button>
+  </div></article>
+  <article class="v3-panel"><div class="v3-panel-title"><span>🌐 آخر المستجدات الصحية</span><small>تعلّم وتابع</small></div><div class="v3-news">
+   <div class="v3-news-item"><span class="v3-news-icon">🫀</span><div><b>مكتبة القلب والأوعية الدموية</b><small>استكشف الدروس والموارد السريرية</small></div></div>
+   <div class="v3-news-item"><span class="v3-news-icon">🧠</span><div><b>التعلّم الطبي والذكاء الاصطناعي</b><small>موارد تعليمية تفاعلية</small></div></div>
+   <div class="v3-news-item"><span class="v3-news-icon">🩺</span><div><b>مهارات الفحص السريري</b><small>تدرّب على خطوات الممارسة</small></div></div>
+  </div></article>
+ </section>
+ <section class="v3-bottom">
+  <article class="v3-panel v3-play"><h3>★ تجربة تعليمية تفاعلية</h3><p>مع بطاقات تعليمية، ألعاب، وفيديوهات علمية تساعدك على الفهم والتذكر.</p><button onclick="go('playlab')">اكتشف المزيد ←</button><span class="v3-bigicon" aria-hidden="true">🫀</span></article>
+  <article class="v3-panel v3-free"><div class="v3-panel-title"><span>🎁 محتوى المنصة المجاني</span><small>ابدأ مجاناً</small></div><div class="v3-free-grid">
+   <button class="v3-free-card" onclick="go('training')"><span class="v3-emoji">💀</span><b>التشريح ثلاثي الأبعاد</b><small>استكشف الجسم</small></button>
+   <button class="v3-free-card" onclick="go('practice')"><span class="v3-emoji">〰️</span><b>تفاعل ECG</b><small>تعلّم وحلّل</small></button>
+   <button class="v3-free-card" onclick="go('flashcards')"><span class="v3-emoji">🗂️</span><b>بطاقات تعليمية</b><small>Flashcards</small></button>
+   <button class="v3-free-card" onclick="go('courses')"><span class="v3-emoji">▶️</span><b>دروس تعليمية</b><small>استكشف الدروس</small></button>
+  </div></article>
+  <article class="v3-panel v3-community"><div class="v3-panel-title"><span>👥 مجتمع Clinova</span></div><div style="font-size:35px">💬</div><p>شارك رأيك أو اقتراحاتك مع مجتمع التعلّم الطبي.</p><button onclick="go('community-launch')">انضم الآن ↗</button></article>
+ </section>
+ <footer class="v3-footer"><strong>Clinova <small>by Bilzavo</small></strong><span>Learn Better. Practise Smarter. Grow Together.</span><span>🎓 تعليم طبي موثوق · ✦ تعلّم تفاعلي</span><button class="v3-btn primary" onclick="cvInstallClinova()">تثبيت التطبيق</button></footer>
+</div>
+
 <div class="cv-reference-home" id="cv-reference-home">
  <header class="cvh2-top">
   <label class="cvh2-search"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg></span><input id="cvRefSearch" type="search" placeholder="Search for courses, topics, or anything..." onkeydown="if(event.key==='Enter'){go('discover');document.getElementById('productSearch')?.focus();}"></label>
