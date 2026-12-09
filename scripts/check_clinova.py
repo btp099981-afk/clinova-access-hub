@@ -106,7 +106,11 @@ for marker in (
     'id="cardVisualImage"',
     'id="cardVisualCaption"',
     'c.metadata.image_url||c.metadata.illustration_url||c.metadata.visual_url',
+    'rawUrl=meta.image_url||meta.illustration_url||meta.visual_url||""',
     'parsed.protocol==="https:"||parsed.origin===location.origin',
+    'meta.image_caption||labels[k]',
+    'img.addEventListener("error"',
+    'fallback schematic; supplied image could not be loaded.',
     '#page-flashcards .face .answer{max-height:100%;overflow-y:auto',
     '@media(max-width:600px){#page-flashcards .flashcard',
 ):
