@@ -61,3 +61,8 @@
 - Added static regression checks for the metadata aliases, caption handling and image-load fallback.
 - The preceding baseline commit `594e8ab5003c3131a8135ec5e25474a7316bb24d` passed both push and pull-request quality workflows. The new fallback change is awaiting its own CI run.
 - All work remains on `clinova-redesign-staging`; production is unchanged.
+
+## 2026-12-09 — Flashcard front-image resilience
+- Added a graceful error state to the front-side illustration: if an optional image fails to load, the broken image is hidden and the learner receives a clear note to continue with the written answer and back-side schematic.
+- Added static regression markers for the front-image load/error handlers.
+- Static and Playwright checks are running on the latest staging commit; production remains unchanged.
