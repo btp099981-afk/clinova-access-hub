@@ -41,3 +41,9 @@
 - Added Playwright checks for the eight pathways and responsive 2-column mobile / 4-column desktop layout.
 - Corrected the smoke-test navigation sequence so it returns to PlayLab before checking the standalone Bloodstream Runner canvas; the prior failure was caused by checking that canvas while the Training page was active.
 - Validation is running on staging. Production remains unchanged.
+
+## 2026-12-09 — Flashcards active-recall orientation
+- Added a concise three-step guide above the existing deck catalogue: think first, reveal and learn, then rate recall.
+- Kept printed-card lookup, deck loading, entitlement notices, card flipping, progress, navigation and Again/Difficult/Good/Easy controls unchanged.
+- Added mobile Playwright coverage for the guide and static regression markers.
+- Latest quality runs for the preceding Clinical Training and Assessments work passed on commit `ed54ac250c91564c53618422ed1029001fbbb7fa`; the new flashcards change is awaiting its own CI run.
