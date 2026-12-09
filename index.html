@@ -3313,4 +3313,73 @@ body:has(#page-home.active) #cv-reference-home{display:none!important}
  }
 }
 </style>
+
+<div id="clinova-reference-skin" aria-label="Clinova reference-matched desktop home">
+ <img src="file_00000000378481f4aa42572e57b3cb21.png" alt="" aria-hidden="true">
+ <button class="cr-hotspot" style="left:0%;top:15%;width:11%;height:5.8%" aria-label="الرئيسية" onclick="go('home')"></button>
+ <button class="cr-hotspot" style="left:0%;top:21%;width:11%;height:5.7%" aria-label="مقرراتي" onclick="go('courses')"></button>
+ <button class="cr-hotspot" style="left:0%;top:26.7%;width:11%;height:5.7%" aria-label="التدريب السريري" onclick="go('training')"></button>
+ <button class="cr-hotspot" style="left:0%;top:32.4%;width:11%;height:5.7%" aria-label="البطاقات التعليمية" onclick="go('flashcards')"></button>
+ <button class="cr-hotspot" style="left:0%;top:38.1%;width:11%;height:5.7%" aria-label="التقييمات" onclick="go('practice')"></button>
+ <button class="cr-hotspot" style="left:0%;top:43.8%;width:11%;height:5.7%" aria-label="الألعاب والمختبر التفاعلي" onclick="go('playlab')"></button>
+ <button class="cr-hotspot" style="left:0%;top:49.5%;width:11%;height:5.7%" aria-label="المجتمع الطبي" onclick="go('community-launch')"></button>
+ <button class="cr-hotspot" style="left:0%;top:55.2%;width:11%;height:5.7%" aria-label="خطط الدراسة" onclick="go('dashboard')"></button>
+ <button class="cr-hotspot" style="left:0%;top:60.9%;width:11%;height:5.7%" aria-label="الموارد الطبية" onclick="go('discover')"></button>
+ <button class="cr-hotspot" style="left:0%;top:66.6%;width:11%;height:5.7%" aria-label="حول Clinova" onclick="go('about')"></button>
+ <input class="cr-search" aria-label="ابحث في Clinova" type="search" onkeydown="if(event.key==='Enter'){document.getElementById('cvGlobalSearch').value=this.value;cvRunGlobalSearch()}">
+ <button class="cr-hotspot" style="left:75.5%;top:1%;width:7%;height:7%" aria-label="تغيير اللغة" onclick="toggleLang()"></button>
+ <button class="cr-hotspot" style="left:82.5%;top:1%;width:3.5%;height:7%" aria-label="الإشعارات" onclick="cvOpenNotifications()"></button>
+ <button class="cr-hotspot" style="left:86%;top:1%;width:3.5%;height:7%" aria-label="تغيير المظهر" onclick="clinovaSetTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')"></button>
+ <button class="cr-hotspot" style="left:89.5%;top:1%;width:3.5%;height:7%" aria-label="الملف الشخصي" onclick="cvToggleProfileMenu()"></button>
+ <button class="cr-hotspot" style="left:93%;top:1%;width:6.5%;height:7%" aria-label="تسجيل الدخول" onclick="openAuth()"></button>
+ <button class="cr-hotspot" style="left:50%;top:34%;width:12%;height:7%" aria-label="ابدأ رحلتك الآن" onclick="go('courses')"></button>
+ <button class="cr-hotspot" style="left:39%;top:35%;width:11%;height:6%" aria-label="شاهد العرض التوضيحي" onclick="go('about')"></button>
+ <button class="cr-hotspot" style="left:11%;top:54%;width:13%;height:7%" aria-label="تحميل تطبيق Clinova" onclick="cvInstallClinova()"></button>
+ <button class="cr-hotspot" style="left:67%;top:17%;width:31%;height:24%" aria-label="المساعد الذكي Clinova" onclick="go('training')"></button>
+ <button class="cr-hotspot" style="left:36%;top:47%;width:7.8%;height:16%" aria-label="البحث عن دواء" onclick="go('discover')"></button>
+ <button class="cr-hotspot" style="left:44%;top:47%;width:8%;height:16%" aria-label="أدوات القياسات" onclick="go('discover')"></button>
+ <button class="cr-hotspot" style="left:52%;top:47%;width:8%;height:16%" aria-label="مخطط ECG" onclick="go('practice')"></button>
+ <button class="cr-hotspot" style="left:60%;top:47%;width:8%;height:16%" aria-label="التدريب السريري" onclick="go('training')"></button>
+ <button class="cr-hotspot" style="left:68%;top:47%;width:8%;height:16%" aria-label="تحليل النتائج" onclick="go('discover')"></button>
+ <button class="cr-hotspot" style="left:77%;top:44%;width:21%;height:31%" aria-label="آخر المستجدات الصحية" onclick="go('discover')"></button>
+ <button class="cr-hotspot" style="left:12%;top:66%;width:27%;height:23%" aria-label="التجربة التعليمية التفاعلية" onclick="go('playlab')"></button>
+ <button class="cr-hotspot" style="left:39%;top:68%;width:37%;height:21%" aria-label="محتوى المنصة المجاني" onclick="go('flashcards')"></button>
+ <button class="cr-hotspot" style="left:77%;top:75%;width:21%;height:16%" aria-label="مجتمع Clinova" onclick="go('community-launch')"></button>
+ <button class="cr-hotspot" style="left:90%;top:92%;width:9%;height:7%" aria-label="تثبيت التطبيق" onclick="cvInstallClinova()"></button>
+</div>
+
+<style id="clinova-reference-skin-style">
+#clinova-reference-skin {display:none}
+@media (min-width:1600px) {
+ body:has(#page-home.active) #clinova-reference-skin {
+  display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+  z-index:99999!important;overflow:hidden!important;background:#061b48!important;
+ }
+ #clinova-reference-skin>img {
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;object-fit:fill!important;pointer-events:none!important;
+ }
+ #clinova-reference-skin .cr-hotspot {
+  position:absolute!important;z-index:2!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:transparent!important;cursor:pointer!important;outline:0!important;
+ }
+ #clinova-reference-skin .cr-hotspot:focus-visible {
+  outline:2px solid #39c7ff!important;outline-offset:-3px!important;background:#00aaff12!important;
+ }
+ #clinova-reference-skin .cr-search {
+  position:absolute!important;z-index:3!important;left:23.5%!important;top:2%!important;
+  width:41%!important;height:5.5%!important;border:0!important;outline:0!important;
+  background:transparent!important;color:transparent!important;caret-color:#0b4d91!important;
+  font-size:14px!important;padding:0 18px!important;
+ }
+ #clinova-reference-skin .cr-search:focus {
+  color:#123c78!important;background:#ffffffee!important;border:1px solid #8ab8f4!important;
+  border-radius:24px!important;
+ }
+ @media (prefers-reduced-motion:no-preference) {
+  #clinova-reference-skin .cr-hotspot:hover {background:#ffffff08!important}
+ }
+}
+</style>
 </body></html>
