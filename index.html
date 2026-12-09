@@ -116,6 +116,16 @@ body{background:radial-gradient(ellipse at 8% 10%,rgba(80,210,201,.12),transpare
 @media(prefers-reduced-motion:reduce){.cv-dialog,.cv-game-choice,.cv-float-game{transition:none!important}}
 
 
+
+/* Reference parity refinement: replace emoji stand-ins with authored dimensional medical artwork. */
+#cv-home-v3 .v3-medical-art img{mix-blend-mode:normal;opacity:.97;filter:drop-shadow(0 12px 20px #001e5b55) saturate(1.08)}
+#cv-home-v3 .v3-robot{width:112px;height:154px;display:grid;place-items:center;filter:drop-shadow(0 12px 12px #001a5566);perspective:700px}
+#cv-home-v3 .v3-robot-model{width:100%;height:100%;overflow:visible;transform:rotateY(-9deg) rotateX(3deg);transform-origin:center;animation:v3-bot-float 5s ease-in-out infinite}
+#cv-home-v3 .v3-heart-model{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 10px #00164e88);animation:v3-heart-pulse 3.2s ease-in-out infinite}
+#cv-home-v3 .v3-play .v3-bigicon{width:112px;height:132px;display:grid;place-items:center;right:8px;bottom:12px}
+@keyframes v3-bot-float{0%,100%{transform:translateY(0) rotateY(-9deg) rotateX(3deg)}50%{transform:translateY(-6px) rotateY(7deg) rotateX(-2deg)}}
+@keyframes v3-heart-pulse{0%,100%{transform:scale(1)}8%{transform:scale(1.055)}16%{transform:scale(1)}24%{transform:scale(1.035)}34%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#cv-home-v3 .v3-robot-model,#cv-home-v3 .v3-heart-model{animation:none}}
 </style><style>
 /* ===== CLINOVA 2036 VISUAL SYSTEM — additive presentation layer ===== */
 :root{--c2036-bg:#071522;--c2036-panel:#0d2235;--c2036-panel2:#102b42;--c2036-cyan:#35d6e8;--c2036-ice:#dff8ff;--c2036-text:#e9f5fb;--c2036-muted:#9db5c7;--c2036-line:#24435a}
@@ -1256,7 +1266,29 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
  <section class="v3-hero">
   <div class="v3-medical-art"><span class="v3-dna">〰</span><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Human_Heart_and_Circulatory_System.png" alt="Human cardiovascular anatomy" loading="eager"></div>
   <div class="v3-hero-copy"><h1 class="v3-brandword">Clinova</h1><div class="v3-subtitle">Your Medical Learning Hub</div><div class="v3-arabic">تعلّم أعمق .. تدرب بذكاء .. وحقق مستقبلك</div><div class="v3-proof"><span>✓ جميع التخصصات الصحية</span><span>✓ محتوى تفاعلي متطور</span><span>✓ معايير علمية</span></div><div class="v3-actions"><button class="v3-btn" onclick="go('about')">▶ شاهد العرض التوضيحي</button><button class="v3-btn primary" onclick="go('courses')">ابدأ رحلتك الآن ↗</button></div></div>
-  <aside class="v3-ai"><div class="v3-ai-head"><span>مساعد Clinova الذكي</span><span class="v3-online">● متصل</span></div><div class="v3-ai-body"><div class="v3-chatbubble">👋 مرحباً بك في Clinova!<br>أنا مساعدك الذكي، هنا لمساعدتك في استكشاف المنصة والتعرّف على كل ما فيها.</div><div class="v3-robot" aria-hidden="true">🤖</div></div><div class="v3-ai-links"><button onclick="go('about')">كيف أبدأ؟　▶</button><button onclick="go('discover')">ما هي المنتجات؟　◇</button><button onclick="go('training')">اعرض الأدوات الطبية　⚒</button></div></aside>
+  <aside class="v3-ai"><div class="v3-ai-head"><span>مساعد Clinova الذكي</span><span class="v3-online">● متصل</span></div><div class="v3-ai-body"><div class="v3-chatbubble">👋 مرحباً بك في Clinova!<br>أنا مساعدك الذكي، هنا لمساعدتك في استكشاف المنصة والتعرّف على كل ما فيها.</div><div class="v3-robot" aria-hidden="true">
+<svg class="v3-robot-model" viewBox="0 0 180 210" role="img" aria-label="Clinova 3D medical assistant">
+<defs>
+ <linearGradient id="botShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fdff"/><stop offset=".42" stop-color="#9edcff"/><stop offset="1" stop-color="#2377c8"/></linearGradient>
+ <linearGradient id="botFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#153e70"/><stop offset="1" stop-color="#071d42"/></linearGradient>
+ <linearGradient id="botMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaffff"/><stop offset=".5" stop-color="#58d7f4"/><stop offset="1" stop-color="#0872bd"/></linearGradient>
+ <filter id="botShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>
+ <ellipse cx="91" cy="195" rx="58" ry="10" fill="#001b45" opacity=".35" filter="url(#botShadow)"/>
+ <path d="M90 17V5" stroke="#a9efff" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="7" r="8" fill="#ff687e" stroke="#eafaff" stroke-width="3"/>
+ <rect x="24" y="38" width="132" height="112" rx="34" fill="url(#botShell)" stroke="#e8fbff" stroke-width="4"/>
+ <path d="M33 67Q38 42 65 42H119Q145 42 148 66" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/>
+ <rect x="38" y="59" width="104" height="72" rx="23" fill="url(#botFace)" stroke="#d8f7ff" stroke-width="3"/>
+ <ellipse cx="66" cy="91" rx="10" ry="13" fill="#63e8ff"/><ellipse cx="114" cy="91" rx="10" ry="13" fill="#63e8ff"/>
+ <circle cx="69" cy="87" r="3.5" fill="#fff"/><circle cx="117" cy="87" r="3.5" fill="#fff"/>
+ <path d="M70 111Q90 124 110 111" fill="none" stroke="#8cecff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M24 82H12Q4 82 4 94V112Q4 124 17 124H27M156 82H168Q176 82 176 94V112Q176 124 163 124H153" fill="none" stroke="url(#botMetal)" stroke-width="10" stroke-linecap="round"/>
+ <rect x="61" y="149" width="58" height="36" rx="17" fill="url(#botMetal)" stroke="#e6fbff" stroke-width="3"/>
+ <path d="M73 151V179M107 151V179" stroke="#fff" stroke-width="3" opacity=".6"/>
+ <path d="M57 174L43 190M123 174L137 190" stroke="#bcefff" stroke-width="11" stroke-linecap="round"/>
+ <path d="M80 162H100" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M52 42Q68 25 90 25Q115 25 130 43" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+</svg></div></div><div class="v3-ai-links"><button onclick="go('about')">كيف أبدأ؟　▶</button><button onclick="go('discover')">ما هي المنتجات؟　◇</button><button onclick="go('training')">اعرض الأدوات الطبية　⚒</button></div></aside>
  </section>
  <section class="v3-row">
   <article class="v3-panel v3-download"><h3>حمّل تطبيق Clinova</h3><p>تجربة تعليمية أفضل في جيبك — تابع تعلّمك أينما كنت.</p><button onclick="cvInstallClinova()">تحميل التطبيق ↓</button></article>
@@ -1274,7 +1306,23 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
   </div></article>
  </section>
  <section class="v3-bottom">
-  <article class="v3-panel v3-play"><h3>★ تجربة تعليمية تفاعلية</h3><p>مع بطاقات تعليمية، ألعاب، وفيديوهات علمية تساعدك على الفهم والتذكر.</p><button onclick="go('playlab')">اكتشف المزيد ←</button><span class="v3-bigicon" aria-hidden="true">🫀</span></article>
+  <article class="v3-panel v3-play"><h3>★ تجربة تعليمية تفاعلية</h3><p>مع بطاقات تعليمية، ألعاب، وفيديوهات علمية تساعدك على الفهم والتذكر.</p><button onclick="go('playlab')">اكتشف المزيد ←</button><span class="v3-bigicon" aria-hidden="true">
+<svg class="v3-heart-model" viewBox="0 0 180 190" role="img" aria-label="Three dimensional anatomical heart illustration">
+<defs>
+ <linearGradient id="heartBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb2a9"/><stop offset=".35" stop-color="#f34d5f"/><stop offset=".72" stop-color="#bd163c"/><stop offset="1" stop-color="#64143a"/></linearGradient>
+ <linearGradient id="heartVessel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b9c"/><stop offset="1" stop-color="#b21d51"/></linearGradient>
+ <filter id="heartGlow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="91" cy="171" rx="49" ry="9" fill="#001c54" opacity=".4" filter="url(#heartGlow)"/>
+<path d="M78 61C68 32 71 15 88 10C102 6 111 18 107 39L104 60" fill="none" stroke="url(#heartVessel)" stroke-width="17" stroke-linecap="round"/>
+<path d="M104 62C112 28 134 19 146 29C157 40 145 58 128 76" fill="none" stroke="#e45a72" stroke-width="13" stroke-linecap="round"/>
+<path d="M67 74C49 48 29 55 31 75C33 92 49 101 58 111" fill="none" stroke="#e86c7d" stroke-width="12" stroke-linecap="round"/>
+<path d="M85 54C51 39 24 65 33 105C39 134 67 159 91 176C116 151 151 121 153 87C155 55 124 41 101 61Z" fill="url(#heartBody)" stroke="#ffb4b2" stroke-width="3"/>
+<path d="M87 64C73 82 72 112 89 144M105 66C121 89 118 119 104 145" fill="none" stroke="#ffb2ad" stroke-width="5" opacity=".75"/>
+<path d="M49 81C56 68 68 66 77 74" fill="none" stroke="#ffd2c7" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M92 19C84 34 88 47 95 58M130 37C119 48 116 59 120 69" fill="none" stroke="#ffb4b5" stroke-width="4" stroke-linecap="round"/>
+<path d="M60 112L47 130M122 112L140 131" stroke="#f78a8d" stroke-width="7" stroke-linecap="round"/>
+</svg></span></article>
   <article class="v3-panel v3-free"><div class="v3-panel-title"><span>🎁 محتوى المنصة المجاني</span><small>ابدأ مجاناً</small></div><div class="v3-free-grid">
    <button class="v3-free-card" onclick="go('training')"><span class="v3-emoji">💀</span><b>التشريح ثلاثي الأبعاد</b><small>استكشف الجسم</small></button>
    <button class="v3-free-card" onclick="go('practice')"><span class="v3-emoji">〰️</span><b>تفاعل ECG</b><small>تعلّم وحلّل</small></button>
