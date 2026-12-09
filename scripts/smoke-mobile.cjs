@@ -96,6 +96,24 @@ const { chromium } = require('playwright');
       throw new Error('Flashcards active-recall guide failed: ' + JSON.stringify(flashIntro));
     }
 
+    // Admin visual editor preview uses safe DOM rendering and rejects unsafe URL schemes.
+    const visualEditor = await page.evaluate(() => {
+      const host = document.createElement('div'); host.id = 'cvVisualPreview'; document.body.append(host);
+      const url = document.createElement('input'); url.id = 'cvVisualUrl'; url.value = 'https://example.org/teaching.svg';
+      const alt = document.createElement('input'); alt.id = 'cvVisualAlt'; alt.value = 'Anatomical teaching diagram';
+      const caption = document.createElement('input'); caption.id = 'cvVisualCaption'; caption.value = 'Clinical anatomy overview';
+      document.body.append(url, alt, caption); cvVisualPreview();
+      const image = host.querySelector('img');
+      const valid = !!image && image.src === url.value && image.alt === alt.value && host.textContent.includes(caption.value);
+      url.value = 'javascript:alert(1)'; cvVisualPreview();
+      const unsafeRejected = !host.querySelector('img') && host.textContent.includes('valid HTTPS');
+      host.remove(); url.remove(); alt.remove(); caption.remove();
+      return { valid, unsafeRejected, hasRemoveAction: typeof cvVisualRemoveImage === 'function' };
+    });
+    if (!visualEditor.valid || !visualEditor.unsafeRejected || !visualEditor.hasRemoveAction) {
+      throw new Error('Flashcard visual editor preview or URL safety failed: ' + JSON.stringify(visualEditor));
+    }
+
     // Flashcard reader must contain an optional visual slot and keep long answers inside the card.
     const flashReader = await page.evaluate(() => ({
       visual: !!document.querySelector('#page-flashcards #cardVisual img#cardVisualImage'),
