@@ -54,3 +54,10 @@
 - Increased the reader's responsive height and contained long answer content within a scrollable card face to prevent text escaping the card.
 - Preserved the existing RPCs, card content, free-preview/subscription checks, review ratings and printed-card lookup.
 - Added static and mobile Playwright regression coverage; the new CI run is pending.
+
+## 2026-12-09 — Flashcard visual fallback and metadata compatibility
+- Extended the answer-side visual renderer to recognise all three supported image metadata keys (`image_url`, `illustration_url`, `visual_url`), matching the front-side reader.
+- Reused HTTPS/same-origin URL validation, bounded alt text and captions, and added a safe built-in schematic fallback if an administrator-supplied image fails to load.
+- Added static regression checks for the metadata aliases, caption handling and image-load fallback.
+- The preceding baseline commit `594e8ab5003c3131a8135ec5e25474a7316bb24d` passed both push and pull-request quality workflows. The new fallback change is awaiting its own CI run.
+- All work remains on `clinova-redesign-staging`; production is unchanged.
