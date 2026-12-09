@@ -25,7 +25,7 @@ This pass implements a deliberately isolated visual layer on the existing homepa
 - Supabase authentication, payments, subscriptions and protected-deck access were not modified; they still require end-to-end staging verification.
 
 ## Remaining work before claiming visual parity
-1. Capture the original PNG and candidate page at identical 1642x909 viewport and device scale factor.
+1. Capture the original PNG and candidate page at identical 1672x941 viewport and device scale factor.
 2. Generate 50% alpha overlay and SSIM/per-pixel difference report.
 3. Replace emoji and generic art with matching licensed/source assets or newly rendered assets based on the actual reference.
 4. Tune exact x/y/width/height, colors, typography, radii and shadows from sampled image data.
