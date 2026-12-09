@@ -217,6 +217,48 @@ for marker in (
     if marker not in source:
         fail(f"Flashcard visual editor regression: missing {marker}")
 
+# Administrator course authoring: verify the existing RLS-backed workflow stays wired.
+for marker in (
+    'id="clinovaContentStudio"',
+    'function csAdmin(){return !!(sb&&currentUser&&currentRole===\'admin\')}',
+    'async function csLoadProducts()',
+    'async function csSaveModule()',
+    'async function csLoadLessons(moduleId)',
+    'async function csSaveLesson()',
+    'async function csUploadLessonMedia()',
+    'async function csToggleMedia(id,is_published)',
+    'async function csToggleProductStatus()',
+    'id="csLessonStatus"',
+    'id="csMediaSource"',
+):
+    if marker not in source:
+        fail(f"Administrator Content Studio regression: missing {marker}")
+
+# Smart medical media must call the authenticated Edge Function and retain review-before-publish.
+for marker in (
+    'id="cvMediaQuery"',
+    'async function cvCallMedicalMedia(body)',
+    "sb.functions.invoke('clinova-medical-media',{body})",
+    'async function cvSearchMedicalMedia()',
+    'async function cvImportMedicalMedia(index)',
+    'async function cvGenerateMedicalMedia()',
+    'is_published:false',
+    'source_attribution',
+):
+    if marker not in source:
+        fail(f"Smart Medical Media regression: missing {marker}")
+
+# Instructor Studio must remain draft-only and submit work for admin review.
+for marker in (
+    'async function tsCreateProduct()',
+    'async function tsCreateDeck()',
+    'async function tsAddCard()',
+    'async function tsSubmitProduct()',
+    "status:'review'",
+):
+    if marker not in source:
+        fail(f"Instructor Studio regression: missing {marker}")
+
 # PlayZone game controls and terminal states must remain wired, not merely styled.
 for marker in (
     "function pzClear2048Input()",
