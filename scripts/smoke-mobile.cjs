@@ -13,6 +13,7 @@ const { chromium } = require('playwright');
     if (await gamesShortcut.getAttribute('href') !== './app.html#playlab') throw new Error('Games shortcut does not route to PlayLab.');
     const musicButton = page.locator('#clinova-music-toggle');
     await musicButton.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.title === 'Educational song', null, { timeout: 20000 });
     if (await musicButton.getAttribute('aria-pressed') !== 'false') throw new Error('Music must not autoplay.');
     await musicButton.click();
     await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
@@ -23,6 +24,8 @@ const { chromium } = require('playwright');
     await page.locator('#clinova-quick-dock').waitFor({ state: 'visible' });
     await page.locator('#clinova-games-shortcut').waitFor({ state: 'visible' });
     await page.locator('#clinova-music-toggle').waitFor({ state: 'visible' });
+    // The same database-backed track must load inside the learning application.
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.title === 'Educational song', null, { timeout: 20000 });
     // The same controls must remain usable inside the learning application.
     await page.locator('#clinova-music-toggle').click();
     await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
