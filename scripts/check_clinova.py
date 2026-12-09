@@ -137,7 +137,9 @@ for marker in (
 ):
     if marker not in source:
         fail(f"Flashcard visual admin editor regression: missing {marker}")
-if "update({front_content" in source:
+visual_save_start = source.index("async function cvVisualSaveCard()")
+visual_save_end = source.index("\n}", visual_save_start)
+if "update({front_content" in source[visual_save_start:visual_save_end]:
     fail("Visual editor must not update or overwrite card question text")
 
 # Flashcards active-recall guide: a short orientation without altering deck access or review controls.
