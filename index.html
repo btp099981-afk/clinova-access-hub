@@ -2819,4 +2819,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   body:has(#page-home.active) #page-home .cvh2-footer{display:none!important}
 }
 </style>
+
+<style id="clinova-remove-duplicate-home-generation">
+/* Critical parity fix: the legacy reference dashboard sits outside #page-home.
+   Hide it while v3 is active to prevent two home generations painting over each other. */
+body:has(#page-home.active) #cv-reference-home{display:none!important}
+</style>
 </body></html>
