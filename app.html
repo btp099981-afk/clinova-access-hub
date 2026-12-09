@@ -1330,11 +1330,37 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 const SUPABASE_URL="https://ovuorbmfyzunjibnnmoh.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J";
 let sb=null;
+function isClinovaPasswordRecoveryUrl(){
+ const hashParams=new URLSearchParams((location.hash||"").replace(/^#/,""));
+ const queryParams=new URLSearchParams(location.search||"");
+ return hashParams.get("type")==="recovery"||queryParams.get("type")==="recovery"||queryParams.has("code")&&queryParams.get("flow")==="recovery";
+}
 function initClinovaSupabase(){
  if(sb||!window.supabase||!SUPABASE_ANON_KEY.startsWith("sb_publishable_"))return;
- try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- sb.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){showPasswordRecovery();return}if(event==="SIGNED_IN"&&(location.hash.includes("type=recovery")||new URLSearchParams(location.search).get("type")==="recovery")){showPasswordRecovery();return}setTimeout(()=>refreshUser().catch(()=>{}),0)});
- refreshUser().catch(()=>{});
+ try{
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  sb.auth.onAuthStateChange((event)=>{
+   if(event==="PASSWORD_RECOVERY"||isClinovaPasswordRecoveryUrl()){showPasswordRecovery();return}
+   setTimeout(()=>refreshUser().catch(()=>{}),0);
+  });
+  refreshUser().catch(()=>{});
+  // Supabase may restore an already-created recovery session as INITIAL_SESSION
+  // rather than emitting PASSWORD_RECOVERY after a reload. Detect the callback URL
+  // independently so the password form is still shown instead of the normal sign-in UI.
+  if(isClinovaPasswordRecoveryUrl()){
+   window.setTimeout(async()=>{
+    try{
+     const {data,error}=await sb.auth.getSession();
+     if(error)throw error;
+     if(data.session)showPasswordRecovery();
+     else{
+      showPasswordRecovery();
+      const m=document.getElementById("authMessage");
+      if(m)m.textContent="If the recovery link has expired, request a new password-reset email.";
+     }
+    }catch(e){showPasswordRecovery();const m=document.getElementById("authMessage");if(m)m.textContent=e.message||"Could not validate the recovery session. Request a new reset email."}
+   },250);
+  }
  }catch(e){console.error("Clinova authentication initialization failed",e)}
 }
 // Prices are loaded from the protected Clinova pricing table; no prices are invented.
