@@ -711,33 +711,71 @@ html,body{min-width:320px;width:100%;max-width:100%;overflow-x:hidden}body{min-h
   if(!button)return;
   var label=document.getElementById('clinova-music-label');
   var icon=document.getElementById('clinova-music-icon');
-  var ctx=null,master=null,voices=[],timer=null,playing=false,step=0;
-  var chords=[[174.61,220.00,261.63],[146.83,196.00,246.94],[130.81,164.81,196.00],[164.81,207.65,246.94]];
-  function setChord(){
-    if(!ctx||!playing)return;
-    var chord=chords[step%chords.length];step++;
-    voices.forEach(function(v,i){var now=ctx.currentTime;v.frequency.cancelScheduledValues(now);v.frequency.setTargetAtTime(chord[i],now,.9)});
-    timer=window.setTimeout(setChord,5200);
+  var audio=new Audio();
+  audio.preload='none';
+  audio.loop=true;
+  audio.volume=0.28;
+  var ready=false,loading=false,playing=false,trackTitle='';
+  var projectUrl='https://ovuorbmfyzunjibnnmoh.supabase.co';
+  var publicKey='sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J';
+  function setState(active){
+    playing=active;
+    button.setAttribute('aria-pressed',active?'true':'false');
+    button.setAttribute('aria-label',active?'إيقاف الموسيقى':'تشغيل الموسيقى');
+    label.textContent=active?'إيقاف الموسيقى':'تشغيل الموسيقى';
+    icon.textContent=active?'♫':'♫';
+    button.title=trackTitle||'موسيقى Clinova';
   }
-  function start(){
-    var AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC){label.textContent='الصوت غير مدعوم';return}
-    if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
-      [174.61,220,261.63].forEach(function(freq,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=[.18,.12,.08][i];o.connect(g);g.connect(master);o.start();voices.push(o)});
+  async function prepareTrack(){
+    if(ready||loading)return ready;
+    loading=true;
+    try{
+      var endpoint=projectUrl+'/rest/v1/clinova_audio_tracks?select=title,storage_path&scope=eq.platform&is_active=eq.true&order=created_at.desc&limit=1';
+      var response=await fetch(endpoint,{headers:{apikey:publicKey,Authorization:'Bearer '+publicKey}});
+      if(!response.ok)throw new Error('تعذر الوصول إلى مكتبة الموسيقى.');
+      var rows=await response.json();
+      if(!Array.isArray(rows)||!rows.length)throw new Error('لا توجد موسيقى منشورة حالياً.');
+      var track=rows[0];
+      var path=String(track.storage_path||'').split('/').map(encodeURIComponent).join('/');
+      if(!path)throw new Error('ملف الموسيقى غير محدد.');
+      audio.src=projectUrl+'/storage/v1/object/public/clinova-audio/'+path;
+      trackTitle=String(track.title||'موسيقى Clinova');
+      audio.load();
+      ready=true;
+      button.title=trackTitle;
+      return true;
+    }finally{loading=false}
+  }
+  function warm(){
+    prepareTrack().then(function(){
+      if(!playing)label.textContent='تشغيل الموسيقى';
+    }).catch(function(error){
+      if(!playing)label.textContent='الموسيقى غير متاحة';
+      button.title=error&&error.message?error.message:'تعذر تحميل الموسيقى';
+    });
+  }
+  button.addEventListener('click',function(){
+    if(playing){audio.pause();setState(false);return;}
+    if(!ready){
+      if(!loading){label.textContent='جارٍ تحميل الموسيقى';warm();}
+      else label.textContent='جارٍ تحميل الموسيقى';
+      return;
     }
-    var resume=ctx.resume?ctx.resume():Promise.resolve();
-    Promise.resolve(resume).then(function(){
-      playing=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.10,ctx.currentTime,.8);
-      button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','إيقاف الموسيقى الهادئة');label.textContent='إيقاف الموسيقى';icon.textContent='♫';setChord();
-    }).catch(function(){label.textContent='تعذر تشغيل الصوت'});
-  }
-  function stop(){
-    playing=false;if(timer)clearTimeout(timer);timer=null;
-    if(ctx&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.25)}
-    button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','تشغيل الموسيقى الهادئة');label.textContent='تشغيل الموسيقى';icon.textContent='♫';
-  }
-  button.addEventListener('click',function(){if(playing)stop();else start()});
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stop()});
+    var playback=audio.play();
+    if(playback&&typeof playback.then==='function'){
+      playback.then(function(){setState(true);}).catch(function(){
+        setState(false);label.textContent='اضغط للتشغيل مجدداً';
+      });
+    }else setState(true);
+  });
+  audio.addEventListener('pause',function(){if(playing)setState(false);});
+  audio.addEventListener('ended',function(){setState(false);});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&playing){audio.pause();setState(false);}
+  });
+  // Load only the track metadata at startup; audio itself is never played automatically.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',warm,{once:true});
+  else warm();
 })();
 </script>
 </body></html>
