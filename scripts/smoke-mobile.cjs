@@ -18,6 +18,8 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => !!document.querySelector('#clinova-music-toggle')?.title, null, { timeout: 15000 });
     const homeMusicState = await musicButton.evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
     if (homeMusicState.title !== 'Educational song') throw new Error('Homepage music track did not load: '+JSON.stringify(homeMusicState));
+    // Stub media playback in CI; the configured public MP3 object is checked separately in Supabase.
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
     if (await musicButton.getAttribute('aria-pressed') !== 'false') throw new Error('Music must not autoplay.');
     await musicButton.click();
     await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
@@ -32,6 +34,7 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => !!document.querySelector('#clinova-music-toggle')?.title, null, { timeout: 15000 });
     const appMusicState = await page.locator('#clinova-music-toggle').evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
     if (appMusicState.title !== 'Educational song') throw new Error('Learning app music track did not load: '+JSON.stringify(appMusicState));
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
     // The same controls must remain usable inside the learning application.
     await page.locator('#clinova-music-toggle').click();
     await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
