@@ -132,7 +132,7 @@ Last verified reference inspection: 2026-12-09.
 - The dashboard release button calls the server-side Supabase Edge Function `clinova-admin-release`; no GitHub credential may appear in browser code.
 - The Edge Function verifies the caller's Supabase session and `clinova_profiles.role = 'admin'`, reads the exact current staging commit, and dispatches the production workflow with that immutable commit SHA.
 - GitHub Actions rejects the request if the staging branch has changed since approval, reruns the HTML/JavaScript and Playwright mobile tests against that exact SHA, and only then merges it to `main`.
-- Required one-time server secret: `CLINOVA_GITHUB_RELEASE_TOKEN`, a fine-grained GitHub token restricted to this repository with Actions: write permission. Store it only in Supabase Edge Function secrets. Never put it in HTML, GitHub public files, or client-side settings.
+- Required one-time server secret: `CLINOVA_GITHUB_RELEASE_TOKEN`, a fine-grained GitHub token restricted to this repository with Contents: read and Actions: write permissions. Store it only in Supabase Edge Function secrets. Never put it in HTML, GitHub public files, or client-side settings.
 - If that secret is absent, the dashboard must report that publishing is not configured; do not imply that the update was published.
 - Successful dispatch is not successful publication. Confirm the workflow completed and GitHub Pages deployed the new `main` commit before reporting release success.
 - This release gate applies to website code. Learning materials, products, illustrations, announcements, news, and instructor submissions continue to require their separate administrator review/publication controls in Supabase.
