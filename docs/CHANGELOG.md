@@ -5,3 +5,11 @@
 - Inspected the production entry point, README, PWA service worker, manifest, quality workflow and operational guide.
 - Recorded the existing feature baseline and release-safety requirements in `docs/PROJECT_ROADMAP.md`.
 - Production `main` and the live GitHub Pages site have not been changed by this staging work.
+
+## 2026-12-09 — First visual/search/audio implementation
+- Applied a calm blue-white/navy/cyan visual refinement to the reference dashboard and shared section surfaces.
+- Implemented inline global search results for the top bar and drawer; selecting a result opens the existing content detail flow.
+- Added a persistent platform audio player backed by the existing admin-managed audio library, including play/pause, next/previous, repeat, volume and an autoplay fallback.
+- Kept PlayLab-scoped audio separate from the platform playlist.
+- Added mobile smoke coverage for inline search.
+- First CI run: static HTML/JavaScript validation passed; Playwright exposed an outdated smoke expectation that drawer search should navigate to Explore. The test is being updated to reflect the newly approved inline-search behaviour.
