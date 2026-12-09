@@ -70,3 +70,7 @@ A profession should appear as an available learning pathway only when published 
 - Content publishing is distinct from deploying application code.
 - Application release requires CI pass, responsive review, owner approval and a rollback point.
 - The admin interface must not contain a GitHub token or Supabase service-role key.
+
+
+## Arabic visual reference
+The approved section-by-section visual blueprint, including embedded repository images and acceptance criteria, is maintained in [`docs/CLINOVA_VISUAL_BLUEPRINT_AR.md`](CLINOVA_VISUAL_BLUEPRINT_AR.md). Keep this specification as the responsive and interaction contract; the visual blueprint supplements rather than replaces it.
