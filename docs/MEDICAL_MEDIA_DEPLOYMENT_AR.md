@@ -10,7 +10,7 @@
 - المصادقة: JWT مطلوبة؛ لا تستخدم `--no-verify-jwt`.
 - الصلاحية داخل الوظيفة: يجب أن يكون دور المستخدم `admin` في `clinova_profiles`.
 - التخزين: الحاوية الخاصة الموجودة `clinova-learning-media`.
-- كل ملف مستورد أو مولّد يحفظ كمسودة (`is_published=false)) ولا ينشر تلقائياً.
+- كل ملف مستورد أو مولّد يحفظ كمسودة (`is_published=false) ولا ينشر تلقائياً.
 
 ## متغيرات الخادم المطلوبة
 
@@ -55,8 +55,8 @@ supabase functions deploy clinova-medical-media --project-ref ovuorbmfyzunjibnnm
 
 - [x] مصدر الوظيفة مضاف إلى staging.
 - [x] فحص Deno مضاف إلى CI.
-- [x] فحوص HTML/JavaScript وPlaywright ناجحة على نقطة التحقق السابقة.
-- [ ] إعادة انتظار CI بعد آخر تعديل لحماية حجم التدفق.
+- [x] فحوص HTML/JavaScript وPlaywright ناجحة على آخر نقطة تحقق.
+- [x] فحوص CI بعد آخر تعديل لحماية حجم التدفق (Deno + HTML/JavaScript + Playwright).
 - [ ] مراجعة المالك.
 - [ ] تحقق الأسرار في Supabase.
 - [ ] موافقة صريحة على النشر.
