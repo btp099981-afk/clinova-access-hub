@@ -113,8 +113,17 @@ const { chromium } = require('playwright');
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(60);
       const homeMetrics = await page.evaluate(() => {
-        const hero = document.querySelector('#page-home #cv-home-v3 .v3-hero, #cv-reference-home .cvh2-hero');
-        const specialties = document.querySelector('#page-home .cvh2-sp-grid, #page-home .cvh2-sp');
+        const visible = selector => [...document.querySelectorAll(selector)].find(el => {
+          const style = getComputedStyle(el), rect = el.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+        }) || null;
+        const useReference = window.innerWidth >= 1200;
+        const hero = visible(useReference
+          ? '#page-home.active #cv-reference-home .cvh2-hero'
+          : '#page-home.active #cv-home-v3 .v3-hero');
+        const specialties = visible(useReference
+          ? '#page-home.active #cv-reference-home .cvh2-sp-grid'
+          : '#page-home.active #cv-home-v3 .v3-row');
         const rect = el => el ? {
           left: Math.round(el.getBoundingClientRect().left),
           right: Math.round(el.getBoundingClientRect().right),
@@ -122,6 +131,7 @@ const { chromium } = require('playwright');
         } : null;
         return {
           viewport: window.innerWidth,
+          expectedHome: useReference ? 'reference' : 'v3',
           documentWidth: document.documentElement.scrollWidth,
           hero: rect(hero),
           specialties: rect(specialties)
