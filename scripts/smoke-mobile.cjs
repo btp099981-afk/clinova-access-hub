@@ -106,6 +106,40 @@ const { chromium } = require('playwright');
       throw new Error('Bloodstream Runner reset guidance is missing: ' + bloodHelp);
     }
 
+    // PlayZone Number Merge must support keyboard moves, score merges and a true no-moves state.
+    const numberMerge = await page.evaluate(() => {
+      pzNumberGame();
+      pzBoard = [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      pzScore = 0;
+      pzRender2048();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+      const merged = { first: pzBoard[0], score: pzScore };
+      pzBoard = [2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4, 4, 2, 4, 2];
+      const noMoves = !pz2048HasMoves();
+      pzClear2048Input();
+      return { ...merged, noMoves };
+    });
+    if (numberMerge.first !== 4 || numberMerge.score !== 4 || !numberMerge.noMoves) {
+      throw new Error('Number Merge keyboard, scoring, or terminal-state logic failed: ' + JSON.stringify(numberMerge));
+    }
+
+    // Bloodstream Runner controls must match implemented horizontal lane movement and resize cleanly.
+    const runner = await page.evaluate(() => {
+      pzRunnerGame();
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+      const result = {
+        target: pzRunner.target,
+        canvasWidth: pzRunner.canvas.width,
+        controls: document.querySelectorAll('#pzGameContent [data-run]').length,
+        hasVerticalControls: !!document.querySelector('#pzGameContent [data-run="jump"], #pzGameContent [data-run="slide"]')
+      };
+      pzStopRunner();
+      return result;
+    });
+    if (runner.target !== 0 || runner.canvasWidth < 100 || runner.controls !== 2 || runner.hasVerticalControls) {
+      throw new Error('Bloodstream Runner controls or canvas lifecycle failed: ' + JSON.stringify(runner));
+    }
+
     // Exercise the layout at common phone, tablet, laptop, and desktop widths.
     // This catches horizontal page overflow rather than relying only on CSS breakpoint presence.
     const responsiveWidths = [320, 360, 375, 390, 430, 600, 768, 820, 900, 1024, 1280, 1440, 1920];
