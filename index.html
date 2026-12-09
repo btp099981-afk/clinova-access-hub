@@ -1050,23 +1050,6 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
-<div id="cv-home-v4" dir="rtl" aria-label="Clinova home">
-  <div class="cv-exact-stage">
-    <img class="cv-exact-reference" src="./file_00000000378481f4aa42572e57b3cb21.png" alt="Clinova medical learning dashboard" fetchpriority="high">
-    <button class="cv-hotspot cv-hotspot-menu" aria-label="Open courses navigation" onclick="go('courses')"></button>
-    <button class="cv-hotspot cv-hotspot-training" aria-label="Clinical training" onclick="go('training')"></button>
-    <button class="cv-hotspot cv-hotspot-flashcards" aria-label="Flashcards" onclick="go('flashcards')"></button>
-    <button class="cv-hotspot cv-hotspot-assess" aria-label="Assessments" onclick="go('practice')"></button>
-    <button class="cv-hotspot cv-hotspot-courses" aria-label="Courses" onclick="go('courses')"></button>
-    <button class="cv-hotspot cv-hotspot-tools" aria-label="Medical tools" onclick="go('training')"></button>
-    <button class="cv-hotspot cv-hotspot-news" aria-label="Health resources" onclick="go('discover')"></button>
-    <button class="cv-hotspot cv-hotspot-community" aria-label="Clinova community" onclick="go('community-launch')"></button>
-    <button class="cv-hotspot cv-hotspot-ai" aria-label="Clinova assistant" onclick="go('about')"></button>
-    <button class="cv-hotspot cv-hotspot-install" aria-label="Install Clinova" onclick="cvInstallClinova()"></button>
-    <button class="cv-hotspot cv-hotspot-account" aria-label="Account" onclick="openAuth()"></button>
-  </div>
-</div>
-
 <div id="cv-home-v3" dir="auto">
  <section class="v3-hero">
   <div class="v3-medical-art"><span class="v3-dna">〰</span><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Human_Heart_and_Circulatory_System.png" alt="Human cardiovascular anatomy" loading="eager"></div>
@@ -1963,7 +1946,43 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
  .cv-hotspot{min-height:0}
 }
 </style>
-</head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'<style id="clinova-screenshot-match-v4">
+
+<style id="cv-home-3d-finish">
+/* Three-dimensional finishing pass based on the GitHub reference */
+#page-home.active>#cv-home-v3{display:block!important}
+#page-home.active>#cv-home-v4,#page-home.active>.cv-reference-home{display:none!important}
+#page-home.active>*:not(#cv-home-v3){display:none!important}
+#cv-home-v3{perspective:1400px;transform-style:preserve-3d;position:relative}
+#cv-home-v3 .v3-hero{position:relative;isolation:isolate;transform-style:preserve-3d;background:linear-gradient(125deg,#d7eaff,#f9fcff 42%,#d2e9ff);box-shadow:inset 0 2px 0 #fff,0 18px 38px #164e9b24,0 4px 9px #164e9b12}
+#cv-home-v3 .v3-medical-art{transform-style:preserve-3d;box-shadow:inset 0 0 35px #7bdcff88}
+#cv-home-v3 .v3-medical-art img{transform:translateZ(42px) scale(1.06);filter:drop-shadow(0 18px 13px #001e5b80) drop-shadow(0 0 15px #72eaff88)}
+#cv-home-v3 .v3-dna{transform:translateZ(22px) rotateY(-16deg);text-shadow:0 4px 0 #1b75c455,0 0 28px #7deaff}
+#cv-home-v3 .v3-hero-copy{transform:translateZ(34px)}
+#cv-home-v3 .v3-brandword{text-shadow:0 2px 0 #fff,0 5px 0 #b8d8fa,0 11px 18px #1d5b9c38}
+#cv-home-v3 .v3-ai{transform:perspective(900px) rotateY(-2deg) translateZ(24px);background:linear-gradient(145deg,#0d66c0,#0a4b9a 55%,#06265e);border:1px solid #8be7ff;box-shadow:inset 2px 2px 0 #ffffff55,inset -7px -8px 15px #031b50,0 18px 30px #082c694d}
+#cv-home-v3 .v3-chatbubble{box-shadow:inset 2px 2px 0 #fff,0 9px 16px #001a4944;transform:translateZ(18px)}
+#cv-home-v3 .v3-robot{filter:drop-shadow(0 5px 0 #1b75bb) drop-shadow(0 13px 10px #001a6a88);transform:translateZ(38px) rotateY(-10deg)}
+#cv-home-v3 .v3-ai-links button{box-shadow:inset 2px 2px 0 #fff,0 5px 10px #001a4b44;transition:transform .2s,box-shadow .2s}
+#cv-home-v3 .v3-ai-links button:hover{transform:translateY(-3px) translateZ(12px);box-shadow:0 10px 17px #001a4b66}
+#cv-home-v3 .v3-panel{position:relative;transform-style:preserve-3d;box-shadow:inset 2px 2px 0 #fff,inset -2px -3px 6px #b6d0ed,0 11px 20px #164e9b24,0 3px 5px #164e9b14;transition:transform .24s,box-shadow .24s}
+#cv-home-v3 .v3-panel:hover{transform:translateY(-5px) perspective(900px) rotateX(2deg);box-shadow:inset 2px 2px 0 #fff,0 19px 30px #164e9b35}
+#cv-home-v3 .v3-download{box-shadow:inset 2px 2px 0 #ffffff66,inset -5px -6px 12px #001a5a,0 14px 25px #073f9266}
+#cv-home-v3 .v3-download:before{content:"";position:absolute;inset:8px;border:1px solid #74dfff55;border-radius:13px;pointer-events:none}
+#cv-home-v3 .v3-download:after{filter:drop-shadow(0 9px 7px #001b5d);transform:rotate(-10deg) translateZ(35px);text-shadow:0 0 15px #6deaff}
+#cv-home-v3 .v3-tool,#cv-home-v3 .v3-free-card{position:relative;transform-style:preserve-3d;box-shadow:inset 2px 2px 0 #fff,inset -3px -4px 7px #b4cfee,0 8px 12px #1d548e35;transition:transform .22s,box-shadow .22s}
+#cv-home-v3 .v3-tool:hover,#cv-home-v3 .v3-free-card:hover{transform:translateY(-6px) perspective(700px) rotateX(5deg) rotateY(-3deg) translateZ(12px);box-shadow:inset 2px 2px 0 #fff,0 15px 20px #15549a55}
+#cv-home-v3 .v3-tool .v3-emoji,#cv-home-v3 .v3-free-card .v3-emoji{filter:drop-shadow(0 5px 3px #14518c55);transform:translateZ(18px)}
+#cv-home-v3 .v3-news-item{box-shadow:inset 1px 1px 0 #fff,0 5px 10px #285c9418;transition:transform .2s}
+#cv-home-v3 .v3-news-item:hover{transform:translateX(-4px) translateZ(8px)}
+#cv-home-v3 .v3-news-icon{box-shadow:inset 2px 2px 0 #fff,0 6px 10px #164e9b44;text-shadow:0 3px 5px #164e9b55}
+#cv-home-v3 .v3-play{box-shadow:inset 2px 2px 0 #ffffff66,inset -4px -5px 10px #001947,0 14px 25px #062d6a66}
+#cv-home-v3 .v3-play .v3-bigicon{filter:drop-shadow(0 8px 5px #001a65) drop-shadow(0 0 18px #45d7ff);transform:translateZ(45px) rotateY(-14deg)}
+#cv-home-v3 .v3-free{box-shadow:inset 2px 2px 0 #ffffff55,inset -4px -5px 10px #001842,0 13px 22px #062d6a66}
+#cv-home-v3 .v3-footer{box-shadow:inset 0 2px 0 #65dfff,0 10px 25px #072c6a55;border:1px solid #1d74c8}
+#cv-home-v3 button{cursor:pointer}
+@media(max-width:700px){#cv-home-v3 .v3-hero-copy,#cv-home-v3 .v3-ai{transform:none}#cv-home-v3 .v3-panel:hover,#cv-home-v3 .v3-tool:hover,#cv-home-v3 .v3-free-card:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){#cv-home-v3 *{transition:none!important;animation:none!important}}
+</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'<style id="clinova-screenshot-match-v4">
 /* Clinova home — rebuilt to follow the supplied reference dashboard */
 :root{--cv4-blue:#0878ef;--cv4-cyan:#13c8f6;--cv4-ink:#082d68;--cv4-line:#c7dcff}
 body{background:#eaf3ff!important}
