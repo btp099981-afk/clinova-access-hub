@@ -113,6 +113,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 html,body{min-width:320px;width:100%;max-width:100%;overflow-x:hidden}body{min-height:100dvh}#sidebar{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#sidebar.open{display:flex!important;position:fixed!important;inset:0 auto 0 0!important;z-index:10050!important;width:min(19rem,86vw)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;box-shadow:18px 0 50px #02081780!important}#clinova-mobile-backdrop{display:none;position:fixed;inset:0;z-index:10040;background:#020817b8;backdrop-filter:blur(3px)}#clinova-mobile-backdrop.show{display:block}@media(min-width:1024px){#sidebar{position:sticky;top:0;height:100dvh;min-height:100dvh;overflow-y:auto}#sidebar.open{position:sticky!important;inset:auto!important;width:12rem!important;box-shadow:none!important}}@media(max-width:1023px){#sidebar{display:none!important}#sidebar.open{display:flex!important}}@media(max-width:640px){main{min-width:0!important;width:100%!important;padding-inline:12px!important}main .grid{grid-template-columns:minmax(0,1fr)!important}main img,main svg,main video{max-width:100%;height:auto}button,a{touch-action:manipulation}input,select,textarea{font-size:16px!important;max-width:100%}}@media(min-width:641px) and (max-width:1023px){main{min-width:0!important;width:100%!important;padding-inline:20px!important}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
+
+<style id="clinova-quick-controls">
+#clinova-quick-dock{position:fixed;left:18px;bottom:18px;z-index:12000;display:flex;gap:9px;align-items:center;direction:rtl;font-family:Cairo,system-ui,sans-serif}
+#clinova-quick-dock .cvq-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 15px;border:1px solid #ffffff36;border-radius:15px;background:linear-gradient(145deg,#0b2858,#061838);color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 28px #06183845;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#clinova-quick-dock .cvq-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px #06183865}
+#clinova-quick-dock .cvq-btn:focus-visible{outline:3px solid #00b8f2;outline-offset:3px}
+#clinova-quick-dock .cvq-icon{font-size:19px;line-height:1}
+#clinova-quick-dock #clinova-music-toggle[aria-pressed="true"]{background:linear-gradient(145deg,#075985,#0054d8);border-color:#55d9ff}
+@media(max-width:520px){#clinova-quick-dock{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:7px}#clinova-quick-dock .cvq-btn{min-height:44px;padding:0 12px;border-radius:13px;font-size:12px}#clinova-quick-dock .cvq-label{display:inline}}
+@media(prefers-reduced-motion:reduce){#clinova-quick-dock .cvq-btn{transition:none}}
+</style>
 </head>
 <body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
@@ -683,4 +694,50 @@ html,body{min-width:320px;width:100%;max-width:100%;overflow-x:hidden}body{min-h
 
 
 
+
+<nav id="clinova-quick-dock" aria-label="اختصارات Clinova">
+  <a class="cvq-btn" id="clinova-games-shortcut" href="./app.html#playlab" aria-label="الانتقال إلى الألعاب التعليمية">
+    <span class="cvq-icon" aria-hidden="true">🎮</span><span class="cvq-label">الألعاب</span>
+  </a>
+  <button class="cvq-btn" id="clinova-music-toggle" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى الهادئة">
+    <span class="cvq-icon" id="clinova-music-icon" aria-hidden="true">♫</span><span class="cvq-label" id="clinova-music-label">تشغيل الموسيقى</span>
+  </button>
+</nav>
+<script id="clinova-original-ambient-music">
+(function(){
+  if(window.__clinovaMusicControlInstalled)return;
+  window.__clinovaMusicControlInstalled=true;
+  var button=document.getElementById('clinova-music-toggle');
+  if(!button)return;
+  var label=document.getElementById('clinova-music-label');
+  var icon=document.getElementById('clinova-music-icon');
+  var ctx=null,master=null,voices=[],timer=null,playing=false,step=0;
+  var chords=[[174.61,220.00,261.63],[146.83,196.00,246.94],[130.81,164.81,196.00],[164.81,207.65,246.94]];
+  function setChord(){
+    if(!ctx||!playing)return;
+    var chord=chords[step%chords.length];step++;
+    voices.forEach(function(v,i){var now=ctx.currentTime;v.frequency.cancelScheduledValues(now);v.frequency.setTargetAtTime(chord[i],now,.9)});
+    timer=window.setTimeout(setChord,5200);
+  }
+  function start(){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){label.textContent='الصوت غير مدعوم';return}
+    if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+      [174.61,220,261.63].forEach(function(freq,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=[.18,.12,.08][i];o.connect(g);g.connect(master);o.start();voices.push(o)});
+    }
+    var resume=ctx.resume?ctx.resume():Promise.resolve();
+    Promise.resolve(resume).then(function(){
+      playing=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.10,ctx.currentTime,.8);
+      button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','إيقاف الموسيقى الهادئة');label.textContent='إيقاف الموسيقى';icon.textContent='♫';setChord();
+    }).catch(function(){label.textContent='تعذر تشغيل الصوت'});
+  }
+  function stop(){
+    playing=false;if(timer)clearTimeout(timer);timer=null;
+    if(ctx&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.25)}
+    button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','تشغيل الموسيقى الهادئة');label.textContent='تشغيل الموسيقى';icon.textContent='♫';
+  }
+  button.addEventListener('click',function(){if(playing)stop();else start()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stop()});
+})();
+</script>
 </body></html>
