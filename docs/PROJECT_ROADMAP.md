@@ -24,9 +24,10 @@ Production URL: https://btp099981-afk.github.io/clinova-access-hub/
 ## Current implementation status (2026-12-09)
 - Admin-only release control and the protected GitHub Actions release workflow are implemented on staging; production requires an explicit owner-triggered release.
 - Staging contains the shared visual refresh, inline global search and persistent optional audio player.
-- The mobile Playwright suite now covers inline search, notifications, account entry, theme changes, PlayLab visibility, Bloodstream Runner canvas startup/score progression/reset, responsive widths and PWA registration.
-- A score accumulation defect in Bloodstream Runner was found by the new test and fixed; both push and pull-request quality workflows pass on the current staging commit.
-- The Anatomy Atlas is an embedded third-party full-3D resource; the in-house Bloodstream Runner canvas is explicitly a lightweight 2.5D demo, not a full 3D simulator.
+- Mobile Playwright coverage includes inline search, notifications, account entry, theme changes, PlayLab visibility, the standalone Bloodstream Runner canvas, responsive widths and PWA registration.
+- PlayZone Number Merge now supports keyboard and touch controls, score accumulation, and a no-legal-moves terminal state; Bloodstream Runner uses implemented horizontal lane controls and cleans up input/resize listeners.
+- The latest gameplay smoke suite passed on commit d415d600da11f8e894f2b778203c779429fdb02a in both push and pull-request workflows. Documentation updates are now triggering a fresh validation run.
+- The Anatomy Atlas is an embedded third-party full-3D resource; the in-house Bloodstream Runner canvas is a lightweight 2.5D demo, not a full 3D simulator.
 - Per-section design/illustration and responsive acceptance criteria remain documented in docs/SECTION_DESIGN_SPEC.md; implementation beyond the shared shell and tested PlayLab work remains in progress.
 - Production main and the live GitHub Pages site remain unchanged.
 
