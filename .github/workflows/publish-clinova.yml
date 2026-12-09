@@ -8,6 +8,10 @@ on:
         required: true
         type: boolean
         default: false
+      expected_staging_sha:
+        description: "Exact staging commit reviewed and approved by the Clinova administrator."
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -18,7 +22,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ inputs.confirm_release == true }}
+    if: ${{ inputs.confirm_release == true && inputs.expected_staging_sha != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout production main
@@ -26,6 +30,18 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      - name: Verify the exact approved staging candidate
+        env:
+          STAGING_SHA: ${{ inputs.expected_staging_sha }}
+        run: |
+          git fetch origin "$STAGING_SHA"
+          CURRENT_STAGING_SHA="$(git ls-remote origin refs/heads/clinova-redesign-staging | cut -f1)"
+          if [ "$CURRENT_STAGING_SHA" != "$STAGING_SHA" ]; then
+            echo "::error::Staging changed after approval. Review the new candidate and approve again."
+            exit 1
+          fi
+          git worktree add ../clinova-staging "$STAGING_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -36,11 +52,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-
-      - name: Fetch the approved staging branch
-        run: |
-          git fetch origin clinova-redesign-staging
-          git worktree add ../clinova-staging origin/clinova-redesign-staging
 
       - name: Validate staging source
         working-directory: ../clinova-staging
@@ -60,7 +71,9 @@ jobs:
           sleep 2
           node scripts/smoke-mobile.cjs
 
-      - name: Merge approved staging into production
+      - name: Merge the exact approved candidate into production
+        env:
+          STAGING_SHA: ${{ inputs.expected_staging_sha }}
         run: |
-          git merge --no-ff --no-edit origin/clinova-redesign-staging -m "release: publish approved Clinova staging"
+          git merge --no-ff --no-edit "$STAGING_SHA" -m "release: publish administrator-approved Clinova staging $STAGING_SHA"
           git push origin HEAD:main
