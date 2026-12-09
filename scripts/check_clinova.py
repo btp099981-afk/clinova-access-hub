@@ -149,3 +149,44 @@ print(
     f"{inline_count} inline JavaScript blocks syntax-checked; "
     "responsive viewport and body structure present."
 )
+
+# The Stitch shell is the public landing page; app.html preserves the complete
+# authenticated learning workspace and its Supabase-backed payment workflows.
+app_path = Path("app.html")
+if not app_path.exists():
+    fail("Supabase-connected learning workspace app.html is missing")
+app_source = app_path.read_text(encoding="utf-8")
+for marker in ("createClient", "sb_publishable_", "signInWithPassword", "resetPasswordForEmail",
+               "clinova_get_deck_catalog", "clinova_get_deck_cards",
+               "clinova_payment_requests", "clinova_approve_payment",
+               "clinova_reject_payment", "clinova_profiles", "routeClinovaLegacy"):
+    if marker not in app_source:
+        fail(f"restored learning workspace is missing required integration: {marker}")
+app_parser = SiteParser()
+app_parser.feed(app_source)
+app_parser.close()
+if app_parser.current_script is not None or app_parser.unclosed_scripts:
+    fail("app.html contains an unclosed script element")
+app_inline_count = 0
+for index, item in enumerate(app_parser.scripts, 1):
+    if item["src"]:
+        continue
+    code = "".join(item["parts"])
+    if not code.strip():
+        continue
+    app_inline_count += 1
+    with tempfile.NamedTemporaryFile("w", suffix=f"-app-script-{index}.js", encoding="utf-8") as tmp:
+        tmp.write(code)
+        tmp.flush()
+        check_result = subprocess.run(
+            ["node", "--check", tmp.name],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+    if check_result.returncode:
+        print(check_result.stdout)
+        fail(f"app.html inline JavaScript block #{index} has a syntax error")
+print(f"PASS: app.html parsed; {len(app_parser.scripts)} script elements, "
+      f"{app_inline_count} inline JavaScript blocks syntax-checked; "
+      "Supabase auth, recovery, flashcards and payment integrations are present.")
