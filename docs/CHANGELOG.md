@@ -34,3 +34,10 @@
 - Added static regression checks for the PlayZone input lifecycle and implemented controls.
 - Current staging push workflow passed static validation and the full Playwright mobile smoke suite. The matching pull-request run is still being checked.
 - Production remains unchanged; all changes are confined to staging.
+
+## 2026-12-09 — Clinical Training hub and smoke-test correction
+- Replaced the generic Clinical Training feature tiles with a responsive eight-pathway hub: OSCE, OSPE, OSCP, History Taking, Clinical Examination, Clinical Procedures, Communication Skills and Clinical Cases.
+- Added clearer learning-path labels, accessible button names, keyboard focus states, reduced-motion handling, and a clinical-safety note for supervised procedures.
+- Added Playwright checks for the eight pathways and responsive 2-column mobile / 4-column desktop layout.
+- Corrected the smoke-test navigation sequence so it returns to PlayLab before checking the standalone Bloodstream Runner canvas; the prior failure was caused by checking that canvas while the Training page was active.
+- Validation is running on staging. Production remains unchanged.
