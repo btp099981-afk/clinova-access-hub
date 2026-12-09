@@ -22,7 +22,15 @@ Production URL: https://btp099981-afk.github.io/clinova-access-hub/
 - Existing quality workflow: `.github/workflows/clinova-quality.yml`, `scripts/check_clinova.py`, `scripts/smoke-mobile.cjs`.
 
 ## Current implementation status (2026-12-09)
-- Admin-only release control is implemented in staging; the manual GitHub Actions workflow is installed on default branch and requires explicit confirmation plus successful validation before merging staging to production.\n- Staging branch contains the first shared visual refresh, inline search and persistent audio player.\n- Static HTML/inline JavaScript validation passed in GitHub Actions.\n- Playwright test revealed an outdated drawer-search assertion; updated smoke test is awaiting rerun.\n- Per-section design/illustration and responsive acceptance criteria are documented in `docs/SECTION_DESIGN_SPEC.md`; detailed section-by-section visual implementation remains in progress.\n- Production remains unchanged.\n\n## Workstreams
+- Admin-only release control and the protected GitHub Actions release workflow are implemented on staging; production requires an explicit owner-triggered release.
+- Staging contains the shared visual refresh, inline global search and persistent optional audio player.
+- The mobile Playwright suite now covers inline search, notifications, account entry, theme changes, PlayLab visibility, Bloodstream Runner canvas startup/score progression/reset, responsive widths and PWA registration.
+- A score accumulation defect in Bloodstream Runner was found by the new test and fixed; both push and pull-request quality workflows pass on the current staging commit.
+- The Anatomy Atlas is an embedded third-party full-3D resource; the in-house Bloodstream Runner canvas is explicitly a lightweight 2.5D demo, not a full 3D simulator.
+- Per-section design/illustration and responsive acceptance criteria remain documented in docs/SECTION_DESIGN_SPEC.md; implementation beyond the shared shell and tested PlayLab work remains in progress.
+- Production main and the live GitHub Pages site remain unchanged.
+
+## Workstreams
 ### A. Visual system and responsive shell
 - Match the approved second design's composition while adapting it for mobile/tablet/desktop.
 - Keep navigation, profile, language, search and notification functions.
