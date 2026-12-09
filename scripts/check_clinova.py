@@ -253,8 +253,8 @@ for marker in (
     'async function tsCreateProduct()',
     'async function tsCreateDeck()',
     'async function tsAddCard()',
-    'async function tsSubmitProduct()',
-    "status:'review'",
+    'async function tsSubmitProduct(id)',
+    'status:"review"',
 ):
     if marker not in source:
         fail(f"Instructor Studio regression: missing {marker}")
