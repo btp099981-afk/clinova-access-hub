@@ -105,7 +105,7 @@ const { chromium } = require('playwright');
     // Assessments hub must expose four accessible practice pathways and adapt to screen size.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar .navitem[data-page="practice"]').click();
+    await page.locator('#cvSidebar .navitem[data-page="practice"]').first().click();
     await page.locator('#page-practice.page.active').waitFor({ state: 'visible' });
     const assessmentCards = await page.evaluate(() => {
       const cards = [...document.querySelectorAll('#page-practice .cv-assessment-card')];
