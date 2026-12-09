@@ -119,11 +119,11 @@ const { chromium } = require('playwright');
         }) || null;
         const useReference = window.innerWidth >= 1200;
         const hero = visible(useReference
-          ? '#page-home.active #cv-reference-home .cvh2-hero'
-          : '#page-home.active #cv-home-v3 .v3-hero');
+          ? 'body:has(#page-home.active) #cv-reference-home .cvh2-hero'
+          : 'body:has(#page-home.active) #cv-home-v3 .v3-hero');
         const specialties = visible(useReference
-          ? '#page-home.active #cv-reference-home .cvh2-sp-grid'
-          : '#page-home.active #cv-home-v3 .v3-row');
+          ? 'body:has(#page-home.active) #cv-reference-home .cvh2-sp-grid'
+          : 'body:has(#page-home.active) #cv-home-v3 .v3-row');
         const rect = el => el ? {
           left: Math.round(el.getBoundingClientRect().left),
           right: Math.round(el.getBoundingClientRect().right),
