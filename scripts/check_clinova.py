@@ -260,6 +260,28 @@ for marker in (
     if marker not in source:
         fail(f"Smart Medical Media regression: missing {marker}")
 
+# Smart medical media Edge Function: administrator-only, licensed-source verification, private storage, draft-only inserts.
+media_fn = Path("supabase/functions/clinova-medical-media/index.ts")
+if not media_fn.exists():
+    fail("Medical media Edge Function source is missing")
+media_source = media_fn.read_text(encoding="utf-8")
+for marker in (
+    'from("clinova_profiles").select("role")',
+    'profile?.role !== "admin"',
+    'https://commons.wikimedia.org/w/api.php',
+    'upload.wikimedia.org',
+    'freeLicense',
+    'from("clinova-learning-media")',
+    'from("clinova_learning_media").insert',
+    'is_published: false',
+    'OPENAI_API_KEY',
+    'model: "gpt-image-1"',
+):
+    if marker not in media_source:
+        fail(f"Medical media Edge Function regression: missing {marker}")
+if "SUPABASE_SERVICE_ROLE_KEY" in source:
+    fail("Service role secret must never appear in browser HTML")
+
 # Instructor Studio must remain draft-only and submit work for admin review.
 for marker in (
     'async function tsCreateProduct()',
