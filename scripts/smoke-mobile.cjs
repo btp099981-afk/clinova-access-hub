@@ -29,6 +29,20 @@ const { chromium } = require('playwright');
     );
     await page.locator('#cvSidebar:not(.open)').waitFor({ state: 'visible' });
 
+    // Global header search renders inline results without opening a modal or navigating away.
+    await page.locator('#cvGlobalSearch').fill('cardiology');
+    await page.locator('#cvGlobalSearchResults').waitFor({ state: 'visible', timeout: 7000 });
+    const inlineSearch = await page.evaluate(() => ({
+      activePage: document.querySelector('.page.active')?.id,
+      modalOpen: !!document.querySelector('.modal:not(.hidden), [role="dialog"]:not([hidden])'),
+      resultText: document.getElementById('cvGlobalSearchResults')?.innerText || ''
+    }));
+    if (inlineSearch.activePage !== 'page-home' || inlineSearch.modalOpen) {
+      throw new Error('Global search navigated away or opened a modal: ' + JSON.stringify(inlineSearch));
+    }
+    await page.locator('#cvGlobalSearchResults [data-close]').click().catch(() => {});
+    await page.locator('#cvGlobalSearch').fill('');
+
     // The notification bell must open a real, accessible updates panel.
     await page.locator('.cv-notification').click();
     await page.locator('#cvNotifyOverlay').waitFor({ state: 'visible' });
