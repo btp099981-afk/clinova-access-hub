@@ -33,6 +33,7 @@ const { chromium } = require('playwright');
     }
 
     // Global header search renders inline results without opening a modal or navigating away.
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator('#cvGlobalSearch').fill('cardiology');
     await page.locator('#cvGlobalSearchResults').waitFor({ state: 'visible', timeout: 7000 });
     const inlineSearch = await page.evaluate(() => ({
@@ -45,6 +46,7 @@ const { chromium } = require('playwright');
     }
     await page.locator('#cvGlobalSearchResults [data-close]').click().catch(() => {});
     await page.locator('#cvGlobalSearch').fill('');
+    await page.setViewportSize({ width: 390, height: 844 });
 
     // The notification bell must open a real, accessible updates panel.
     await page.locator('.cv-notification').click();
