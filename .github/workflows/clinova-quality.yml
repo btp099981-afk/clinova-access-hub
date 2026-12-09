@@ -45,8 +45,8 @@ jobs:
         run: python scripts/check_clinova.py
       - name: Install Playwright
         run: |
-          npm install --no-save playwright@1.57.0
-          npx playwright install --with-deps chromium
+          npm install --no-save --prefer-offline --no-audit --no-fund playwright@1.57.0
+          npx playwright install chromium
       - name: Start local site
         run: |
           python -m http.server 8000 > /tmp/clinova-http.log 2>&1 &
