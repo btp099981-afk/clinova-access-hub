@@ -58,7 +58,6 @@ const { chromium } = require('playwright');
       if (Math.max(metrics.document,metrics.body)-width>3) throw new Error('Learning app horizontal overflow at '+width+'px: '+JSON.stringify(metrics));
     }
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
-    await page.locator('.clinova-return-bar a').waitFor({state:'detached'}).catch(()=>{});
     const widths = [320,360,375,390,430,600,700,768,820,900,1023,1024,1100,1280,1440,1920];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
