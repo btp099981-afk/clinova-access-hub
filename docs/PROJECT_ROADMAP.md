@@ -78,4 +78,4 @@ Production URL: https://btp099981-afk.github.io/clinova-access-hub/
 
 - Flashcard visual editor now includes a live preview, URL-scheme validation and a dedicated illustration-removal action; automated browser coverage is included. The live database currently has 15 flashcards and zero external illustration URLs, so actual per-card imagery still needs to be curated and added by an administrator.
 
-- Follow-up repair: visual editor deck/card loading and saving handlers now correctly declare `async` before using `await`; the static quality gate explicitly guards the async card loader. Awaiting the fresh CI result on the corrected staging head.
+- Follow-up repairs: visual editor deck/card loading and saving handlers now correctly declare `async` before using `await`; the static quality gate guards the async card loader. The first Playwright rerun then exposed a duplicate `const visualEditor` declaration in the smoke test itself. The duplicate test variable was renamed; fresh CI validation is required on this latest commit.
