@@ -109,7 +109,11 @@ const { chromium } = require('playwright');
       throw new Error('Clinical Training desktop grid should show four columns, got ' + trainingDesktopColumns);
     }
 
-    // Bloodstream Runner must initialise its canvas, respond to Start, and reset cleanly.
+    // Return to PlayLab before asserting its standalone Bloodstream Runner canvas.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#cvMenuToggle').click();
+    await page.locator('#cvSidebar .navitem[data-page="playlab"]').click();
+    await page.locator('#page-playlab.page.active').waitFor({ state: 'visible' });
     await page.locator('#cvBloodGameCanvas').waitFor({ state: 'visible' });
     const bloodCanvas = await page.locator('#cvBloodGameCanvas').evaluate(el => ({
       width: el.width,
