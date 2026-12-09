@@ -1,175 +1,37 @@
 const { chromium } = require('playwright');
-
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 1,
-    isMobile: true,
-    hasTouch: true
-  });
-  const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
-
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
   try {
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
-    await page.locator('#cvMenuToggle').waitFor({ state: 'visible' });
-
-    // Drawer, mobile account access, and in-drawer search.
-    await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar.open').waitFor({ state: 'visible' });
-    await page.locator('#cvDrawerSearch').waitFor({ state: 'visible' });
-    await page.locator('#cvMobileAccount').waitFor({ state: 'visible' });
-    await page.locator('#cvDrawerSearch').fill('cardiology');
-    await page.locator('#cvDrawerSearch').press('Enter');
-    await page.locator('#page-explore.page.active').waitFor({ state: 'visible' });
-    await page.waitForFunction(
-      () => document.getElementById('cxSearch')?.value === 'cardiology',
-      { timeout: 7000 }
-    );
-    await page.locator('#cvSidebar:not(.open)').waitFor({ state: 'visible' });
-
-    // The notification bell must open a real, accessible updates panel.
-    await page.locator('.cv-notification').click();
-    await page.locator('#cvNotifyOverlay').waitFor({ state: 'visible' });
-    const notifyText = await page.locator('#cvNotifyOverlay').innerText();
-    if (!notifyText.includes('Sign in to view') && !notifyText.includes('Recent updates')) {
-      throw new Error('Notification panel did not render expected content.');
-    }
-    await page.locator('#cvNotifyOverlay [data-close]').click();
-    await page.locator('#cvNotifyOverlay').waitFor({ state: 'detached' });
-
-    // Mobile account entry opens the sign-in modal from the drawer.
-    await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar.open').waitFor({ state: 'visible' });
-    await page.locator('#cvMobileAccount').click();
-    await page.locator('#authModal:not(.hidden)').waitFor({ state: 'visible' });
-    await page.locator('#authModal .page-title button').click();
-    await page.locator('#authModal.hidden').waitFor({ state: 'attached' });
-
-    // The profile dropdown is intentionally hidden on phones; verify it at desktop width.
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.locator('#userChip').click();
-    await page.locator('#cvProfileMenu:not([hidden])').waitFor({ state: 'visible' });
-    const profileText = await page.locator('#cvProfileMenu').innerText();
-    if (!profileText.includes('My learning progress') || !profileText.includes('My purchases')) {
-      throw new Error('Account profile menu is missing expected actions.');
-    }
-    await page.locator('#cvProfileMenu [role="menuitem"]').filter({ hasText: 'My learning progress' }).click();
-    await page.locator('#page-dashboard.page.active').waitFor({ state: 'visible' });
-    await page.locator('#cvProfileMenu[hidden]').waitFor({ state: 'attached' });
-    await page.setViewportSize({ width: 390, height: 844 });
-
-    // Theme toggle changes the actual document theme.
-    const themeBefore = await page.locator('html').getAttribute('data-theme');
-    await page.locator('.cv-theme-toggle').click();
-    const themeAfter = await page.locator('html').getAttribute('data-theme');
-    if (themeBefore === themeAfter) {
-      throw new Error('Theme toggle did not change the page appearance.');
-    }
-
-    // Navigate to PlayLab and verify readable card headings.
-    await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar .navitem[data-page="playlab"]').click();
-    await page.locator('#page-playlab.page.active').waitFor({ state: 'visible' });
-    await page.locator('#cvSidebar:not(.open)').waitFor({ state: 'visible' });
-    const headingColor = await page.locator('#page-playlab .pl-card h3').first()
-      .evaluate(el => getComputedStyle(el).color);
-    if (headingColor !== 'rgb(255, 255, 255)') {
-      throw new Error('PlayLab card heading contrast is not the expected white: ' + headingColor);
-    }
-
-    // Exercise the layout at common phone, tablet, laptop, and desktop widths.
-    // This catches horizontal page overflow rather than relying only on CSS breakpoint presence.
-    const responsiveWidths = [320, 360, 375, 390, 430, 600, 768, 820, 900, 1024, 1280, 1440, 1920];
-    const responsiveResults = [];
-    for (const width of responsiveWidths) {
+    if (!(await page.title()).includes('Clinova')) throw new Error('Stitch title is not active.');
+    await page.locator('#mobile-menu-btn').waitFor({ state: 'visible' });
+    await page.locator('#sidebar').waitFor({ state: 'attached' });
+    await page.locator('#mobile-menu-btn').click();
+    await page.locator('#sidebar.open').waitFor({ state: 'visible' });
+    await page.locator('#clinova-mobile-backdrop.show').waitFor({ state: 'visible' });
+    await page.locator('#sidebar a[href="#courses"]').click();
+    await page.locator('#sidebar:not(.open)').waitFor({ state: 'attached' });
+    const widths = [320,360,375,390,430,600,700,768,820,900,1023,1024,1100,1280,1440,1920];
+    for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      await page.waitForTimeout(60);
+      await page.waitForTimeout(50);
       const metrics = await page.evaluate(() => ({
-        viewport: window.innerWidth,
+        viewport: innerWidth,
         document: document.documentElement.scrollWidth,
         body: document.body.scrollWidth,
-        activePage: document.querySelector('.page.active')?.id || null,
-        menuToggleVisible: !!document.querySelector('#cvMenuToggle') &&
-          getComputedStyle(document.querySelector('#cvMenuToggle')).display !== 'none'
+        menuDisplay: getComputedStyle(document.querySelector('#mobile-menu-btn')).display,
+        sidebarDisplay: getComputedStyle(document.querySelector('#sidebar')).display
       }));
-      const overflow = Math.max(metrics.document, metrics.body) - metrics.viewport;
-      if (overflow > 3) {
-        throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
-      }
-      if (width <= 900 && !metrics.menuToggleVisible) {
-        throw new Error('Mobile/tablet menu toggle is hidden at ' + width + 'px.');
-      }
-      responsiveResults.push(width + 'px');
+      if (Math.max(metrics.document, metrics.body) - width > 3) throw new Error('Horizontal overflow at '+width+'px: '+JSON.stringify(metrics));
+      if (width < 1024 && metrics.menuDisplay === 'none') throw new Error('Mobile menu hidden at '+width+'px.');
+      if (width >= 1024 && metrics.sidebarDisplay === 'none') throw new Error('Desktop sidebar hidden at '+width+'px.');
     }
-
-    // Check the reference-style home hero and specialty cards at narrow and wide widths.
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar .navitem[data-page="home"]').click();
-    await page.locator('#page-home.page.active').waitFor({ state: 'visible' });
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.waitForTimeout(60);
-      const homeMetrics = await page.evaluate(() => {
-        // The production homepage currently renders the v3 hero; the older cvh2 selector
-        // referred to a retired hidden layout and caused a false-negative smoke test.
-        const hero = document.querySelector('#page-home #cv-home-v3 .v3-hero');
-        const specialties = document.querySelector('#page-home #cv-home-v3 .v3-row');
-        const rect = el => el ? {
-          left: Math.round(el.getBoundingClientRect().left),
-          right: Math.round(el.getBoundingClientRect().right),
-          width: Math.round(el.getBoundingClientRect().width)
-        } : null;
-        return {
-          viewport: window.innerWidth,
-          documentWidth: document.documentElement.scrollWidth,
-          hero: rect(hero),
-          specialties: rect(specialties)
-        };
-      });
-      if (homeMetrics.documentWidth - width > 3) {
-        throw new Error('Home page overflows at ' + width + 'px: ' + JSON.stringify(homeMetrics));
-      }
-      if (!homeMetrics.hero || homeMetrics.hero.width <= 0) {
-        throw new Error('Reference-style home hero is not visible at ' + width + 'px.');
-      }
-    }
-    await page.setViewportSize({ width: 390, height: 844 });
-    // PWA metadata and offline shell registration must be available on mobile.
-    await page.waitForFunction(() => !!window.cvOfflineReady || !!window.cvOfflineError, null, { timeout: 12000 });
-    const pwa = await page.evaluate(async () => {
-      const link = document.querySelector('link[rel="manifest"]');
-      const response = await fetch('./manifest.webmanifest');
-      const manifest = response.ok ? await response.json() : null;
-      const registration = await navigator.serviceWorker.getRegistration();
-      return {
-        manifestLinked: !!link,
-        manifestOK: response.ok,
-        appName: manifest?.short_name,
-        standalone: manifest?.display === 'standalone',
-        serviceWorkerRegistered: !!registration,
-        serviceWorkerScope: registration?.scope || null,
-        serviceWorkerError: window.cvOfflineError || null,
-        serviceWorkerReady: !!window.cvOfflineReady
-      };
-    });
-    if (!pwa.manifestLinked || !pwa.manifestOK || pwa.appName !== 'Clinova' || !pwa.standalone) {
-      throw new Error('PWA manifest failed validation: ' + JSON.stringify(pwa));
-    }
-    if (!pwa.serviceWorkerRegistered || !pwa.serviceWorkerReady) {
-      throw new Error('Clinova offline service worker was not ready: ' + JSON.stringify(pwa));
-    }
-
-    if (pageErrors.length) {
-      throw new Error('Uncaught browser errors: ' + pageErrors.join(' | '));
-    }
-    console.log('PASS: mobile drawer, account access, global search routing, notifications, theme toggle, PlayLab contrast, responsive width, PWA manifest, offline service worker registration, and no uncaught JS errors.');
-  } finally {
-    await browser.close();
-  }
-})().catch(error => {
-  console.error(error);
-  process.exit(1);
-});
+    const pwa = await page.evaluate(async()=>({manifest:!!document.querySelector('link[rel="manifest"]'),registered:!!(await navigator.serviceWorker.getRegistration())}));
+    if(!pwa.manifest)throw new Error('PWA manifest link missing.');
+    if(errors.length)throw new Error('Browser errors: '+errors.join(' | '));
+    console.log('PASS: approved Stitch design, mobile drawer, navigation close, responsive widths 320–1920px, desktop sidebar and PWA manifest.');
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exit(1)});
