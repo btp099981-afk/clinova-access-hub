@@ -89,3 +89,9 @@
 - Added a dedicated remove-illustration action; clearing fields no longer silently deselects the card, and existing metadata-only saving remains unchanged.
 - Added Playwright coverage for HTTPS preview rendering, caption/alt text, unsafe URL rejection and the remove action.
 - Verified the live Supabase schema and existing administrator RLS path. No schema changes or production updates were made.
+
+
+## 2026-12-09 — Flashcard visual editor JavaScript syntax repair
+- Fixed the visual editor's asynchronous deck/card loading and metadata-save handlers by declaring the functions `async` wherever they use `await`.
+- Kept the editor restricted to the existing administrator role and metadata-only card updates; no production deployment or database migration was performed.
+- Added a static regression marker for the asynchronous card loader. Push and pull-request quality workflows are being rerun against the corrected staging head.
