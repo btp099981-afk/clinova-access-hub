@@ -1956,7 +1956,7 @@ document.addEventListener('click',function(e){
  const item=e.target.closest('[data-slug]');if(item){cvOpenInlineSearchResult(item.dataset.slug);return}
  if(e.target.closest('[data-explore]')){const q=document.getElementById('cvGlobalSearch')?.value||'';p.hidden=true;go('explore');setTimeout(()=>{const f=document.getElementById('cxSearch');if(f){f.value=q;cxLoadContent?.()}},100);return}
  if(e.target.closest('[data-close]')){p.hidden=true;return}
- if(!e.target.closest('.cv-top-search'))p.hidden=true;
+ if(!e.target.closest('.cv-top-search')&&!e.target.closest('.cv-drawer-search'))p.hidden=true;
 });
 window.cvRunDrawerSearch=function(){
  const q=document.getElementById('cvDrawerSearch')?.value||'';
