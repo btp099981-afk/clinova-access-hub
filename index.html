@@ -2745,4 +2745,41 @@ function install(){const answer=$("cardAnswer");if(!answer)return;const original
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();window.addEventListener("resize",resize,{passive:true});
 })();
 </script>
+
+<style id="clinova-reference-parity-pass-2">
+/* Pass 2: remove the legacy 244px/110px sidebar offset conflict and restore the reference topbar. */
+@media (min-width:901px){
+  #cvSidebar{width:185px!important;min-width:185px!important;max-width:185px!important}
+  #cvLayout{margin-left:185px!important;padding-left:0!important}
+  .topbar{display:flex!important;margin-left:185px!important;width:calc(100% - 185px)!important}
+  body:has(#page-home.active) .topbar{display:flex!important}
+  body:has(#page-home.active) .layout{margin-left:185px!important}
+  #cvLayout .main{padding:0 10px 22px!important}
+  #cv-home-v3{max-width:none!important;width:100%!important}
+  #cvSidebar .cvh2-nav .navitem i{
+    background-image:none!important;filter:none!important;opacity:1!important;
+    width:24px!important;height:22px!important;display:grid!important;
+    place-items:center!important;font:700 19px/1 Arial,sans-serif!important;
+    color:#d9f4ff!important;
+  }
+  #cvSidebar .cvh2-nav .a-n_home:before{content:"⌂"}
+  #cvSidebar .cvh2-nav .a-n_courses:before{content:"▤"}
+  #cvSidebar .cvh2-nav .a-n_clinical:before{content:"✚"}
+  #cvSidebar .cvh2-nav .a-n_flash:before{content:"▣"}
+  #cvSidebar .cvh2-nav .a-n_assess:before{content:"✓"}
+  #cvSidebar .cvh2-nav .a-n_games:before{content:"✧"}
+  #cvSidebar .cvh2-nav .a-n_comm:before{content:"◎"}
+  #cvSidebar .cvh2-nav .a-n_plans:before{content:"◷"}
+  #cvSidebar .cvh2-nav .a-n_res:before{content:"⌕"}
+  #cvSidebar .cvh2-nav .a-n_about:before{content:"ⓘ"}
+}
+#cv-home-v3 .v3-medical-art{background:radial-gradient(ellipse at 55% 42%,#e4faff 0,#91d8ff 28%,#277fc6 58%,#08285e 100%)!important}
+#cv-home-v3 .v3-medical-art img{
+  mix-blend-mode:normal!important;opacity:1!important;
+  filter:contrast(1.16) saturate(1.18) drop-shadow(0 16px 22px #00163d88)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #cv-home-v3 .v3-robot-model,#cv-home-v3 .v3-heart-model{animation:none!important}
+}
+</style>
 </body></html>
