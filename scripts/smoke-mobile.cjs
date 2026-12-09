@@ -4,9 +4,43 @@ const { chromium } = require('playwright');
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (r.url().includes('/rest/v1/clinova_audio_tracks')) console.log('AUDIO REST', r.status(), r.url()); });
+  page.on('requestfailed', r => { if (r.url().includes('/rest/v1/clinova_audio_tracks')) console.log('AUDIO REST FAILED', r.url(), r.failure()?.errorText); });
   try {
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
     if (!(await page.title()).includes('Clinova')) throw new Error('Stitch title is not active.');
+    // Verify persistent quick actions and the opt-in original ambient soundtrack.
+    await page.locator('#clinova-quick-dock').waitFor({ state: 'visible' });
+    const gamesShortcut = page.locator('#clinova-games-shortcut');
+    if (await gamesShortcut.getAttribute('href') !== './app.html#playlab') throw new Error('Games shortcut does not route to PlayLab.');
+    const musicButton = page.locator('#clinova-music-toggle');
+    await musicButton.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => !!document.querySelector('#clinova-music-toggle')?.title, null, { timeout: 15000 });
+    const homeMusicState = await musicButton.evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
+    if (homeMusicState.title !== 'Educational song') throw new Error('Homepage music track did not load: '+JSON.stringify(homeMusicState));
+    // Stub media playback in CI; the configured public MP3 object is checked separately in Supabase.
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
+    if (await musicButton.getAttribute('aria-pressed') !== 'false') throw new Error('Music must not autoplay.');
+    await musicButton.click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
+    await musicButton.click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'false');
+    await gamesShortcut.click();
+    await page.waitForURL('**/app.html#playlab');
+    await page.locator('#clinova-quick-dock').waitFor({ state: 'visible' });
+    await page.locator('#clinova-games-shortcut').waitFor({ state: 'visible' });
+    await page.locator('#clinova-music-toggle').waitFor({ state: 'visible' });
+    // The same database-backed track must load inside the learning application.
+    await page.waitForFunction(() => !!document.querySelector('#clinova-music-toggle')?.title, null, { timeout: 15000 });
+    const appMusicState = await page.locator('#clinova-music-toggle').evaluate(el => ({title:el.title,label:document.querySelector('#clinova-music-label')?.textContent}));
+    if (appMusicState.title !== 'Educational song') throw new Error('Learning app music track did not load: '+JSON.stringify(appMusicState));
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; });
+    // The same controls must remain usable inside the learning application.
+    await page.locator('#clinova-music-toggle').click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'true');
+    await page.locator('#clinova-music-toggle').click();
+    await page.waitForFunction(() => document.querySelector('#clinova-music-toggle')?.getAttribute('aria-pressed') === 'false');
+    await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
     await page.locator('#mobile-menu-btn').waitFor({ state: 'visible' });
     await page.locator('#sidebar').waitFor({ state: 'attached' });
     await page.locator('#mobile-menu-btn').click();
@@ -22,8 +56,20 @@ const { chromium } = require('playwright');
     await page.locator('#authModal:not(.hidden)').waitFor({ state: 'visible' });
     await page.locator('#authModal button[onclick="closeAuth()"]', { hasText: '✕' }).click();
     await page.locator('#authModal.hidden').waitFor({ state: 'attached' });
-    await page.locator('.clinova-return-bar a').click();
-    await page.waitForURL('**/index.html');
+    // A recovery callback must expose both password fields, even after the page restores an existing session.
+    await page.goto('http://127.0.0.1:8000/app.html#type=recovery', { waitUntil: 'domcontentloaded' });
+    await page.locator('#authRecoveryMode:not(.hidden)').waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('#newPassword').waitFor({ state: 'visible' });
+    await page.locator('#confirmNewPassword').waitFor({ state: 'visible' });
+    // Check the learning application itself at common mobile, tablet and desktop widths.
+    const appWidths = [320,360,390,430,600,768,900,1024,1280,1440,1920];
+    for (const width of appWidths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(35);
+      const metrics = await page.evaluate(() => ({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+      if (Math.max(metrics.document,metrics.body)-width>3) throw new Error('Learning app horizontal overflow at '+width+'px: '+JSON.stringify(metrics));
+    }
+    await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
     const widths = [320,360,375,390,430,600,700,768,820,900,1023,1024,1100,1280,1440,1920];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });

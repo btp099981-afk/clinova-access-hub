@@ -1028,7 +1028,18 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 .clinova-return-bar a{color:#7ee6d8;text-decoration:none;font-weight:800}
 .clinova-return-bar a:hover{text-decoration:underline}
 @media(max-width:520px){.clinova-return-bar{font-size:10px;gap:6px}.clinova-return-bar span{max-width:42%;text-align:end}}
-</style></head>
+</style>
+<style id="clinova-quick-controls">
+#clinova-quick-dock{position:fixed;left:18px;bottom:18px;z-index:12000;display:flex;gap:9px;align-items:center;direction:rtl;font-family:Cairo,system-ui,sans-serif}
+#clinova-quick-dock .cvq-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 15px;border:1px solid #ffffff36;border-radius:15px;background:linear-gradient(145deg,#0b2858,#061838);color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 28px #06183845;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#clinova-quick-dock .cvq-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px #06183865}
+#clinova-quick-dock .cvq-btn:focus-visible{outline:3px solid #00b8f2;outline-offset:3px}
+#clinova-quick-dock .cvq-icon{font-size:19px;line-height:1}
+#clinova-quick-dock #clinova-music-toggle[aria-pressed="true"]{background:linear-gradient(145deg,#075985,#0054d8);border-color:#55d9ff}
+@media(max-width:520px){#clinova-quick-dock{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:7px}#clinova-quick-dock .cvq-btn{min-height:44px;padding:0 12px;border-radius:13px;font-size:12px}#clinova-quick-dock .cvq-label{display:inline}}
+@media(prefers-reduced-motion:reduce){#clinova-quick-dock .cvq-btn{transition:none}}
+</style>
+</head>
 <body><div class="clinova-return-bar"><a href="./index.html">← العودة إلى واجهة Clinova الرئيسية</a><span>منطقة التعلم والحسابات والخدمات</span></div><div class="shell">
 <header class="topbar cv-ref-topbar">
 <button class="cv-menu-toggle" id="cvMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="cvToggleDrawer()"><span></span><span></span><span></span></button>
@@ -1319,11 +1330,39 @@ body:has(#page-home.active) .topbar .brandname small{color:#a9c4ee!important}
 const SUPABASE_URL="https://ovuorbmfyzunjibnnmoh.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J";
 let sb=null;
+function isClinovaPasswordRecoveryUrl(){
+ const hashParams=new URLSearchParams((location.hash||"").replace(/^#/,""));
+ const queryParams=new URLSearchParams(location.search||"");
+ return hashParams.get("type")==="recovery"||queryParams.get("type")==="recovery"||queryParams.has("code")&&queryParams.get("flow")==="recovery";
+}
 function initClinovaSupabase(){
  if(sb||!window.supabase||!SUPABASE_ANON_KEY.startsWith("sb_publishable_"))return;
- try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- sb.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){showPasswordRecovery();return}if(event==="SIGNED_IN"&&(location.hash.includes("type=recovery")||new URLSearchParams(location.search).get("type")==="recovery")){showPasswordRecovery();return}setTimeout(()=>refreshUser().catch(()=>{}),0)});
- refreshUser().catch(()=>{});
+ try{
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  sb.auth.onAuthStateChange((event)=>{
+   if(event==="PASSWORD_RECOVERY"||isClinovaPasswordRecoveryUrl()){showPasswordRecovery();return}
+   setTimeout(()=>refreshUser().catch(()=>{}),0);
+  });
+  window.addEventListener("hashchange",()=>{if(isClinovaPasswordRecoveryUrl())showPasswordRecovery();});
+  window.addEventListener("popstate",()=>{if(isClinovaPasswordRecoveryUrl())showPasswordRecovery();});
+  refreshUser().catch(()=>{});
+  // Supabase may restore an already-created recovery session as INITIAL_SESSION
+  // rather than emitting PASSWORD_RECOVERY after a reload. Detect the callback URL
+  // independently so the password form is still shown instead of the normal sign-in UI.
+  if(isClinovaPasswordRecoveryUrl()){
+   window.setTimeout(async()=>{
+    try{
+     const {data,error}=await sb.auth.getSession();
+     if(error)throw error;
+     if(data.session)showPasswordRecovery();
+     else{
+      showPasswordRecovery();
+      const m=document.getElementById("authMessage");
+      if(m)m.textContent="If the recovery link has expired, request a new password-reset email.";
+     }
+    }catch(e){showPasswordRecovery();const m=document.getElementById("authMessage");if(m)m.textContent=e.message||"Could not validate the recovery session. Request a new reset email."}
+   },250);
+  }
  }catch(e){console.error("Clinova authentication initialization failed",e)}
 }
 // Prices are loaded from the protected Clinova pricing table; no prices are invented.
@@ -1567,7 +1606,7 @@ function closeBrainGame(){document.getElementById('brainGameModal').classList.ad
 function startBrainGame(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}gameSeconds=0;gameMoves=0;gameMatched=0;gameOpenCards=[];gameLocked=false;document.getElementById('gameMoves').textContent='0';document.getElementById('gameMatched').textContent='0 / 6';document.getElementById('gameTime').textContent='0:00';document.getElementById('gameMessage').textContent='Find all six pairs. No account required.';gameDeck=[...memoryPairs,...memoryPairs].map((x,i)=>({id:i,pair:x[0],symbol:x[1],face:`${x[0]} ${x[1]}`})).sort(()=>Math.random()-.5);const grid=document.getElementById('memoryGrid');grid.innerHTML=gameDeck.map(c=>`<button class="memory-card" data-card="${c.id}" aria-label="Hidden memory card" onclick="flipMemoryCard(${c.id})">✚</button>`).join('');gameTimer=setInterval(()=>{gameSeconds++;document.getElementById('gameTime').textContent=Math.floor(gameSeconds/60)+':'+String(gameSeconds%60).padStart(2,'0')},1000)}
 function flipMemoryCard(id){if(gameLocked||gameOpenCards.includes(id))return;const card=gameDeck.find(x=>x.id===id),el=document.querySelector(`[data-card="${id}"]`);if(!card||!el||el.classList.contains('matched'))return;el.textContent=card.face;el.classList.add('revealed');gameOpenCards.push(id);if(gameOpenCards.length===2){gameMoves++;document.getElementById('gameMoves').textContent=gameMoves;const [a,b]=gameOpenCards.map(x=>gameDeck.find(c=>c.id===x));if(a.pair===b.pair){gameOpenCards.forEach(x=>{const node=document.querySelector(`[data-card="${x}"]`);node.classList.remove('revealed');node.classList.add('matched');node.disabled=true});gameMatched++;document.getElementById('gameMatched').textContent=gameMatched+' / 6';gameOpenCards=[];if(gameMatched===6){clearInterval(gameTimer);gameTimer=null;document.getElementById('gameMessage').textContent=`Completed in ${gameMoves} moves and ${gameSeconds} seconds. Excellent work!`}}else{gameLocked=true;setTimeout(()=>{gameOpenCards.forEach(x=>{const node=document.querySelector(`[data-card="${x}"]`);if(node){node.textContent='✚';node.classList.remove('revealed')}});gameOpenCards=[];gameLocked=false},750)}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeBrainGame();closeAuth()}});
-(function(){const hashAtLoad=location.hash;const queryAtLoad=location.search;const recoveryAtLoad=hashAtLoad.includes("type=recovery")||new URLSearchParams(queryAtLoad).get("type")==="recovery";const initial=location.hash.replace("#","");if(initial&&document.getElementById("page-"+initial))showPage(initial);else showPage("home");updateHeader();if(recoveryAtLoad)showPasswordRecovery();window.addEventListener("clinova-supabase-ready",()=>{initClinovaSupabase();if(currentPage==="discover"||currentPage==="courses")loadProducts();});window.addEventListener("clinova-supabase-failed",()=>{console.warn("Supabase CDNs unavailable; local Clinova navigation remains available.");if(currentPage==="courses"||currentPage==="discover")loadProducts();const audio=document.getElementById("cvAudioPublicList");if(audio)audio.innerHTML='<div class="empty">Audio service is temporarily unavailable. Check your connection and retry.</div>';});if(window.supabase)initClinovaSupabase();})();
+(function(){const hashAtLoad=location.hash;const queryAtLoad=location.search;const recoveryAtLoad=hashAtLoad.includes("type=recovery")||new URLSearchParams(queryAtLoad).get("type")==="recovery";const initial=location.hash.replace("#","");if(initial&&document.getElementById("page-"+initial))showPage(initial);else showPage("home");updateHeader();if(recoveryAtLoad)showPasswordRecovery();window.addEventListener("hashchange",()=>{const hp=new URLSearchParams((location.hash||"").replace(/^#/,""));if(hp.get("type")==="recovery"||new URLSearchParams(location.search).get("type")==="recovery")showPasswordRecovery();});window.addEventListener("popstate",()=>{const hp=new URLSearchParams((location.hash||"").replace(/^#/,""));if(hp.get("type")==="recovery"||new URLSearchParams(location.search).get("type")==="recovery")showPasswordRecovery();});window.addEventListener("clinova-supabase-ready",()=>{initClinovaSupabase();if(currentPage==="discover"||currentPage==="courses")loadProducts();});window.addEventListener("clinova-supabase-failed",()=>{console.warn("Supabase CDNs unavailable; local Clinova navigation remains available.");if(currentPage==="courses"||currentPage==="discover")loadProducts();const audio=document.getElementById("cvAudioPublicList");if(audio)audio.innerHTML='<div class="empty">Audio service is temporarily unavailable. Check your connection and retry.</div>';});if(window.supabase)initClinovaSupabase();})();
 </script><style>
 /* RTL refinements for the Arabic interface */
 html[dir="rtl"] body{direction:rtl;text-align:right}
@@ -2512,4 +2551,93 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   else routeClinovaLegacy();
   window.addEventListener("hashchange",routeClinovaLegacy);
 })();
-</script></body></html>
+</script>
+<nav id="clinova-quick-dock" aria-label="اختصارات Clinova">
+  <a class="cvq-btn" id="clinova-games-shortcut" href="./app.html#playlab" aria-label="الانتقال إلى الألعاب التعليمية">
+    <span class="cvq-icon" aria-hidden="true">🎮</span><span class="cvq-label">الألعاب</span>
+  </a>
+  <button class="cvq-btn" id="clinova-music-toggle" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى الهادئة">
+    <span class="cvq-icon" id="clinova-music-icon" aria-hidden="true">♫</span><span class="cvq-label" id="clinova-music-label">تشغيل الموسيقى</span>
+  </button>
+</nav>
+<script id="clinova-original-ambient-music">
+(function(){
+  if(window.__clinovaMusicControlInstalled)return;
+  window.__clinovaMusicControlInstalled=true;
+  var button=document.getElementById('clinova-music-toggle');
+  if(!button)return;
+  var label=document.getElementById('clinova-music-label');
+  var icon=document.getElementById('clinova-music-icon');
+  var audio=new Audio();
+  audio.preload='none';
+  audio.loop=true;
+  audio.volume=0.28;
+  var ready=false,loading=false,playing=false,trackTitle='';
+  var projectUrl='https://ovuorbmfyzunjibnnmoh.supabase.co';
+  var publicKey='sb_publishable_kJ6O_mxOaM-EYkoh96UnJQ_eDpE1i_J';
+  function setState(active){
+    playing=active;
+    button.setAttribute('aria-pressed',active?'true':'false');
+    button.setAttribute('aria-label',active?'إيقاف الموسيقى':'تشغيل الموسيقى');
+    label.textContent=active?'إيقاف الموسيقى':'تشغيل الموسيقى';
+    icon.textContent=active?'♫':'♫';
+    button.title=trackTitle||'موسيقى Clinova';
+  }
+  async function prepareTrack(){
+    if(ready||loading)return ready;
+    loading=true;
+    try{
+      // Prefer the active track configured by the administrator. Keep a verified
+      // public fallback so the player still works if the REST metadata request is blocked.
+      var track={title:'Educational song',storage_path:'tracks/2e41db79-3edd-40b2-b4da-24c72ce5b071.mp3'};
+      var endpoint=projectUrl+'/rest/v1/clinova_audio_tracks?select=title,storage_path&scope=eq.platform&is_active=eq.true&order=created_at.desc&limit=1';
+      try{
+        var response=await fetch(endpoint,{headers:{apikey:publicKey,Authorization:'Bearer '+publicKey}});
+        if(response.ok){
+          var rows=await response.json();
+          if(Array.isArray(rows)&&rows.length&&rows[0].storage_path)track=rows[0];
+        }
+      }catch(metadataError){/* use the already-published fallback track */}
+      var path=String(track.storage_path||'').split('/').map(encodeURIComponent).join('/');
+      if(!path)throw new Error('ملف الموسيقى غير محدد.');
+      audio.src=projectUrl+'/storage/v1/object/public/clinova-audio/'+path;
+      trackTitle=String(track.title||'موسيقى Clinova');
+      audio.load();
+      ready=true;
+      button.title=trackTitle;
+      return true;
+    }finally{loading=false}
+  }
+  function warm(){
+    prepareTrack().then(function(){
+      if(!playing)label.textContent='تشغيل الموسيقى';
+    }).catch(function(error){
+      if(!playing)label.textContent='الموسيقى غير متاحة';
+      button.title=error&&error.message?error.message:'تعذر تحميل الموسيقى';
+    });
+  }
+  button.addEventListener('click',function(){
+    if(playing){audio.pause();setState(false);return;}
+    if(!ready){
+      if(!loading){label.textContent='جارٍ تحميل الموسيقى';warm();}
+      else label.textContent='جارٍ تحميل الموسيقى';
+      return;
+    }
+    var playback=audio.play();
+    if(playback&&typeof playback.then==='function'){
+      playback.then(function(){setState(true);}).catch(function(){
+        setState(false);label.textContent='اضغط للتشغيل مجدداً';
+      });
+    }else setState(true);
+  });
+  audio.addEventListener('pause',function(){if(playing)setState(false);});
+  audio.addEventListener('ended',function(){setState(false);});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&playing){audio.pause();setState(false);}
+  });
+  // Load only the track metadata at startup; audio itself is never played automatically.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',warm,{once:true});
+  else warm();
+})();
+</script>
+</body></html>
