@@ -1542,6 +1542,8 @@ function cvRequestDisciplineResources(){
  if(meta&&!products.length)meta.textContent="Connecting to the published learning catalogue…";
  setTimeout(()=>document.getElementById("courseCatalog")?.scrollIntoView({behavior:"smooth",block:"start"}),220);
 }
+function cvOpenGuide(){const el=document.getElementById("cvGuideOverlay");if(!el){go("about");return}el.classList.add("open");el.setAttribute("aria-hidden","false");document.body.classList.add("cv-modal-open")}
+function cvCloseGuide(){const el=document.getElementById("cvGuideOverlay");if(!el)return;el.classList.remove("open");el.setAttribute("aria-hidden","true");document.body.classList.remove("cv-modal-open")}
 function go(page){if(!showPage(page))return;if(pageHistory[historyIndex]!==page){pageHistory=pageHistory.slice(0,historyIndex+1);pageHistory.push(page);historyIndex=pageHistory.length-1}history.pushState({page},"","#"+page)}
 function goBack(){if(historyIndex>0){historyIndex--;const page=pageHistory[historyIndex];showPage(page);history.replaceState({page},"","#"+page)}else if(currentPage!=="home"){showPage("home");pageHistory=["home"];historyIndex=0;history.replaceState({page:"home"},"","#home")}else toast("You are already at the home page.")}
 window.addEventListener("popstate",()=>{if(historyIndex>0)historyIndex--;showPage(pageHistory[historyIndex]||"home")});
