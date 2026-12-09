@@ -160,7 +160,7 @@ const { chromium } = require('playwright');
       throw new Error('Desktop reference skin failed to load: ' + JSON.stringify(referenceSkin));
     }
     await page.locator('#clinova-reference-skin button[aria-label="مقرراتي"]').click();
-    await page.waitForFunction(() => document.querySelector('.page.active')?.id !== 'page-home');
+    await page.locator('#page-courses.page.active').waitFor({ state: 'visible' });
     const routedPage = await page.evaluate(() => document.querySelector('.page.active')?.id || null);
     if (!routedPage) throw new Error('Desktop reference hotspot did not route into a real Clinova page.');
     await page.evaluate(() => go('home'));
