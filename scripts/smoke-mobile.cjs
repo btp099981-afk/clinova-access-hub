@@ -83,6 +83,32 @@ const { chromium } = require('playwright');
       throw new Error('PlayLab card heading contrast is not the expected white: ' + headingColor);
     }
 
+    // Clinical Training must expose all eight distinct, keyboard-accessible skill collections.
+    await page.locator('#cvMenuToggle').click();
+    await page.locator('#cvSidebar .navitem[data-page="training"]').click();
+    await page.locator('#page-training.page.active').waitFor({ state: 'visible' });
+    const trainingCards = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#page-training .cv-training-card')];
+      const grid = document.querySelector('#page-training .cv-training-grid');
+      return {
+        count: cards.length,
+        headings: cards.map(card => card.querySelector('h3')?.textContent.trim()),
+        labels: cards.map(card => card.getAttribute('aria-label')),
+        columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        allButtons: cards.every(card => card.tagName === 'BUTTON' && card.getAttribute('aria-label'))
+      };
+    });
+    if (trainingCards.count !== 8 || trainingCards.columns !== 2 || !trainingCards.allButtons ||
+        new Set(trainingCards.headings).size !== 8 || trainingCards.labels.some(label => !label)) {
+      throw new Error('Clinical Training hub structure or mobile layout failed: ' + JSON.stringify(trainingCards));
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const trainingDesktopColumns = await page.locator('#page-training .cv-training-grid')
+      .evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    if (trainingDesktopColumns !== 4) {
+      throw new Error('Clinical Training desktop grid should show four columns, got ' + trainingDesktopColumns);
+    }
+
     // Bloodstream Runner must initialise its canvas, respond to Start, and reset cleanly.
     await page.locator('#cvBloodGameCanvas').waitFor({ state: 'visible' });
     const bloodCanvas = await page.locator('#cvBloodGameCanvas').evaluate(el => ({
