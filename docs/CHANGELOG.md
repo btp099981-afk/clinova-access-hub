@@ -95,3 +95,7 @@
 - Fixed the visual editor's asynchronous deck/card loading and metadata-save handlers by declaring the functions `async` wherever they use `await`.
 - Kept the editor restricted to the existing administrator role and metadata-only card updates; no production deployment or database migration was performed.
 - Added a static regression marker for the asynchronous card loader. Push and pull-request quality workflows are being rerun against the corrected staging head.
+
+## 2026-12-09 — Flashcard visual editor test repair
+- GitHub Actions identified a duplicate top-level `const visualEditor` declaration in the Playwright smoke test. Renamed the second test result variable to `visualEditorNavCheck`; no application behaviour or database data was changed.
+- Static validation passed on the failing run; Playwright now proceeds past Node.js parsing and will be rerun on the corrected commit.
