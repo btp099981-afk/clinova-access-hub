@@ -31,6 +31,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check medical media Edge Function
+        run: deno check supabase/functions/clinova-medical-media/index.ts
+      - name: Type-check administrator release Edge Function
+        run: deno check supabase/functions/clinova-admin-release/index.ts
       - name: Check HTML and inline JavaScript
         run: python scripts/check_clinova.py
       - name: Install Playwright
