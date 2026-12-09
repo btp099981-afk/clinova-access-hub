@@ -2368,9 +2368,30 @@ async function cvAudioLoad(){
  if(typeof sb==='undefined'||!sb)return;
  const {data,error}=await sb.from('clinova_audio_tracks').select('*').order('created_at',{ascending:false});
  const admin=$('cvAudioAdminList'),pub=$('cvAudioPublicList');
- if(error){if(admin)admin.innerHTML='<div class="notice warn">Audio library: '+safe(error.message)+'</div>';if(pub)pub.innerHTML=active.length?active.map(t=>{const url=sb.storage.from(bucket).getPublicUrl(t.storage_path).data.publicUrl;return '<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+(t.scope==='games'?'الألعاب':'المنصة')+'</p>'+(t.scope==='games'?'<audio controls preload="none" style="width:100%" src="'+safe(url)+'"></audio>':'<button class="btn light small" type="button" data-audio-id="'+safe(t.id)+'">▶ تشغيل هذا المقطع</button>')+'</div>'}).join(''):'<div class="empty">لا توجد مقاطع منشورة حالياً.</div>';
- if(admin&&isAdmin())admin.innerHTML=rows.length?rows.map(t=>'<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+(t.scope==='games'?'الألعاب':'المنصة')+' · '+(t.is_active?'مفعّل':'متوقف')+'</p><div class="request-actions"><button class="btn light small" type="button" data-audio-active="${t.id}" data-active="${!t.is_active}">'+(t.is_active?'إيقاف':'تفعيل')+'</button><button class="btn light small" type="button" data-audio-delete="${t.id}" data-path="${safe(t.storage_path)}">حذف</button></div></div>').join(''):'<div class="empty">لا توجد مقاطع مرفوعة.</div>';
- if(platform.length&&!cvAudioAutoTried){cvAudioAutoTried=true;const optedOut=localStorage.getItem('clinovaMusicOff')==='1';cvAudioSelect(0,false);if(!optedOut)cvAudioSelect(0,true)}
+ if(error){
+  if(admin)admin.innerHTML='<div class="notice warn">Audio library: '+safe(error.message)+'</div>';
+  if(pub)pub.innerHTML='<div class="empty">Audio library is temporarily unavailable.</div>';
+  return;
+ }
+ const rows=data||[],active=rows.filter(x=>x.is_active),platform=active.filter(x=>x.scope==='platform');
+ cvAudioPlaylist=platform.map(t=>({id:t.id,title:t.title,url:sb.storage.from(bucket).getPublicUrl(t.storage_path).data.publicUrl}));
+ cvAudioPlayer();
+ if(pub){
+  pub.innerHTML=active.length?active.map(t=>{
+   const url=sb.storage.from(bucket).getPublicUrl(t.storage_path).data.publicUrl;
+   const control=t.scope==='games'?'<audio controls preload="none" style="width:100%" src="'+safe(url)+'"></audio>':'<button class="btn light small" type="button" data-audio-id="'+safe(t.id)+'">▶ تشغيل هذا المقطع</button>';
+   return '<div class="request-card"><strong>'+safe(t.title)+'</strong><p>'+(t.scope==='games'?'الألعاب':'المنصة')+'</p>'+control+'</div>';
+  }).join(''):'<div class="empty">لا توجد مقاطع منشورة حالياً.</div>';
+ }
+ if(admin&&isAdmin()){
+  admin.innerHTML=rows.length?rows.map(t=>`<div class="request-card"><strong>${safe(t.title)}</strong><p>${t.scope==='games'?'الألعاب':'المنصة'} · ${t.is_active?'مفعّل':'متوقف'}</p><div class="request-actions"><button class="btn light small" type="button" data-audio-active="${safe(t.id)}" data-active="${!t.is_active}">${t.is_active?'إيقاف':'تفعيل'}</button><button class="btn light small" type="button" data-audio-delete="${safe(t.id)}" data-path="${safe(t.storage_path)}">حذف</button></div></div>`).join(''):'<div class="empty">لا توجد مقاطع مرفوعة.</div>';
+ }
+ if(platform.length&&!cvAudioAutoTried){
+  cvAudioAutoTried=true;
+  const optedOut=localStorage.getItem('clinovaMusicOff')==='1';
+  cvAudioSelect(0,false);
+  if(!optedOut)cvAudioSelect(0,true);
+ }
 }
 function cvAudioPlayTrack(id){const i=cvAudioPlaylist.findIndex(t=>t.id===id);if(i>=0){cvAudioSelect(i,true);return}cvAudioStatus('This track is assigned to PlayLab.')}
 async function cvAudioUpload(){
