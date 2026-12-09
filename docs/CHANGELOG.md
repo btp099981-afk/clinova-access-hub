@@ -13,3 +13,9 @@
 - Kept PlayLab-scoped audio separate from the platform playlist.
 - Added mobile smoke coverage for inline search.
 - First CI run: static HTML/JavaScript validation passed; Playwright exposed an outdated smoke expectation that drawer search should navigate to Explore. The test is being updated to reflect the newly approved inline-search behaviour.
+
+## 2026-12-09 — Admin-controlled release gate
+- Added an admin-only production release panel to the staging dashboard.
+- Added `.github/workflows/publish-clinova.yml` to the default branch. It requires explicit confirmation, reruns static and Playwright checks on staging, and only then merges staging into production.
+- No GitHub token or Supabase service-role key is exposed to client-side code.
+- The production application UI remains on the current live version until the owner explicitly runs the release workflow.
