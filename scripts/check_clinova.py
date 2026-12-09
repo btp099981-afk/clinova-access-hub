@@ -99,6 +99,22 @@ for marker in (
     if marker not in source:
         fail(f"password recovery flow is missing required guard: {marker}")
 worker_source = worker_path.read_text(encoding="utf-8")
+
+# PlayZone game controls and terminal states must remain wired, not merely styled.
+for marker in (
+    "function pzClear2048Input()",
+    "window.addEventListener('keydown',pz2048KeyHandler)",
+    "function pz2048HasMoves()",
+    "pz2048Ended=true",
+    "window.removeEventListener('resize',pzRunner.resize)",
+    "g.resize=resize;window.addEventListener('resize',resize,{passive:true})",
+    "data-run=\\\"left\\\"",
+    "data-run=\\\"right\\\"",
+):
+    if marker not in source:
+        fail(f"PlayZone interaction regression: missing {marker}")
+if 'data-run="jump"' in source or 'data-run="slide"' in source:
+    fail("Bloodstream Runner exposes vertical controls that do not affect collision logic")
 for asset in ("./index.html", "./manifest.webmanifest", "./clinova-icon.svg"):
     if asset not in worker_source:
         fail(f"offline shell does not cache required asset: {asset}")
