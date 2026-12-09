@@ -735,7 +735,7 @@ html,body{min-width:320px;width:100%;max-width:100%;overflow-x:hidden}body{min-h
       var track={title:'Educational song',storage_path:'tracks/2e41db79-3edd-40b2-b4da-24c72ce5b071.mp3'};
       var endpoint=projectUrl+'/rest/v1/clinova_audio_tracks?select=title,storage_path&scope=eq.platform&is_active=eq.true&order=created_at.desc&limit=1';
       try{
-        var response=await fetch(endpoint,{headers:{apikey:publicKey}});
+        var response=await fetch(endpoint,{headers:{apikey:publicKey,Authorization:'Bearer '+publicKey}});
         if(response.ok){
           var rows=await response.json();
           if(Array.isArray(rows)&&rows.length&&rows[0].storage_path)track=rows[0];
