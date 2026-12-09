@@ -122,19 +122,23 @@ const { chromium } = require('playwright');
         new Set(assessmentCards.headings).size !== 4 || assessmentCards.labels.some(label => !label)) {
       throw new Error('Assessments hub structure or mobile layout failed: ' + JSON.stringify(assessmentCards));
     }
-    await page.setViewportSize({ width: 1280, height: 900 });
-    const assessmentDesktopColumns = await page.locator('#page-practice .cv-assessment-grid')
+    // Use a real desktop browser context; resizing an isMobile context does not
+    // reliably emulate desktop CSS media queries.
+    const desktopLayoutPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await desktopLayoutPage.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
+    await desktopLayoutPage.evaluate(() => go('practice'));
+    const assessmentDesktopColumns = await desktopLayoutPage.locator('#page-practice .cv-assessment-grid')
       .evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     if (assessmentDesktopColumns !== 4) {
       throw new Error('Assessments desktop grid should show four columns, got ' + assessmentDesktopColumns);
     }
-
-    await page.setViewportSize({ width: 1280, height: 900 });
-    const trainingDesktopColumns = await page.locator('#page-training .cv-training-grid')
+    await desktopLayoutPage.evaluate(() => go('training'));
+    const trainingDesktopColumns = await desktopLayoutPage.locator('#page-training .cv-training-grid')
       .evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     if (trainingDesktopColumns !== 4) {
       throw new Error('Clinical Training desktop grid should show four columns, got ' + trainingDesktopColumns);
     }
+    await desktopLayoutPage.close();
 
     // Return to PlayLab before asserting its standalone Bloodstream Runner canvas.
     await page.setViewportSize({ width: 390, height: 844 });
