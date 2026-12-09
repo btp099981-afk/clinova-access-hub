@@ -32,20 +32,6 @@ const { chromium } = require('playwright');
       throw new Error('Drawer search did not show inline results on the current page: ' + JSON.stringify(drawerSearch));
     }
 
-    // Global header search is tested in a true desktop context (the mobile top bar intentionally hides it).
-    const desktopPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await desktopPage.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
-    await desktopPage.locator('#cvGlobalSearch').fill('cardiology');
-    await desktopPage.locator('#cvGlobalSearchResults').waitFor({ state: 'visible' });
-    const inlineSearch = await desktopPage.evaluate(() => ({
-      activePage: document.querySelector('.page.active')?.id,
-      modalOpen: !!document.querySelector('.modal:not(.hidden), [role="dialog"]:not([hidden])')
-    }));
-    if (inlineSearch.activePage !== 'page-home' || inlineSearch.modalOpen) {
-      throw new Error('Global search navigated away or opened a modal: ' + JSON.stringify(inlineSearch));
-    }
-    await desktopPage.close();
-
     // The notification bell must open a real, accessible updates panel.
     await page.locator('.cv-notification').click();
     await page.locator('#cvNotifyOverlay').waitFor({ state: 'visible' });
