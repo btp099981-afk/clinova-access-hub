@@ -45,3 +45,18 @@ Do not merge or deploy based solely on the passing CI. The visual score (SSIM 0.
 - Improved the hero anatomy image contrast and opacity.
 - Repositioned the home content bands and removed the duplicate legacy footer from the desktop home view.
 - Re-ran desktop and mobile browser checks after each pass; latest workflow passed.
+
+
+## Visual diagnostics added after pass 4
+- Added automated 50% alpha overlay and amplified absolute-difference heatmap to every CI artifact.
+- Added regional SSIM/MAE measurements for sidebar, topbar, hero, tools/news, interactive content, and footer.
+- Added browser diagnostics proving the retired `#cv-reference-home` generation is hidden while `#cv-home-v3` is active.
+- Latest diagnostic workflow: https://github.com/btp099981-afk/clinova-access-hub/actions/runs/48339941544
+- Latest run result: SUCCESS; HTML/JS, Playwright interaction tests, responsive captures, screenshot capture and comparison completed.
+- Evidence artifact: https://github.com/btp099981-afk/clinova-access-hub/actions/runs/48339941544/artifacts/16303346158
+- Overall metrics remain SSIM **0.406744**, MAE **61.924/255**, mean absolute similarity **75.72%**.
+- Regional SSIM: sidebar **0.550902**, topbar **0.305356**, hero **0.395188**, tools/news **0.457535**, interactive content **0.356615**, footer **0.475981**.
+- The diagnostics show that topbar and interactive content are currently the weakest regions. The overall score did not improve from the previous pass; no 95–100% claim is justified.
+
+## Release decision
+Do not merge or deploy yet. The next pass must address the measured regional differences and exact reference assets. A generative image model is not a substitute for matching the original assets and geometry; connecting an external AI account is not currently required.
