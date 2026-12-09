@@ -96,6 +96,16 @@ const { chromium } = require('playwright');
       throw new Error('Flashcards active-recall guide failed: ' + JSON.stringify(flashIntro));
     }
 
+    // Flashcard reader must contain an optional visual slot and keep long answers inside the card.
+    const flashReader = await page.evaluate(() => ({
+      visual: !!document.querySelector('#page-flashcards #cardVisual img#cardVisualImage'),
+      answer: !!document.querySelector('#page-flashcards #cardAnswer'),
+      readerOverflow: getComputedStyle(document.querySelector('#page-flashcards .face.back')).overflowY
+    }));
+    if (!flashReader.visual || !flashReader.answer || flashReader.readerOverflow !== 'auto') {
+      throw new Error('Flashcard visual/readability layout failed: ' + JSON.stringify(flashReader));
+    }
+
     // Clinical Training must expose all eight distinct, keyboard-accessible skill collections.
     await page.locator('#cvMenuToggle').click();
     await page.locator('#cvSidebar .navitem[data-page="training"]').click();
