@@ -1839,6 +1839,18 @@ html[dir="rtl"] .payment-guide-image{direction:ltr}
 /* Clinova bilingual interface: one reviewed dictionary for both directions. */
 (function(){
 const translations={
+"Your Medical Learning Hub":"منصتك الطبية التعليمية المتكاملة",
+"Search for topics, games, or drugs...":"ابحث عن موضوع أو أداة أو دواء...",
+"My Courses":"مقرراتي",
+"Clinical Training":"التدريب السريري",
+"Games & PlayLab":"الألعاب والمختبر التفاعلي",
+"Community":"المجتمع الطبي",
+"Study Plans":"خطط الدراسة",
+"Resources":"الموارد الطبية",
+"About Clinova":"حول Clinova",
+"Student":"طالب",
+"Install app":"تثبيت التطبيق",
+
 "← Back":"← رجوع","Guest":"زائر","Sign in":"تسجيل الدخول","Home":"الرئيسية","Courses":"المقررات","Clinical training":"التدريب السريري","Flashcards":"البطاقات التعليمية","Assessments":"التقييمات","Teach on Clinova":"التدريس في Clinova","LEARNING":"التعلّم","WORKSPACE":"مساحة العمل",
 "Learn deeply. Think clinically. Grow confidently.":"تعلّم بعمق. فكّر سريرياً. وتطوّر بثقة.",
 "A smarter space for medical knowledge, clinical skills and focused revision — built to help you move from understanding to confident application.":"مساحة أذكى للمعرفة الطبية والمهارات السريرية والمراجعة المركّزة؛ تساعدك على الانتقال من الفهم إلى التطبيق بثقة.",
@@ -3223,6 +3235,44 @@ body:has(#page-home.active) #cv-reference-home{display:none!important}
 }
 @media (max-width:1599px) {
  #cv-home-v3 .v3-footer-brand,#cv-home-v3 .v3-footer-stat,#cv-home-v3 .v3-footer-social {display:none}
+}
+</style>
+
+<style id="clinova-reference-arabic-direction-pass">
+@media (min-width:1600px) {
+ body:has(#page-home.active) .topbar.cv-ref-topbar {direction:ltr!important;justify-content:space-between!important}
+ body:has(#page-home.active) .topbar.cv-ref-topbar .cv-top-search {
+   position:absolute!important;left:calc(50% - 345px)!important;right:auto!important;
+   width:690px!important;max-width:690px!important;
+ }
+ body:has(#page-home.active) .topbar.cv-ref-topbar .top-actions {
+   position:absolute!important;right:26px!important;left:auto!important;top:0!important;
+   height:84px!important;display:flex!important;align-items:center!important;
+   direction:ltr!important;gap:10px!important;
+ }
+ body:has(#page-home.active) .topbar.cv-ref-topbar .top-actions .cv-lang-btn {order:1!important}
+ body:has(#page-home.active) .topbar.cv-ref-topbar .top-actions .cv-notification {order:2!important}
+ body:has(#page-home.active) .topbar.cv-ref-topbar .top-actions .cv-theme-toggle {order:3!important}
+ body:has(#page-home.active) .topbar.cv-ref-topbar .top-actions .cv-profile-wrap {order:4!important}
+ body:has(#page-home.active) .topbar.cv-ref-topbar .top-actions .cv-account-btn {order:5!important}
+ body:has(#page-home.active) #cvSidebar {direction:ltr!important}
+ body:has(#page-home.active) #cvSidebar .cvh2-nav .navitem {direction:rtl!important;text-align:right!important}
+ body:has(#page-home.active) #cvSidebar .cv-drawer-head .brandmark {
+   width:90px!important;height:70px!important;border-radius:0!important;
+   background:url('file_00000000378481f4aa42572e57b3cb21.png') no-repeat -14px -18px/1672px 941px!important;
+   box-shadow:none!important;font-size:0!important;
+ }
+ body:has(#page-home.active) #cvSidebar .cv-drawer-head .brandmark svg {display:none!important}
+ body:has(#page-home.active) #cv-home-v3 {direction:ltr!important}
+ body:has(#page-home.active) #cv-home-v3 .v3-hero-copy,
+ body:has(#page-home.active) #cv-home-v3 .v3-ai,
+ body:has(#page-home.active) #cv-home-v3 .v3-panel {direction:rtl!important}
+ body:has(#page-home.active) #cv-home-v3 .v3-footer {
+   direction:ltr!important;margin-top:27px!important;
+ }
+ body:has(#page-home.active) #cv-home-v3 .v3-footer-brand {direction:ltr!important;text-align:left!important}
+ body:has(#page-home.active) #cv-home-v3 .v3-footer-stat {direction:rtl!important}
+ body:has(#page-home.active) #cv-home-v3 .v3-footer-social {direction:ltr!important}
 }
 </style>
 </body></html>
