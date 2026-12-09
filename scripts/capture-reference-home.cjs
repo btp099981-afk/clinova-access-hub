@@ -3,8 +3,8 @@ const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const viewports = [
-    { name: 'desktop-reference', width: 1672, height: 941, expected: 'reference' },
-    { name: 'desktop-standard', width: 1366, height: 768, expected: 'reference' },
+    { name: 'desktop-reference', width: 1672, height: 941, expected: 'v3' },
+    { name: 'desktop-standard', width: 1366, height: 768, expected: 'v3' },
     { name: 'tablet', width: 768, height: 1024, expected: 'v3' },
     { name: 'mobile', width: 390, height: 844, expected: 'v3' },
     { name: 'mobile-compact', width: 360, height: 800, expected: 'v3' }
