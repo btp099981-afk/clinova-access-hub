@@ -83,6 +83,19 @@ const { chromium } = require('playwright');
       throw new Error('PlayLab card heading contrast is not the expected white: ' + headingColor);
     }
 
+    // Flashcards active-recall guide: ensure all three learning steps render responsively.
+    await page.evaluate(() => go('flashcards'));
+    const flashIntro = await page.locator('#page-flashcards .cv-flash-intro').evaluate(el => ({
+      title: el.querySelector('#cvFlashIntroTitle')?.textContent.trim(),
+      steps: [...el.querySelectorAll('.cv-flash-steps > div')].map(x => x.querySelector('b')?.textContent.trim()),
+      columns: getComputedStyle(el.querySelector('.cv-flash-steps')).gridTemplateColumns.split(' ').length
+    }));
+    if (!flashIntro.title || flashIntro.steps.length !== 3 ||
+        flashIntro.steps.join('|') !== 'Think first|Reveal & learn|Rate recall' ||
+        flashIntro.columns !== 3) {
+      throw new Error('Flashcards active-recall guide failed: ' + JSON.stringify(flashIntro));
+    }
+
     // Clinical Training must expose all eight distinct, keyboard-accessible skill collections.
     await page.locator('#cvMenuToggle').click();
     await page.locator('#cvSidebar .navitem[data-page="training"]').click();
