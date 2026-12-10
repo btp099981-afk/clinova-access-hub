@@ -63,6 +63,8 @@ jobs:
         run: |
           deno check supabase/functions/clinova-medical-media/index.ts
           deno check supabase/functions/clinova-admin-release/index.ts
+          deno check supabase/functions/clinova-health-news/index.ts
+          test -f supabase/migrations/20261210190000_clinova_public_content_metrics.sql
 
       - name: Validate staging source
         working-directory: ../clinova-staging
