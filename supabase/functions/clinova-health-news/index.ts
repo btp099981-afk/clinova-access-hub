@@ -1,4 +1,4 @@
-type Feed = { source: string; host: string; url: string };
+type Feed = { source: string; source_domain: string; hosts: string[]; url: string };
 type Article = { title: string; summary: string; url: string; source: string; source_domain: string; published_at: string };
 
 const allowedOrigin = "https://btp099981-afk.github.io";
@@ -12,9 +12,9 @@ function corsHeadersFor(origin: string | null) {
   };
 }
 const FEEDS: Feed[] = [
-  { source: "National Institutes of Health (NIH)", host: "nih.gov", url: "https://www.nih.gov/news-events/news-releases/feed.xml" },
-  { source: "Centers for Disease Control and Prevention (CDC)", host: "cdc.gov", url: "https://www.cdc.gov/media/rss.xml" },
-  { source: "U.S. Food and Drug Administration (FDA)", host: "fda.gov", url: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml" },
+  { source: "National Institutes of Health (NIH)", source_domain: "nih.gov", hosts: ["nih.gov"], url: "https://www.nih.gov/news-releases/feed.xml" },
+  { source: "Centers for Disease Control and Prevention (CDC)", source_domain: "cdc.gov", hosts: ["cdc.gov", "tools.cdc.gov"], url: "https://tools.cdc.gov/api/v2/resources/media/132608.rss" },
+  { source: "U.S. Food and Drug Administration (FDA)", source_domain: "fda.gov", hosts: ["fda.gov"], url: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml" },
 ];
 
 function decodeEntities(value: string): string {
@@ -39,11 +39,12 @@ function parseFeed(xml: string, feed: Feed): Article[] {
     let url = "";
     try {
       const parsed = new URL(rawLink, feed.url);
-      if (parsed.protocol === "https:" && (parsed.hostname === feed.host || parsed.hostname.endsWith("." + feed.host))) url = parsed.href;
+      const hostAllowed = feed.hosts.some((host) => parsed.hostname === host || parsed.hostname.endsWith("." + host));
+      if (parsed.protocol === "https:" && hostAllowed) url = parsed.href;
     } catch { /* Ignore malformed feed links. */ }
     const publishedAt = dateText ? new Date(dateText) : null;
     if (!title || !url || !publishedAt || Number.isNaN(publishedAt.getTime())) return null;
-    return { title: title.slice(0, 240), summary: description.slice(0, 420), url, source: feed.source, source_domain: feed.host, published_at: publishedAt.toISOString() };
+    return { title: title.slice(0, 240), summary: description.slice(0, 420), url, source: feed.source, source_domain: feed.source_domain, published_at: publishedAt.toISOString() };
   }).filter((item): item is Article => item !== null);
 }
 function json(body: unknown, status = 200, origin: string | null = null) {
