@@ -1,0 +1,692 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova — Your Medical Learning Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8e45799b28d2bf1d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0054D8',
+        'on-primary': '#FFFFFF',
+        'primary-bright': '#0A66FF',
+        'primary-container': '#DBE1FF',
+        'on-primary-container': '#00184A',
+        'secondary': '#00B8F2',
+        'on-secondary': '#001E2B',
+        'secondary-container': '#C2E8FF',
+        'on-secondary-container': '#001E2B',
+        'navy-deep': '#061838',
+        'navy-surface': '#09224D',
+        'navy-elevated': '#0D2E66',
+        'on-navy': '#FFFFFF',
+        'on-navy-muted': '#B6C6F2',
+        'canvas': '#EAF2FC',
+        'surface': '#F4F8FF',
+        'surface-card': '#FFFFFF',
+        'surface-tile': '#E6F0FD',
+        'on-surface': '#071A3D',
+        'on-surface-muted': '#36466B',
+        'outline': '#B6C6F2',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Outer Shell: LTR layout order so Sidebar is docked on the LEFT as in reference, while Arabic cards use dir="rtl" -->
+  <div dir="ltr" class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar (visible below lg) -->
+    <header class="lg:hidden flex items-center justify-between px-lg py-md bg-navy-deep text-on-navy border-b border-secondary/20">
+      <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="p-sm rounded-md bg-navy-surface text-on-navy">
+        <span class="material-symbols-outlined text-headline-md">menu</span>
+      </button>
+      <div class="flex items-center gap-sm">
+        <svg class="w-7 h-7 text-secondary" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 6v26M12 14c3-3 13-3 16 0M14 21c2.5-2 9.5-2 12 0M6 12c5 0 10 2 14 6 4-4 9-6 14-6v17c-5 0-10 2-14 5-4-3-9-5-14-5V12z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-display text-title-md font-extrabold tracking-tight text-on-navy">Clinova</span>
+      </div>
+      <button type="button" aria-label="حسابي" class="w-8 h-8 rounded-full bg-primary text-on-primary font-display text-body-sm font-bold flex items-center justify-center">B</button>
+    </header>
+
+    <!-- Main Body Row: Left Sidebar + Right Workspace -->
+    <div class="flex-1 flex relative">
+
+      <!-- Left Docked Navigation Sidebar -->
+      <aside id="sidebar" class="hidden lg:flex flex-col justify-between w-48 shrink-0 bg-gradient-to-b from-navy-deep via-navy-surface to-navy-deep text-on-navy p-md border-r border-secondary/20 relative overflow-hidden">
+        <!-- Subtle bottom glowing mesh wave -->
+        <svg class="pointer-events-none absolute bottom-0 left-0 w-full opacity-30 text-secondary" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+          <path d="M0 90 Q 50 40, 100 75 T 200 50" stroke="currentColor" stroke-width="1.5"></path>
+          <path d="M0 105 Q 60 65, 120 90 T 200 70" stroke="currentColor" stroke-width="1"></path>
+          <circle cx="50" cy="65" r="2.5" fill="currentColor"></circle>
+          <circle cx="120" cy="82" r="2.5" fill="currentColor"></circle>
+          <circle cx="165" cy="58" r="2" fill="currentColor"></circle>
+        </svg>
+
+        <div class="relative z-10 flex flex-col gap-lg">
+          <!-- Brand Emblem -->
+          <div class="flex flex-col items-center text-center pt-sm pb-xs">
+            <div class="w-12 h-10 flex items-center justify-center mb-xs">
+              <svg class="w-11 h-9 text-secondary drop-shadow" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+                <path d="M24 5v28M16 12c3-3 13-3 16 0M18 19c2.5-2 9.5-2 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                <path d="M6 12c6 0 13 2.5 18 7 5-4.5 12-7 18-7v18c-6 0-13 2.5-18 6-5-3.5-12-6-18-6V12z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <span class="font-display text-headline-md font-extrabold text-on-navy leading-tight">Clinova</span>
+            <span class="font-display text-body-sm text-on-navy-muted">by Bilzavo</span>
+          </div>
+
+          <!-- Navigation Links (RTL inside each item) -->
+          <nav dir="rtl" aria-label="القائمة الرئيسية" class="flex flex-col gap-xs">
+            <a href="#home" class="flex items-center gap-md px-md py-sm rounded-md bg-primary bg-gradient-to-l from-primary to-primary-bright text-on-primary shadow-lg shadow-primary/40">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">الرئيسية</span>
+            </a>
+            <a href="#courses" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">menu_book</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">الدروس</span>
+            </a>
+            <a href="#flashcards" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">style</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">البطاقات التفاعلية</span>
+            </a>
+            <a href="#clinical" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">stethoscope</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">التدريب السريري</span>
+            </a>
+            <a href="#exams" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">verified</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">الاختبارات</span>
+            </a>
+            <a href="#tools" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">medical_services</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">الأدوات الطبية</span>
+            </a>
+            <a href="#news" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">newspaper</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">الأخبار الصحية</span>
+            </a>
+            <a href="#store" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">المتجر</span>
+            </a>
+            <a href="#community" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">groups</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">المجتمع</span>
+            </a>
+            <a href="#about" class="flex items-center gap-md px-md py-sm rounded-md text-on-navy-muted hover:text-on-navy hover:bg-navy-elevated/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">info</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">حول المنصة</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Bottom Sidebar Slogan Card -->
+        <div dir="rtl" class="relative z-10 mt-xl rounded-md bg-navy-elevated/60 border border-secondary/35 p-md text-center">
+          <div class="flex items-center justify-center gap-xs text-secondary mb-xs">
+            <span class="material-symbols-outlined text-title-md">favorite</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-navy">معاً نبني</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted leading-snug">مستقبل التعليم الطبي</p>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Area -->
+      <main class="flex-1 flex flex-col min-w-0 relative overflow-hidden">
+
+        <!-- Hero Atmospheric Section (includes floating Top Header + Hero Center + AI Assistant Card) -->
+        <section class="relative px-lg pt-md pb-xl overflow-hidden">
+          <!-- Atmospheric Hero Background Image -->
+          <div class="absolute inset-0 pointer-events-none">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD586jZKD18YZloDLVgJdnYD6s7V5J_eNzs_PDhAUd_Vd-n47qTbB5oLwifMUMp72lLaEtcGVOrPS_gV1qY69dp6HABlgKBYjeYStTJ9l7O14hTfhjNzX97Wu7WRbCHcpmmacDv530rsT20q4gKrzlCAYMQLxQubjAE8XpWrkqzXCs7Psn7ytn5PN35s330dufo1uFVK6yUBeOIKU8-rEUq92frLBoi8OMz_0s-GoJLk_OWTBUcSBcBeMs" alt class="w-full h-full object-cover object-left opacity-90" data-stitch-original-src="1804b42caafdc5e4===../../images/hero_anatomy_bg.jpg">
+            <!-- Smooth icy-blue atmospheric wash so center typography has crisp contrast -->
+            <div class="absolute inset-0 bg-gradient-to-r from-canvas/10 via-canvas/75 to-canvas/90"></div>
+            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-canvas to-transparent"></div>
+          </div>
+
+          <!-- Top Header Controls -->
+          <div class="relative z-20 flex flex-wrap items-center justify-between gap-md mb-lg">
+            <!-- Spacer on left to center search bar on desktop -->
+            <div class="hidden xl:block w-52"></div>
+
+            <!-- Global Search Bar -->
+            <label dir="rtl" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center flex-1 max-w-md mx-auto">
+              <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">بحث</span>
+              <input type="search" placeholder="ابحث عن درس، أداة أو أي محتوى..." class="w-full rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card pr-xl pl-2xl py-sm text-body-md text-on-surface placeholder:text-on-surface-muted shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-lg text-on-surface-muted text-title-md">search</span>
+            </label>
+
+            <!-- Right User & Language Controls -->
+            <div dir="rtl" class="flex items-center gap-sm">
+              <!-- Account Pill -->
+              <button type="button" class="flex items-center gap-sm px-md py-xs rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card shadow-sm hover:bg-surface-card transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted">expand_more</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">حسابي</span>
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-display text-body-sm font-bold flex items-center justify-center">B</span>
+              </button>
+
+              <!-- Notification Bell -->
+              <button type="button" aria-label="الإشعارات" class="relative w-10 h-10 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card shadow-sm flex items-center justify-center text-on-surface hover:bg-surface-card transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">notifications</span>
+                <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-danger text-on-danger font-mono text-label-sm flex items-center justify-center tabular-nums">3</span>
+              </button>
+
+              <!-- Language Selector -->
+              <button type="button" class="flex items-center gap-xs px-md py-sm rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card shadow-sm hover:bg-surface-card transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted">expand_more</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">العربية</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted">language</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Main Row: Left Visual Space + Center Brand/CTAs + Right AI Assistant Card -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-lg">
+
+            <!-- Left Visual Breathing Space (shows anatomy & DNA background) -->
+            <div class="hidden lg:block lg:col-span-3 h-56"></div>
+
+            <!-- Center Hero Brand & CTAs -->
+            <div class="lg:col-span-5 flex flex-col items-center text-center gap-sm py-sm">
+              <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl font-extrabold tracking-tight leading-none">
+                <span class="text-navy-deep">Clin</span><span class="text-primary-bright">ova</span>
+              </h1>
+              <p class="font-display text-headline-md font-bold text-navy-deep -mt-xs">Your Medical Learning Hub</p>
+              <p dir="rtl" data-design-text-token="title-md" class="font-headline text-title-md font-bold text-navy-deep">
+                تعلم أعمق .. تدرب بذكاء .. وحقق مستقبلك
+              </p>
+
+              <!-- 3 Feature Check Badges -->
+              <div dir="rtl" class="flex flex-wrap items-center justify-center gap-md mt-xs">
+                <span class="inline-flex items-center gap-xs text-label-sm font-label text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span data-design-text-token="label-sm">جميع التخصصات الصحية</span>
+                </span>
+                <span class="inline-flex items-center gap-xs text-label-sm font-label text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span data-design-text-token="label-sm">محتوى تفاعلي متطور</span>
+                </span>
+                <span class="inline-flex items-center gap-xs text-label-sm font-label text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span data-design-text-token="label-sm">معايير عالمية</span>
+                </span>
+              </div>
+
+              <!-- Hero CTA Buttons -->
+              <div dir="rtl" class="flex flex-wrap items-center justify-center gap-md mt-sm">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-primary bg-gradient-to-l from-primary to-primary-bright text-on-primary shadow-lg shadow-primary/35 hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">ابدأ رحلتك الآن</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-surface-card/90 border border-surface-card text-on-surface shadow-sm hover:bg-surface-card transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-navy-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">شاهد العرض التوضيحي</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Hero Card: Clinova AI Assistant -->
+            <article dir="rtl" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-4 rounded-lg bg-gradient-to-br from-navy-surface via-navy-deep to-navy-surface border border-secondary/35 p-md shadow-xl text-on-navy relative overflow-hidden">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between mb-sm relative z-10">
+                <div class="flex items-center gap-sm">
+                  <div class="w-8 h-8 rounded-full bg-secondary/20 border border-secondary/50 flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined text-title-md">smart_toy</span>
+                  </div>
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-navy leading-tight">مساعد Clinova الذكي</h2>
+                    <span class="inline-flex items-center gap-xs text-body-sm text-secondary">
+                      <span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+                      <span data-design-text-token="body-sm">متصل</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Body: Robot Doctor (Right in RTL) and Speech Bubble + Quick Prompts (Left in RTL) -->
+              <div class="grid grid-cols-12 items-end gap-sm relative z-10">
+                <!-- 3D Robot Doctor Image -->
+                <div class="col-span-5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0SxBOa__hv4qdAXuBQSAPHJXcdHPn4MCtza56W-5PLUGRg0Nn1ZAfe6zulGwx6evl-xCFeIj2VzdKjFoZMRhji0CDzKgkKQdBSH-YAktm8XN-E8yqCMW5gXf6yU9XVIxBfnol_te-5ZbiC6_pM-k5cOjN9RjIGonzT6uYlDtS8x0qp_j2WvVH8oDP3IHXfAe1EBJEMBzxWy0Pcmb8xqJ_67UaxEwkiuvShzfYPSJ-Xm6P1ky9CwNoFQ" alt="مساعد Clinova الذكي" class="w-full h-44 object-cover object-top rounded-md border border-secondary/25 shadow-lg" data-stitch-original-src="dc489e9b43eac9fc===../../images/ai_robot_doctor.jpg">
+                </div>
+
+                <div class="col-span-7 flex flex-col gap-xs">
+                  <!-- Speech Bubble -->
+                  <div class="rounded-md bg-surface-card/95 text-on-surface p-sm shadow-sm">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm leading-snug">
+                      مرحباً بك في Clinova! أنا مساعدك الذكي، سأساعدك في استكشاف المنصة والتعرف على كل ما فيها.
+                    </p>
+                  </div>
+                  <!-- Quick Prompt Chips -->
+                  <button type="button" class="flex items-center gap-xs px-sm py-xs rounded-md bg-surface-card/90 text-on-surface hover:bg-surface-card text-right transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">كيف أبدأ؟</span>
+                  </button>
+                  <button type="button" class="flex items-center gap-xs px-sm py-xs rounded-md bg-surface-card/90 text-on-surface hover:bg-surface-card text-right transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-primary text-body-md">deployed_code</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">ما هي المنتجات؟</span>
+                  </button>
+                  <button type="button" class="flex items-center gap-xs px-sm py-xs rounded-md bg-surface-card/90 text-on-surface hover:bg-surface-card text-right transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-primary text-body-md">build</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">أعرض الأدوات الطبية</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Main Bento Dashboard Grid -->
+        <section class="px-lg pb-lg grid grid-cols-1 lg:grid-cols-12 gap-md flex-1">
+
+          <!-- LEFT COLUMN (3 cols): Mobile App Banner + Interactive Experience Banner -->
+          <div class="lg:col-span-3 flex flex-col gap-md">
+
+            <!-- Google Play Mobile App Card -->
+            <article dir="rtl" class="rounded-lg bg-gradient-to-br from-navy-deep via-navy-surface to-primary/80 border border-secondary/35 p-md shadow-lg text-on-navy grid grid-cols-12 items-center gap-sm overflow-hidden">
+              <div class="col-span-7 flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <!-- Google Play Triangle SVG -->
+                  <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#00E676" d="M3 2.5v19l10.5-9.5L3 2.5z"></path>
+                    <path fill="#00B0FF" d="M13.5 12L3 21.5l14-8-3.5-1.5z"></path>
+                    <path fill="#FFC400" d="M17 13.5l4-2.3c.7-.4.7-1.4 0-1.8l-4-2.3-3.5 3.4 3.5 3z"></path>
+                    <path fill="#FF3D00" d="M3 2.5L13.5 12 17 8.6 3 2.5z"></path>
+                  </svg>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-navy">حمّل تطبيق Clinova</span>
+                </div>
+                <span class="font-display text-headline-md font-extrabold text-on-navy leading-none" dir="ltr">Google Play</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted">تجربة تعليمية أفضل في جيبك</p>
+                <button type="button" class="mt-xs self-start inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary bg-gradient-to-l from-primary to-primary-bright text-on-primary shadow-md shadow-primary/30">
+                  <span class="material-symbols-outlined text-body-md">download</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">تحميل الآن</span>
+                </button>
+              </div>
+              <div class="col-span-5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoFO5dbuWleufT0xGYJkJDU-yoUkJwVVqedarOyrb5mJIOrIycFDdUWFHcm6RJgYO8mKtl6FUlPFnsiaumfzRJ53LJqNfcxVWb3OdIkuqKsBZ_VmCyijQHUPWoA3CQegjoPNMbbx0HDxkDmex24ej0ePnY_FJ6cvrcCDvtGHmjBAYMOa44OTb7egl4uTK72L7y8MzFfmUxQGxYONs_fOv4nXFMcxwOOMWZQh164Av7GKjKNaB3yNgCTblI_Q" alt="تطبيق Clinova" class="w-full h-36 object-cover rounded-md border border-secondary/30 shadow-md" data-stitch-original-src="d62dbb3fd6752551===../../images/mobile_app_mockup.jpg">
+              </div>
+            </article>
+
+            <!-- Interactive Experience Card -->
+            <article dir="rtl" class="flex-1 rounded-lg bg-gradient-to-br from-navy-deep via-navy-deep to-navy-surface border border-secondary/35 p-md shadow-lg text-on-navy grid grid-cols-12 items-center gap-sm overflow-hidden">
+              <div class="col-span-7 flex flex-col gap-xs">
+                <div class="flex items-center gap-xs text-on-navy">
+                  <span class="material-symbols-outlined text-title-md text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md font-bold leading-snug">تجربة تعليمية تفاعلية</h2>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy leading-relaxed">
+                  مع بطاقات تعليمية، ألعاب، وفيديوهات علمية قادمة قريباً!
+                </p>
+                <button type="button" class="mt-xs self-start inline-flex items-center gap-xs px-lg py-xs rounded-full bg-primary bg-gradient-to-l from-primary to-primary-bright text-on-primary shadow-md shadow-primary/30">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">اكتشف المزيد</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_back</span>
+                </button>
+              </div>
+              <div class="col-span-5 relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9NqfHe46RWcZGh1kWL9BcnpxQFUXcek2ntmxyrqxoB1o6gXmh8jEMGZxXrSHSAW_Q5CRtaCD5gwvVbNsKfQ6E13q5UbbAgqU3OAzD0HDGzSGkb0q1aZejDI934j7eTnJg-XE_GVUBXf7Du4lb5KcAx6ppkhL0fi_Se-ZiWUSao-NGh5FPQZWZbwpxX-9zWvh-_Y19HqbFnzx7XqTT9TgdenAu_629mJRV6zqFTLyjtVJiTZXUR9c5wrZC4M678-2wrpWX" alt="تشريح تفاعلي ثلاثي الأبعاد" class="w-full h-36 object-cover rounded-md border border-secondary/30" data-stitch-original-src="3508db8ba7dd1ceb===../../images/interactive_heart_anatomy.jpg">
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-10 h-10 rounded-full bg-primary/90 text-on-primary flex items-center justify-center shadow-lg border border-secondary/60">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- CENTER COLUMN (6 cols): Micro Medical Tools + Free Platform Content -->
+          <div class="lg:col-span-6 flex flex-col gap-md">
+
+            <!-- Micro Medical Tools (Frosted Light Card) -->
+            <article dir="rtl" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-card/75 backdrop-blur-md border border-surface-card p-md shadow-md">
+              <header class="flex items-center justify-between mb-md">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-navy-deep" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">أدوات طبية مصغرة</h2>
+                </div>
+              </header>
+
+              <!-- 5 Tool Tiles Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-sm items-stretch">
+                <a href="#lab-analysis" class="rounded-md bg-surface-tile/90 border border-surface-card p-sm flex flex-col items-center justify-center text-center gap-xs hover:bg-surface-card transition-colors duration-state-change">
+                  <div class="w-11 h-11 rounded-md bg-primary-container flex items-center justify-center text-primary shadow-sm">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">science</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-tight">تحليل النتائج وتفسيرها</span>
+                </a>
+
+                <a href="#dosage-calc" class="rounded-md bg-surface-tile/90 border border-surface-card p-sm flex flex-col items-center justify-center text-center gap-xs hover:bg-surface-card transition-colors duration-state-change">
+                  <div class="w-11 h-11 rounded-md bg-danger/10 flex items-center justify-center text-danger shadow-sm">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-tight">حاسبة الجرعات الآمنة</span>
+                </a>
+
+                <a href="#ecg-viewer" class="rounded-md bg-surface-tile/90 border border-surface-card p-sm flex flex-col items-center justify-center text-center gap-xs hover:bg-surface-card transition-colors duration-state-change">
+                  <div class="w-11 h-11 rounded-md bg-secondary-container flex items-center justify-center text-primary shadow-sm">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">monitor_heart</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-tight">مخطط ECG تفاعلي</span>
+                </a>
+
+                <a href="#bmi-calc" class="rounded-md bg-surface-tile/90 border border-surface-card p-sm flex flex-col items-center justify-center text-center gap-xs hover:bg-surface-card transition-colors duration-state-change">
+                  <div class="w-11 h-11 rounded-md bg-primary-container flex items-center justify-center text-primary shadow-sm">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">calculate</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-tight">حاسبة BMI ومؤشرات الصحة</span>
+                </a>
+
+                <a href="#drug-search" class="col-span-2 sm:col-span-1 rounded-md bg-surface-tile/90 border border-surface-card p-sm flex flex-col items-center justify-center text-center gap-xs hover:bg-surface-card transition-colors duration-state-change">
+                  <div class="w-11 h-11 rounded-md bg-secondary-container flex items-center justify-center text-primary shadow-sm">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">medication</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-tight">البحث عن دواء ومعرفة البدائل</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Free Platform Content (Dark Navy Card) -->
+            <article dir="rtl" class="flex-1 rounded-lg bg-gradient-to-br from-navy-deep to-navy-surface border border-secondary/30 p-md shadow-xl text-on-navy flex flex-col justify-between">
+              <header class="flex items-center justify-between mb-sm">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-secondary">featured_seasonal_and_gifts</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-navy">محتوى المنصة المجاني</h2>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <button type="button" aria-label="السابق" class="w-7 h-7 rounded-full bg-navy-elevated text-on-navy-muted hover:text-on-navy flex items-center justify-center">
+                    <span class="material-symbols-outlined text-body-md">chevron_right</span>
+                  </button>
+                  <button type="button" aria-label="التالي" class="w-7 h-7 rounded-full bg-navy-elevated text-on-navy-muted hover:text-on-navy flex items-center justify-center">
+                    <span class="material-symbols-outlined text-body-md">chevron_left</span>
+                  </button>
+                </div>
+              </header>
+
+              <!-- 4 Free Content Cards -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm items-stretch">
+                <!-- Card 1: Video Lessons -->
+                <a href="#free-videos" class="rounded-md bg-navy-elevated/90 border border-secondary/25 p-sm flex flex-col items-center text-center gap-xs hover:border-secondary/60 transition-colors duration-state-change">
+                  <div class="relative w-full h-20 rounded-sm bg-primary/20 flex items-center justify-center overflow-hidden">
+                    <span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm absolute top-1 right-1">مجاني</span>
+                    <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-md">
+                      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-navy leading-tight">دروس فيديو تفاعلية</span>
+                </a>
+
+                <!-- Card 2: Flashcards -->
+                <a href="#free-flashcards" class="rounded-md bg-navy-elevated/90 border border-secondary/25 p-sm flex flex-col items-center text-center gap-xs hover:border-secondary/60 transition-colors duration-state-change">
+                  <div class="relative w-full h-20 rounded-sm overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAWvHbhiMPLKAgHnUzH4-w8kVpzbBOPY6ICdE65bDKYfjthHniuC-pqLgvk1y8j1UGI2qyvGWFfo5qgDJ2awWov8KkYLm_M0oJw_79YItGffUAEbaxQDjGx87QXcjLKbWUY5qhTZ4D1EZlns23SbzsOIXII5MZiEC0qW-B4X5mFKnAGxqs6l4R5_so1D3VgzCEMtojdcN7MaR_3Nd_-TJB5Bhu0-kY_dXqODNxfEa6T_BLQFxkqp17I9c" alt="بطاقات تعليمية" class="w-full h-full object-cover" data-stitch-original-src="6f20ccd874dd8d9e===../../images/free_flashcards.jpg">
+                    <span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm absolute top-1 right-1">مجاني</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-navy leading-tight">بطاقات تعليمية (Flashcards)</span>
+                </a>
+
+                <!-- Card 3: Interactive ECG -->
+                <a href="#free-ecg" class="rounded-md bg-navy-elevated/90 border border-secondary/25 p-sm flex flex-col items-center text-center gap-xs hover:border-secondary/60 transition-colors duration-state-change">
+                  <div class="relative w-full h-20 rounded-sm overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4rO2_XtJlZBzUXInmjnxQbmT7jq7kGqggHgmkAn8KjRYjEf_GP1JD7nTxdK8MV-eOh6FZ2No3L8_p-Gk-Ce2wCUVSQNxrkIs_wQgkuyzdy7xmQ050Z_oy8uy4xqRsn_Ie6pl8kSlqKbYjNKi0B95fxBjjECEZgRfdvmkTemdyae3ktt6ri_5X2l6tMJc4xxMyGfdYaNfHNNidMkxJ-78Ar5Pudh8kSyctE6uMGIauAl6hIeYIesc" alt="تفاعلي ECG وتحليله" class="w-full h-full object-cover" data-stitch-original-src="23f3372334a726ac===../../images/free_ecg_wave.jpg">
+                    <span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm absolute top-1 right-1">مجاني</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-navy leading-tight">تفاعلي ECG وتحليله</span>
+                </a>
+
+                <!-- Card 4: 3D Anatomy Atlas -->
+                <a href="#free-atlas" class="rounded-md bg-navy-elevated/90 border border-secondary/25 p-sm flex flex-col items-center text-center gap-xs hover:border-secondary/60 transition-colors duration-state-change">
+                  <div class="relative w-full h-20 rounded-sm overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBpfdgsJHcU83QeOh1IZlOp4UNOTzo7JE3ZqHENuMz5DqVyNr26D6mvRMdN_SE6uT_jKjAjI6WF1ymhqnOD468UrR3VB1K2Q7A3PgrL8xzVhdoikSOtAquvaGBwvk0zxFEeMyd3vO_Ea1L7-adZKd2LcvboGyEFSkhkThNNVnDmCXpW9s843tWQH0pNE0jdtulZrbLm2LkzaC-UIiFZiVNDVLdbTrEvqIh6hyR8-3KFNm96Zx8NBjS" alt="أطلس تشريحي ثلاثي الأبعاد" class="w-full h-full object-cover" data-stitch-original-src="2a06187109239e07===../../images/free_skull_3d.jpg">
+                    <span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm absolute top-1 right-1">مجاني</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-navy leading-tight">أطلس تشريحي ثلاثي الأبعاد</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- RIGHT COLUMN (3 cols): Latest Health News + Clinova Community -->
+          <div class="lg:col-span-3 flex flex-col gap-md">
+
+            <!-- Latest Health News -->
+            <article dir="rtl" class="rounded-lg bg-surface-card/75 backdrop-blur-md border border-surface-card p-md shadow-md flex flex-col gap-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-navy-deep">public</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">أحدث الأخبار الصحية</h2>
+                </div>
+                <a href="#all-news" class="inline-flex items-center gap-xs text-body-sm font-bold text-primary hover:underline">
+                  <span data-design-text-token="body-sm">عرض الكل</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_back</span>
+                </a>
+              </header>
+
+              <!-- 3 News Items -->
+              <div class="flex flex-col gap-xs">
+                <a href="#news-1" class="flex items-center gap-sm p-xs rounded-md bg-surface-tile/70 hover:bg-surface-card transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuZU70V-g1QN3rytXw8P9FL9xOo7rft0bthcvSbuPrBgUNuHCrENcpYCTQXIlQvFzZhtXNavEtWHzwu9VhNhY0EkKbTJEVgXx4dow5LPYEktM06ZUkwBOGvQuNfQp3YZILWjf7C6-5LcvM8oPRqUD6YljA4kjnBWrfqFEAax6ojcBP05GmFMQ58m4iI1hT_8s-BdrrqpmyErEMWUxrM9xy4RnOqFjGJUUhkEVoh11FJR18SF85H4xW8Q" alt="أمراض القلب" class="w-14 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="67460d547a364ae2===../../images/news_cardiology.jpg">
+                  <div class="flex-1 min-w-0">
+                    <h3 data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-snug">اكتشاف جديد في علاج أمراض القلب</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">2026-12-08</span>
+                  </div>
+                  <span class="w-6 h-6 rounded-full bg-surface-card border border-outline flex items-center justify-center text-on-surface-muted shrink-0">
+                    <span class="material-symbols-outlined text-body-sm">arrow_back</span>
+                  </span>
+                </a>
+
+                <a href="#news-2" class="flex items-center gap-sm p-xs rounded-md bg-surface-tile/70 hover:bg-surface-card transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTx2rdqAYpyIY39puTGilImST0jO2AvCgj_pVPTJSXyeW6ZYNjhiR0LSAtfQdiOlCGGCLzRPHen1VjTK7r53HHTTXuPc1j1iP_FWYGxYxIZMHSOlK81H45Lwd8Em8OHbk9wQuesiY2uLZ5MIehKmwVIpY1s5WBhDfiNU6h4bBnIlvGcOTXjfUp-R8EYKO3Xh-w85tUvW_6iSfYwkPwDMswNN507actCFMz3dxxHMqZ1WxXeb3CsKuKEQ" alt="الذكاء الاصطناعي الطبي" class="w-14 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="48599aa77ffc4202===../../images/news_ai_health.jpg">
+                  <div class="flex-1 min-w-0">
+                    <h3 data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-snug">تطورات الذكاء الاصطناعي في الرعاية الصحية</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">2026-12-07</span>
+                  </div>
+                  <span class="w-6 h-6 rounded-full bg-surface-card border border-outline flex items-center justify-center text-on-surface-muted shrink-0">
+                    <span class="material-symbols-outlined text-body-sm">arrow_back</span>
+                  </span>
+                </a>
+
+                <a href="#news-3" class="flex items-center gap-sm p-xs rounded-md bg-surface-tile/70 hover:bg-surface-card transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEF5QO3EYU9_iaJnzX1kp-iuVz_RSADC5CCSyv-T0r6ZO0F9ClGVnKy8GHCEBdLtw733xwGYeTah5FmD0QivTh2qPXJVZD7BFMl3SlbI8xBQk-dJN8Idj38VpxAfOZKBTVnQqyKrGMZg3C--yqOjpz_3GAJjOPBzHTKHOoS-6t8e7tFwDhG3FH2CqahdPddnoi_HynsjyeogV3_-iTm-fKIxiuUvNNLUrVvv4EBXCzFyYQd2CYFFxImbDNLpA" alt="صحة أفضل في الشتاء" class="w-14 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="37697c516cfebf5e===../../images/news_winter_health.jpg">
+                  <div class="flex-1 min-w-0">
+                    <h3 data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-surface leading-snug">نصائح للحفاظ على صحة أفضل في الشتاء</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">2026-12-06</span>
+                  </div>
+                  <span class="w-6 h-6 rounded-full bg-surface-card border border-outline flex items-center justify-center text-on-surface-muted shrink-0">
+                    <span class="material-symbols-outlined text-body-sm">arrow_back</span>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Clinova Community Feedback Card -->
+            <article dir="rtl" class="flex-1 rounded-lg bg-surface-card/75 backdrop-blur-md border border-surface-card p-md shadow-md flex flex-col justify-between gap-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-navy-deep">groups</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">مجتمع Clinova</h2>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-primary">forum</span>
+              </header>
+
+              <form class="flex flex-col gap-xs">
+                <input type="text" placeholder="شارك برأيك أو اقتراحك هنا..." class="w-full rounded-md bg-surface-card/90 border border-outline px-md py-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                <button type="submit" class="self-end inline-flex items-center gap-xs px-lg py-xs rounded-full bg-primary bg-gradient-to-l from-primary to-primary-bright text-on-primary shadow-sm">
+                  <span class="material-symbols-outlined text-body-md">send</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">إرسال</span>
+                </button>
+              </form>
+            </article>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Bottom Dark Navy Metrics & Social Footer -->
+    <footer class="bg-navy-deep text-on-navy border-t border-secondary/25 px-lg py-md flex flex-wrap items-center justify-between gap-md">
+      <!-- Left Brand & Tagline -->
+      <div class="flex items-center gap-md">
+        <div class="flex items-center gap-sm">
+          <svg class="w-8 h-7 text-secondary" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <path d="M24 5v28M16 12c3-3 13-3 16 0M18 19c2.5-2 9.5-2 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M6 12c6 0 13 2.5 18 7 5-4.5 12-7 18-7v18c-6 0-13 2.5-18 6-5-3.5-12-6-18-6V12z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path>
+          </svg>
+          <div>
+            <div class="font-display text-title-md font-extrabold leading-none">Clinova</div>
+            <div class="font-display text-label-sm text-on-navy-muted">by Bilzavo</div>
+          </div>
+        </div>
+        <span class="hidden sm:inline font-display text-body-sm text-on-navy-muted border-l border-on-navy-muted/30 pl-md">
+          Learn Better. Practice Smarter. Grow Together.
+        </span>
+      </div>
+
+      <!-- Center Stats -->
+      <div dir="rtl" class="flex flex-wrap items-center gap-xl">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-headline-md text-secondary">school</span>
+          <div class="leading-tight">
+            <div class="font-display text-body-md font-bold tabular-nums text-on-navy">+1000</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted">مستخدم نشط</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-headline-md text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">stars</span>
+          <div class="leading-tight">
+            <div class="font-display text-body-md font-bold tabular-nums text-on-navy">+50</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted">دورة تعليمية</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-headline-md text-secondary">emoji_events</span>
+          <div class="leading-tight">
+            <div data-design-text-token="body-sm" class="font-body text-body-sm font-bold text-on-navy">مجتمع طبي</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted">متميز</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Social + Install App CTA -->
+      <div dir="rtl" class="flex items-center gap-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted hidden md:inline">تابعنا على</span>
+        <div class="flex items-center gap-sm text-on-navy">
+          <a href="#youtube" aria-label="YouTube" class="hover:text-secondary transition-colors"><span class="material-symbols-outlined text-title-md">smart_display</span></a>
+          <a href="#telegram" aria-label="Telegram" class="hover:text-secondary transition-colors"><span class="material-symbols-outlined text-title-md">send</span></a>
+          <a href="#whatsapp" aria-label="WhatsApp" class="hover:text-secondary transition-colors"><span class="material-symbols-outlined text-title-md">chat</span></a>
+          <a href="#website" aria-label="Website" class="hover:text-secondary transition-colors"><span class="material-symbols-outlined text-title-md">language</span></a>
+        </div>
+        <button type="button" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-primary bg-gradient-to-l from-primary to-primary-bright text-on-primary shadow-md shadow-primary/30">
+          <span class="material-symbols-outlined text-title-md">android</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">تثبيت التطبيق</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Minimal Mobile Drawer Script -->
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('sidebar');
+      if (!btn || !sidebar) return;
+      btn.addEventListener('click', function () {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('fixed');
+        sidebar.classList.toggle('inset-y-0');
+        sidebar.classList.toggle('left-0');
+        sidebar.classList.toggle('z-50');
+      });
+    })();
+  </script>
+
+
+
+</body></html>
