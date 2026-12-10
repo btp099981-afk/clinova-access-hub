@@ -3222,10 +3222,6 @@ async function cvLoadStudentDashboard(){
  if(!currentUser){if(status)status.textContent="Sign in to view your personal learning dashboard.";if(box)box.innerHTML='<div class="empty">Sign in to continue.</div>';return;}
  if(!sb){if(status)status.textContent="Connecting to Clinova…";return;}
  if(status)status.textContent="Loading your account and learning activity…";
- const initialValues=doc.querySelectorAll("footer .leading-tight > div.font-display");
- const initialLabels=doc.querySelectorAll('footer .leading-tight > div[data-design-text-token="body-sm"]');
- if(initialValues[0])initialValues[0].textContent="—";if(initialValues[1])initialValues[1].textContent="—";
- if(initialLabels[0])initialLabels[0].textContent="طالب مسجل";if(initialLabels[1])initialLabels[1].textContent="منتج تعليمي منشور";
  try{
   const results=await Promise.all([
    sb.from("clinova_student_profiles").select("display_name,discipline,study_year").eq("user_id",currentUser.id).maybeSingle(),
@@ -3329,6 +3325,10 @@ async function cvUpdateApprovedHomeMetrics(){
  const frame=document.getElementById("clinovaApprovedHomeFrame"),doc=frame&&frame.contentDocument;
  if(!doc)return;
  if(typeof sb==="undefined"||!sb){setTimeout(cvUpdateApprovedHomeMetrics,1200);return;}
+ const initialValues=doc.querySelectorAll("footer .leading-tight > div.font-display");
+ const initialLabels=doc.querySelectorAll('footer .leading-tight > div[data-design-text-token="body-sm"]');
+ if(initialValues[0])initialValues[0].textContent="—";if(initialValues[1])initialValues[1].textContent="—";
+ if(initialLabels[0])initialLabels[0].textContent="طالب مسجل";if(initialLabels[1])initialLabels[1].textContent="منتج تعليمي منشور";
  try{
   const results=await Promise.all([
    sb.from("clinova_student_profiles").select("user_id",{count:"exact",head:true}),
