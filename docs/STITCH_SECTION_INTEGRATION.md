@@ -58,3 +58,16 @@ The function is read-only and has no service-role key or external API secret. Br
 - `clinova-health-news`: deployment succeeded; Supabase reports `ACTIVE`, version 1, JWT verification disabled for this read-only public feed.
 - GitHub Actions quality run for staging commit `d104b81dcd4e4d47970c3897d4ca41707574b133`: run `48645002101` was in progress at the last check. Do not treat the release candidate as fully verified until this run completes successfully.
 - The external RSS response itself still needs a live browser/API smoke test from the deployed GitHub Pages origin; the current execution environment could not resolve the Supabase host for a direct network test.
+
+
+## Approved homepage preservation
+
+The exact approved Stitch homepage source was copied from `stitch-design-delivery/stitch-design/clinova-stitch.html` into this staging branch at `stitch-design/clinova-stitch.html` (source blob `c4559940b73444a4d64841dab125d98efa86c0df`). The app's `page-home` now displays that file in a same-origin iframe. This keeps its Tailwind styles isolated from the legacy application CSS and avoids re-creating the approved visual design with different markup.
+
+The parent application bridge maps the Stitch navigation links and calls to the existing authenticated routes. The home news cards are populated from the live health-news function. The footer's student/product metrics are loaded from Supabase rather than displaying the design's sample `+1000` and `+50` claims. The sample notification badge is hidden, and the assistant status no longer claims a live AI connection.
+
+The source Stitch HTML file itself is preserved unchanged; integration behaviour lives in the parent app.
+
+## Latest validation
+
+GitHub Actions quality run `48645613446` (run number 589) has passed the Deno checks and `scripts/check_clinova.py` HTML/inline-JavaScript validation. Playwright mobile navigation and interaction testing was still running at the last check. The latest metrics-only follow-up commit was made after the run began, so a successful run against the exact latest SHA is still required before release approval.
