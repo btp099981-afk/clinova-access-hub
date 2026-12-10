@@ -2,12 +2,15 @@ type Feed = { source: string; host: string; url: string };
 type Article = { title: string; summary: string; url: string; source: string; source_domain: string; published_at: string };
 
 const allowedOrigin = "https://btp099981-afk.github.io";
-const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigin,
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Vary": "Origin",
-};
+const allowedOrigins = new Set([allowedOrigin, "http://127.0.0.1:8000", "http://localhost:8000"]);
+function corsHeadersFor(origin: string | null) {
+  return {
+    "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin) ? origin : allowedOrigin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
 const FEEDS: Feed[] = [
   { source: "National Institutes of Health (NIH)", host: "nih.gov", url: "https://www.nih.gov/news-events/news-releases/feed.xml" },
   { source: "Centers for Disease Control and Prevention (CDC)", host: "cdc.gov", url: "https://www.cdc.gov/media/rss.xml" },
@@ -43,14 +46,14 @@ function parseFeed(xml: string, feed: Feed): Article[] {
     return { title: title.slice(0, 240), summary: description.slice(0, 420), url, source: feed.source, source_domain: feed.host, published_at: publishedAt.toISOString() };
   }).filter((item): item is Article => item !== null);
 }
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300, stale-while-revalidate=900" } });
+function json(body: unknown, status = 200, origin: string | null = null) {
+  return new Response(JSON.stringify(body), { status, headers: { ...corsHeadersFor(origin), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300, stale-while-revalidate=900" } });
 }
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("Origin");
-  if (origin && origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "GET" && req.method !== "POST") return json({ error: "Method not allowed." }, 405);
+  if (origin && !allowedOrigins.has(origin)) return json({ error: "Origin not allowed." }, 403, null);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeadersFor(origin) });
+  if (req.method !== "GET" && req.method !== "POST") return json({ error: "Method not allowed." }, 405, origin);
   const results = await Promise.allSettled(FEEDS.map(async (feed) => {
     const response = await fetch(feed.url, {
       headers: { "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8", "User-Agent": "ClinovaHealthNews/1.0 (+https://btp099981-afk.github.io/clinova-access-hub/)" },
@@ -73,6 +76,6 @@ Deno.serve(async (req: Request) => {
   }
   const unique = [...new Map(articles.map((item) => [item.url, item])).values()]
     .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)).slice(0, 36);
-  if (!unique.length) return json({ articles: [], sources, updated_at: new Date().toISOString(), error: "All official news feeds are temporarily unavailable. Please retry later." }, 503);
-  return json({ articles: unique, sources, updated_at: new Date().toISOString(), attribution: "Headlines and brief excerpts are provided by the original publishers. Open the source article for the full report." });
+  if (!unique.length) return json({ articles: [], sources, updated_at: new Date().toISOString(), error: "All official news feeds are temporarily unavailable. Please retry later." }, 503, origin);
+  return json({ articles: unique, sources, updated_at: new Date().toISOString(), attribution: "Headlines and brief excerpts are provided by the original publishers. Open the source article for the full report." }, 200, origin);
 });
