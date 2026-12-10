@@ -3363,10 +3363,18 @@ window.cvWireApprovedHomeFrame=function(){
  if(frame.dataset.cvWired==="1"){cvRenderApprovedHomeNews();return;}
  frame.dataset.cvWired="1";
  const parentWindow=window;
- const routes={home:"home",courses:"courses",flashcards:"flashcards",clinical:"training",exams:"practice",tools:"explore",news:"health-news",store:"discover",community:"community-launch",about:"about","lab-analysis":"explore","dosage-calc":"explore","ecg-viewer":"practice","bmi-calc":"explore","drug-search":"explore","free-videos":"courses","free-flashcards":"flashcards","free-ecg":"practice","free-atlas":"explore","all-news":"health-news",youtube:"community-launch",telegram:"community-launch",whatsapp:"community-launch",website:"about"};
+ const routes={home:"home",courses:"courses",flashcards:"flashcards",clinical:"training",exams:"practice",games:"playlab",tools:"explore",news:"health-news",store:"discover",community:"community-launch",about:"about","lab-analysis":"explore","dosage-calc":"explore","ecg-viewer":"practice","bmi-calc":"explore","drug-search":"explore","free-videos":"courses","free-flashcards":"flashcards","free-ecg":"practice","free-atlas":"explore","all-news":"health-news",youtube:"community-launch",telegram:"community-launch",whatsapp:"community-launch",website:"about"};
  let overlay=doc.getElementById("cv-home-mobile-overlay");
  if(!overlay){overlay=doc.createElement("div");overlay.id="cv-home-mobile-overlay";overlay.style.cssText="display:none;position:fixed;inset:0;background:rgba(3,14,31,.62);z-index:90";doc.body.appendChild(overlay);}
  const sidebar=doc.getElementById("sidebar");
+ const examsLink=doc.querySelector('a[href="#exams"]');
+ if(examsLink&&!doc.getElementById("cvHomeGamesLink")){
+  const gameLink=examsLink.cloneNode(true);gameLink.id="cvHomeGamesLink";gameLink.href="#games";
+  const gameIcon=gameLink.querySelector(".material-symbols-outlined");if(gameIcon)gameIcon.textContent="sports_esports";
+  const gameLabel=[...gameLink.querySelectorAll("span")].filter(function(el){return !el.classList.contains("material-symbols-outlined");}).pop();
+  if(gameLabel)gameLabel.textContent="الألعاب";
+  examsLink.insertAdjacentElement("afterend",gameLink);
+ }
  function closeMenu(){if(!sidebar)return;sidebar.classList.remove("cv-home-mobile-open");sidebar.classList.add("hidden");sidebar.style.position="";sidebar.style.top="";sidebar.style.right="";sidebar.style.bottom="";sidebar.style.width="";sidebar.style.maxHeight="";sidebar.style.overflowY="";sidebar.style.zIndex="";sidebar.style.display="";overlay.style.display="none";}
  function openMenu(){if(!sidebar)return;sidebar.classList.remove("hidden");sidebar.classList.add("cv-home-mobile-open");sidebar.style.position="fixed";sidebar.style.top="0";sidebar.style.right="0";sidebar.style.bottom="0";sidebar.style.width="min(82vw,18rem)";sidebar.style.maxHeight="100vh";sidebar.style.overflowY="auto";sidebar.style.zIndex="100";sidebar.style.display="flex";overlay.style.display="block";}
  overlay.addEventListener("click",closeMenu);
