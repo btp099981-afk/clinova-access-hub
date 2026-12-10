@@ -19,6 +19,15 @@ const { chromium } = require('playwright');
     await page.locator('#cvGlobalAudioPlayer').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('#cvGlobalAudioToggle').waitFor({ state: 'visible' });
     await page.locator('#cvGlobalAudioNext').waitFor({ state: 'visible' });
+    await page.locator('#cvGlobalAudioShuffle').click();
+    const shuffleEnabled = await page.locator('#cvGlobalAudioShuffle').evaluate(el => el.classList.contains('active'));
+    if (!shuffleEnabled) throw new Error('Music shuffle control did not activate.');
+    await page.locator('#cvGlobalAudioMinimize').click();
+    const audioMinimized = await page.locator('#cvGlobalAudioPlayer').evaluate(el => el.classList.contains('minimized'));
+    if (!audioMinimized) throw new Error('Music player did not minimize.');
+    await page.locator('#cvGlobalAudioMinimize').click();
+    const audioRestored = await page.locator('#cvGlobalAudioPlayer').evaluate(el => !el.classList.contains('minimized'));
+    if (!audioRestored) throw new Error('Music player did not expand.');
     await page.waitForFunction(() => {
       const frame = document.getElementById('clinovaApprovedHomeFrame');
       const doc = frame?.contentDocument;
