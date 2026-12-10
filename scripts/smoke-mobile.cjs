@@ -119,6 +119,13 @@ const { chromium } = require('playwright');
     await page.locator('#page-onboarding.page.active').waitFor({ state: 'visible' });
     await page.evaluate(() => go('settings'));
     await page.locator('#page-settings.page.active').waitFor({ state: 'visible' });
+    const feedbackDisciplineMap = await page.evaluate(() => [
+      cvFeedbackDiscipline('Radiography & Imaging'),
+      cvFeedbackDiscipline('Other Health Profession')
+    ]);
+    if (feedbackDisciplineMap[0] !== 'Radiography' || feedbackDisciplineMap[1] !== 'Other') {
+      throw new Error('Feedback discipline mapping does not match Supabase constraints.');
+    }
     await page.evaluate(() => go('dashboard'));
     await page.locator('#page-student-dashboard.page.active').waitFor({ state: 'visible' });
 
