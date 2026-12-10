@@ -1,0 +1,71 @@
+name: Extract Clinova Stitch screens
+
+on:
+  push:
+    branches: [stitch-design-delivery]
+    paths:
+      - "stitch-design-delivery/Download.zip"
+      - ".github/workflows/extract-stitch-designs.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: stitch-design-delivery
+          fetch-depth: 0
+      - name: Extract approved HTML screens
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import re
+
+          archive = Path("stitch-design-delivery/Download.zip")
+          destination = Path("stitch-design-delivery/extracted")
+          allowed = {
+              "academic_community.html",
+              "admin_dashboard.html",
+              "assessments.html",
+              "authentication.html",
+              "digital_flashcards.html",
+              "instructor_studio.html",
+              "interactive_onboarding.html",
+              "live_health_news_center.html",
+              "medical_tools.html",
+              "settings_help.html",
+              "student_dashboard.html",
+              "subscription_payments.html",
+              "teach_on_clinova.html",
+          }
+          with ZipFile(archive) as z:
+              names = set(z.namelist())
+              if names != allowed:
+                  raise SystemExit(
+                      "Unexpected ZIP contents. Expected exactly the 13 reviewed HTML files; "
+                      f"found: {sorted(names)}"
+                  )
+              destination.mkdir(parents=True, exist_ok=True)
+              for name in sorted(allowed):
+                  data = z.read(name)
+                  if not data.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+                      raise SystemExit(f"Not an HTML document: {name}")
+                  (destination / name).write_bytes(data)
+          print(f"Extracted {len(allowed)} HTML screens into {destination}")
+          PY
+      - name: Commit extracted screens to staging only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stitch-design-delivery/extracted/
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract Clinova Stitch internal screens for review"
+            git push origin HEAD:stitch-design-delivery
+          else
+            echo "No extracted screen changes."
+          fi
