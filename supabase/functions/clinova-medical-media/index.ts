@@ -1,12 +1,20 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = new Set([
+  "https://btp099981-afk.github.io",
+  "http://localhost:8000",
+  "http://127.0.0.1:8000",
+]);
+const corsHeadersFor = (origin: string | null) => ({
+  "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin)
+    ? origin
+    : "https://btp099981-afk.github.io",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
-  status, headers: { ...cors, "Content-Type": "application/json" },
+  "Vary": "Origin",
+});
+const reply = (body: unknown, status = 200, origin: string | null = null) => new Response(JSON.stringify(body), {
+  status, headers: { ...corsHeadersFor(origin), "Content-Type": "application/json" },
 });
 const clean = (v: unknown, max = 500) => String(v ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 const freeLicense = (v: string) => /^(public domain|cc0|cc by(?:-sa)?(?:\s|$))/i.test(v.trim());
@@ -43,47 +51,55 @@ const readBounded = async (res: Response, maxBytes = 8 * 1024 * 1024) => {
 };
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return reply({ error: "Method not allowed." }, 405);
+  const origin = req.headers.get("Origin");
+  if (origin && !allowedOrigins.has(origin)) {
+    return new Response(JSON.stringify({ error: "Origin not allowed." }), {
+      status: 403,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  const respond = (body: unknown, status = 200) => reply(body, status, origin);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeadersFor(origin) });
+  if (req.method !== "POST") return respond({ error: "Method not allowed." }, 405);
   try {
     const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
-    if (!token) return reply({ error: "Sign in as a Clinova administrator first." }, 401);
+    if (!token) return respond({ error: "Sign in as a Clinova administrator first." }, 401);
     const url = Deno.env.get("SUPABASE_URL");
     const anon = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    if (!url || !anon || !service) return reply({ error: "Supabase Edge Function secrets are incomplete." }, 500);
+    if (!url || !anon || !service) return respond({ error: "Supabase Edge Function secrets are incomplete." }, 500);
 
     const userClient = createClient(url, anon, {
       global: { headers: { Authorization: "Bearer " + token } },
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: auth, error: authError } = await userClient.auth.getUser(token);
-    if (authError || !auth.user) return reply({ error: "Your session is invalid. Sign in again." }, 401);
+    if (authError || !auth.user) return respond({ error: "Your session is invalid. Sign in again." }, 401);
     const { data: profile } = await userClient.from("clinova_profiles").select("role").eq("id", auth.user.id).maybeSingle();
-    if (profile?.role !== "admin") return reply({ error: "Administrator permission required." }, 403);
+    if (profile?.role !== "admin") return respond({ error: "Administrator permission required." }, 403);
 
     const body = await req.json();
     const lessonId = body?.lessonId;
     const action = body?.action;
-    if (!uuid(lessonId)) return reply({ error: "A valid lesson is required." }, 400);
-    if (!["search", "import", "generate"].includes(action)) return reply({ error: "Unsupported action." }, 400);
+    if (!uuid(lessonId)) return respond({ error: "A valid lesson is required." }, 400);
+    if (!["search", "import", "generate"].includes(action)) return respond({ error: "Unsupported action." }, 400);
     const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data: lesson } = await admin.from("clinova_learning_lessons")
       .select("id,title,content").eq("id", lessonId).maybeSingle();
-    if (!lesson) return reply({ error: "Lesson not found." }, 404);
+    if (!lesson) return respond({ error: "Lesson not found." }, 404);
     const visibility = body.visibility === "preview" ? "preview" : "paid";
     const sortOrder = Math.max(0, Math.min(9999, Math.trunc(Number(body.sortOrder) || 1)));
 
     if (action === "search") {
       const query = clean(body.query, 140);
-      if (query.length < 2) return reply({ error: "Enter at least two characters to search." }, 400);
+      if (query.length < 2) return respond({ error: "Enter at least two characters to search." }, 400);
       const params = new URLSearchParams({
         action: "query", generator: "search", gsrsearch: "filetype:bitmap " + query,
         gsrnamespace: "6", gsrlimit: "12", prop: "imageinfo", iiprop: "url|extmetadata",
         iiurlwidth: "720", format: "json", formatversion: "2",
       });
       const res = await fetch("https://commons.wikimedia.org/w/api.php?" + params, { headers: { "User-Agent": "ClinovaMedicalMedia/1.0 (medical education)" } });
-      if (!res.ok) return reply({ error: "Wikimedia Commons search is temporarily unavailable." }, 502);
+      if (!res.ok) return respond({ error: "Wikimedia Commons search is temporarily unavailable." }, 502);
       const payload = await res.json();
       const pages = Array.isArray(payload?.query?.pages) ? payload.query.pages : [];
       const results = pages.flatMap((p: any) => {
@@ -101,7 +117,7 @@ Deno.serve(async (req) => {
           credit: metaText(m, "Credit") || "Wikimedia Commons",
         }];
       });
-      return reply({ results: results.slice(0, 8) });
+      return respond({ results: results.slice(0, 8) });
     }
 
     const save = async (bytes: Uint8Array, mime: "image/jpeg" | "image/png" | "image/webp",
@@ -129,11 +145,11 @@ Deno.serve(async (req) => {
       try {
         imageUrl = new URL(String(body.imageUrl || ""));
         pageUrl = new URL(String(body.pageUrl || ""));
-      } catch { return reply({ error: "Choose an image from the search results." }, 400); }
+      } catch { return respond({ error: "Choose an image from the search results." }, 400); }
       if (imageUrl.protocol !== "https:" || imageUrl.hostname !== "upload.wikimedia.org" ||
           pageUrl.protocol !== "https:" || pageUrl.hostname !== "commons.wikimedia.org" ||
           !pageUrl.pathname.startsWith("/wiki/File:")) {
-        return reply({ error: "Only Wikimedia Commons images can be imported." }, 400);
+        return respond({ error: "Only Wikimedia Commons images can be imported." }, 400);
       }
       const title = decodeURIComponent(pageUrl.pathname.slice("/wiki/".length));
       const params = new URLSearchParams({
@@ -141,27 +157,27 @@ Deno.serve(async (req) => {
         iiurlwidth: "720", format: "json", formatversion: "2",
       });
       const verify = await fetch("https://commons.wikimedia.org/w/api.php?" + params, { headers: { "User-Agent": "ClinovaMedicalMedia/1.0 (medical education)" } });
-      if (!verify.ok) return reply({ error: "Could not verify the image licence." }, 502);
+      if (!verify.ok) return respond({ error: "Could not verify the image licence." }, 502);
       const p = (await verify.json())?.query?.pages?.[0];
       const info = p?.imageinfo?.[0], m = info?.extmetadata || {}, license = metaText(m, "LicenseShortName");
       if (!p || p.missing || !freeLicense(license) || ![info?.url, info?.thumburl].includes(imageUrl.href)) {
-        return reply({ error: "The source or licence could not be verified." }, 400);
+        return respond({ error: "The source or licence could not be verified." }, 400);
       }
       const res = await fetch(imageUrl.href, { redirect: "error" });
-      if (!res.ok) return reply({ error: "The source image could not be downloaded." }, 502);
+      if (!res.ok) return respond({ error: "The source image could not be downloaded." }, 502);
       const mime = (res.headers.get("content-type") || "").split(";")[0].toLowerCase();
-      if (!["image/jpeg", "image/png", "image/webp"].includes(mime)) return reply({ error: "Unsupported image format." }, 415);
+      if (!["image/jpeg", "image/png", "image/webp"].includes(mime)) return respond({ error: "Unsupported image format." }, 415);
       const bytes = await readBounded(res);
       const attribution = [metaText(m, "Artist"), license, metaText(m, "LicenseUrl"), info.descriptionurl || pageUrl.href]
         .filter(Boolean).join(" · ");
       const saved = await save(bytes, mime as "image/jpeg" | "image/png" | "image/webp",
         clean(body.alt || String(p.title || "").replace(/^File:/i, ""), 180) || "Medical teaching image",
         clean(body.caption, 300) || "Review image and clinical context before publication.", attribution);
-      return reply({ success: true, media: saved, message: "Image imported as a draft. Review attribution before publishing." });
+      return respond({ success: true, media: saved, message: "Image imported as a draft. Review attribution before publishing." });
     }
 
     const key = Deno.env.get("OPENAI_API_KEY");
-    if (!key) return reply({ error: "AI image generation is not configured on the server." }, 503);
+    if (!key) return respond({ error: "AI image generation is not configured on the server." }, 503);
     const prompt = [
       "Create one accurate medical education illustration for a professional medical learning platform.",
       "LESSON TITLE: " + clean(lesson.title, 180),
@@ -176,17 +192,17 @@ Deno.serve(async (req) => {
       body: JSON.stringify({ model: "gpt-image-1", prompt, n: 1, size: "1536x1024", quality: "low", output_format: "webp" }),
     });
     const image = await generated.json();
-    if (!generated.ok) return reply({ error: image?.error?.message || "Image generation failed." }, 502);
+    if (!generated.ok) return respond({ error: image?.error?.message || "Image generation failed." }, 502);
     const b64 = image?.data?.[0]?.b64_json;
-    if (!b64) return reply({ error: "Image provider returned no image data." }, 502);
-    if (b64.length > Math.ceil((8 * 1024 * 1024) / 3) * 4) return reply({ error: "Generated image exceeds the 8 MB limit." }, 502);
+    if (!b64) return respond({ error: "Image provider returned no image data." }, 502);
+    if (b64.length > Math.ceil((8 * 1024 * 1024) / 3) * 4) return respond({ error: "Generated image exceeds the 8 MB limit." }, 502);
     const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const saved = await save(bytes, "image/webp",
       "Medical teaching illustration: " + clean(lesson.title, 160),
       "AI-generated illustration. Review anatomical accuracy before publication.",
       "AI-generated with OpenAI; editor review required.");
-    return reply({ success: true, media: saved, message: "AI illustration saved as a draft. Review it before publishing." });
+    return respond({ success: true, media: saved, message: "AI illustration saved as a draft. Review it before publishing." });
   } catch (e) {
-    return reply({ error: e instanceof Error ? e.message : "Unexpected medical media error." }, 500);
+    return respond({ error: e instanceof Error ? e.message : "Unexpected medical media error." }, 500);
   }
 });
