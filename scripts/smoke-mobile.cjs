@@ -28,6 +28,15 @@ const { chromium } = require('playwright');
     }
     const notificationBadgeVisible = await homeFrame.locator('button[aria-label="الإشعارات"] .absolute').isVisible().catch(() => false);
     if (notificationBadgeVisible) throw new Error('Demo notification count is still visible.');
+    await page.waitForFunction(() => {
+      const frame = document.getElementById('clinovaApprovedHomeFrame');
+      const values = frame?.contentDocument?.querySelectorAll('footer .leading-tight > div.font-display');
+      return values && values[0]?.textContent.startsWith('+') && values[1]?.textContent.startsWith('+');
+    }, null, { timeout: 12000 });
+    await page.waitForFunction(() => {
+      return typeof cvHealthNewsState !== 'undefined' &&
+        (cvHealthNewsState.articles.length > 0 || cvHealthNewsState.stale === true);
+    }, null, { timeout: 16000 });
 
     // The approved Stitch homepage owns its mobile drawer and routes into the authenticated app.
     await homeFrame.locator('#mobile-menu-btn').click();
