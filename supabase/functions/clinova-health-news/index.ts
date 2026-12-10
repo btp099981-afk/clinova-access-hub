@@ -1,0 +1,78 @@
+type Feed = { source: string; host: string; url: string };
+type Article = { title: string; summary: string; url: string; source: string; source_domain: string; published_at: string };
+
+const allowedOrigin = "https://btp099981-afk.github.io";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Vary": "Origin",
+};
+const FEEDS: Feed[] = [
+  { source: "National Institutes of Health (NIH)", host: "nih.gov", url: "https://www.nih.gov/news-events/news-releases/feed.xml" },
+  { source: "Centers for Disease Control and Prevention (CDC)", host: "cdc.gov", url: "https://www.cdc.gov/media/rss.xml" },
+  { source: "U.S. Food and Drug Administration (FDA)", host: "fda.gov", url: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml" },
+];
+
+function decodeEntities(value: string): string {
+  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+}
+function tag(block: string, name: string): string {
+  const escaped = name.replace(/[.*+?^$|()[\]\\]/g, "\\$&");
+  const match = block.match(new RegExp("<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + escaped + ">", "i"));
+  return match ? decodeEntities(match[1]).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : "";
+}
+function parseFeed(xml: string, feed: Feed): Article[] {
+  const items = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
+  return items.map((match): Article | null => {
+    const block = match[1], title = tag(block, "title");
+    const rawLink = tag(block, "link") || tag(block, "guid");
+    const description = tag(block, "description") || tag(block, "content:encoded");
+    const dateText = tag(block, "pubDate") || tag(block, "dc:date");
+    let url = "";
+    try {
+      const parsed = new URL(rawLink, feed.url);
+      if (parsed.protocol === "https:" && (parsed.hostname === feed.host || parsed.hostname.endsWith("." + feed.host))) url = parsed.href;
+    } catch { /* Ignore malformed feed links. */ }
+    const publishedAt = dateText ? new Date(dateText) : null;
+    if (!title || !url || !publishedAt || Number.isNaN(publishedAt.getTime())) return null;
+    return { title: title.slice(0, 240), summary: description.slice(0, 420), url, source: feed.source, source_domain: feed.host, published_at: publishedAt.toISOString() };
+  }).filter((item): item is Article => item !== null);
+}
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300, stale-while-revalidate=900" } });
+}
+Deno.serve(async (req: Request) => {
+  const origin = req.headers.get("Origin");
+  if (origin && origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "GET" && req.method !== "POST") return json({ error: "Method not allowed." }, 405);
+  const results = await Promise.allSettled(FEEDS.map(async (feed) => {
+    const response = await fetch(feed.url, {
+      headers: { "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8", "User-Agent": "ClinovaHealthNews/1.0 (+https://btp099981-afk.github.io/clinova-access-hub/)" },
+      signal: AbortSignal.timeout(9000),
+    });
+    if (!response.ok) throw new Error(feed.source + " returned HTTP " + response.status);
+    return { feed, items: parseFeed(await response.text(), feed) };
+  }));
+  const articles: Article[] = [];
+  const sources: Array<{source:string;status:string;items:number}> = [];
+  for (let i = 0; i < results.length; i++) {
+    const result = results[i], feed = FEEDS[i];
+    if (result.status === "fulfilled") {
+      articles.push(...result.value.items);
+      sources.push({ source: feed.source, status: "ok", items: result.value.items.length });
+    } else {
+      sources.push({ source: feed.source, status: "unavailable", items: 0 });
+      console.warn("Health news feed unavailable:", feed.source, String(result.reason));
+    }
+  }
+  const unique = [...new Map(articles.map((item) => [item.url, item])).values()]
+    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)).slice(0, 36);
+  if (!unique.length) return json({ articles: [], sources, updated_at: new Date().toISOString(), error: "All official news feeds are temporarily unavailable. Please retry later." }, 503);
+  return json({ articles: unique, sources, updated_at: new Date().toISOString(), attribution: "Headlines and brief excerpts are provided by the original publishers. Open the source article for the full report." });
+});
