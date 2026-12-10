@@ -3338,12 +3338,10 @@ async function cvUpdateApprovedHomeMetrics(){
  if(labels[0])labels[0].textContent="درس منشور";if(labels[1])labels[1].textContent="منتج تعليمي منشور";
  if(typeof sb==="undefined"||!sb){if(cvHomeMetricsRetries++<5)setTimeout(cvUpdateApprovedHomeMetrics,1200);return;}
  try{
-  const results=await Promise.all([
-   sb.from("clinova_learning_lessons").select("id",{count:"exact",head:true}).eq("status","published"),
-   sb.from("clinova_products").select("id",{count:"exact",head:true}).eq("status","published")
-  ]);
-  if(values[0])values[0].textContent=results[0].error?"—":"+"+String(results[0].count??0);
-  if(values[1])values[1].textContent=results[1].error?"—":"+"+String(results[1].count??0);
+  const {data,error}=await sb.rpc("clinova_public_content_metrics");
+  if(error)throw error;
+  if(values[0])values[0].textContent="+"+String(data?.published_lessons??0);
+  if(values[1])values[1].textContent="+"+String(data?.published_products??0);
  }catch(error){console.warn("Clinova homepage metrics:",error);}
 }
 
