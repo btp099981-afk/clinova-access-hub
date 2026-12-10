@@ -40,7 +40,7 @@ const { chromium } = require('playwright');
 
     // The approved Stitch homepage owns its mobile drawer and routes into the authenticated app.
     await homeFrame.locator('#mobile-menu-btn').click();
-    await homeFrame.locator('#sidebar:not(.hidden)').waitFor({ state: 'visible' });
+    await homeFrame.locator('#sidebar.cv-home-mobile-open:not(.hidden)').waitFor({ state: 'visible' });
     const stitchDrawerVisible = await homeFrame.locator('#sidebar').evaluate(el => getComputedStyle(el).display !== 'none');
     if (!stitchDrawerVisible) throw new Error('Approved Stitch mobile drawer did not open.');
     await homeFrame.locator('a[href="#courses"]').click();
