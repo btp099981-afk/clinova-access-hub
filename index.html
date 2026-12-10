@@ -2459,141 +2459,7 @@ const cvOriginalShowPage=showPage;showPage=function(page){const ok=cvOriginalSho
   const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the administration summary.');return}
   const content=[...el.querySelectorAll('.stats,.table-wrap')].map(x=>x.outerHTML).join('');
   w.document.open();
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'
-<script id="clinova-live-health-news">
-let cvHealthNewsState={articles:[],sources:[],updatedAt:0,stale:false};
-let cvHealthNewsPromise=null,cvHealthNewsBootTries=0;
-function cvNewsEscape(value){return String(value||"").replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
-function cvNewsDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?"Date not supplied":d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}
-function cvNewsCacheRead(){try{const x=JSON.parse(sessionStorage.getItem("cv-health-news-cache")||"null");if(x&&Array.isArray(x.articles)&&Date.now()-Number(x.cachedAt||0)<1800000)return x;}catch(e){}return null;}
-function cvNewsCacheWrite(data){try{sessionStorage.setItem("cv-health-news-cache",JSON.stringify(Object.assign({},data,{cachedAt:Date.now()})));}catch(e){}}
-function renderClinovaHealthNews(){
- const grid=document.getElementById("cvHealthNewsGrid"),home=document.getElementById("cvHomeHealthNewsItems");
- const query=(document.getElementById("cvHealthNewsSearch")?.value||"").trim().toLowerCase();
- const source=document.getElementById("cvHealthNewsSource")?.value||"";
- const filtered=cvHealthNewsState.articles.filter(function(a){return (!source||a.source_domain===source)&&(!query||(a.title+" "+a.summary+" "+a.source).toLowerCase().includes(query));});
- if(grid)grid.innerHTML=filtered.length?filtered.map(function(a){return '<article class="cv-post"><div class="cv-post-body"><div class="cv-post-meta"><i class="cv-dot"></i>'+cvNewsEscape(a.source)+' · '+cvNewsEscape(cvNewsDate(a.published_at))+'</div><h3>'+cvNewsEscape(a.title)+'</h3>'+(a.summary?'<p>'+cvNewsEscape(a.summary)+'</p>':'')+'<div class="cv-post-action"><span>'+cvNewsEscape(a.source_domain)+'</span><a class="btn teal small" href="'+cvNewsEscape(a.url)+'" target="_blank" rel="noopener noreferrer">Read original report ↗</a></div></div></article>';}).join(""):'<div class="empty">No matching headlines. Try another search or publisher.</div>';
- if(home){const top=cvHealthNewsState.articles.slice(0,3);home.innerHTML=top.length?top.map(function(a){return '<a class="cvh2-news-item" href="'+cvNewsEscape(a.url)+'" target="_blank" rel="noopener noreferrer"><span class="cvh2-news-date">'+cvNewsEscape(cvNewsDate(a.published_at))+' · '+cvNewsEscape(a.source)+'</span><b>'+cvNewsEscape(a.title)+'</b><small>'+cvNewsEscape(a.summary||"Open the original publisher report for details.")+'</small></a>';}).join(""):'<p class="muted">Live headlines are temporarily unavailable. Open the news center to retry.</p>';}
- const status=document.getElementById("cvHealthNewsStatus");
- if(status){const d=cvHealthNewsState.updatedAt?new Date(cvHealthNewsState.updatedAt).toLocaleString():"not yet updated";status.textContent=(cvHealthNewsState.stale?"Showing cached headlines · ":"Updated: ")+d+" · "+cvHealthNewsState.articles.length+" verified-source items.";}
- const sources=document.getElementById("cvHealthNewsSources");
- if(sources)sources.textContent=cvHealthNewsState.sources.map(function(s){return s.source+": "+(s.status==="ok"?s.items+" items":"temporarily unavailable");}).join(" · ");
-}
-async function loadClinovaHealthNews(force){
- force=Boolean(force);
- if(cvHealthNewsPromise&&!force)return cvHealthNewsPromise;
- if(!force&&cvHealthNewsState.articles.length&&Date.now()-cvHealthNewsState.updatedAt<300000){renderClinovaHealthNews();return;}
- if(!force&&!cvHealthNewsState.articles.length){const cached=cvNewsCacheRead();if(cached){cvHealthNewsState={articles:cached.articles,sources:cached.sources||[],updatedAt:cached.updatedAt||cached.cachedAt,stale:true};renderClinovaHealthNews();}}
- if(typeof sb==="undefined"||!sb){
-  const status=document.getElementById("cvHealthNewsStatus");if(status)status.textContent="Connecting to Clinova…";
-  if(cvHealthNewsBootTries++<5)setTimeout(function(){loadClinovaHealthNews(force);},1200);
-  return;
- }
- const status=document.getElementById("cvHealthNewsStatus");if(status&&!cvHealthNewsState.articles.length)status.textContent="Fetching current headlines from NIH, CDC and FDA…";
- cvHealthNewsPromise=(async function(){
-  try{
-   const result=await sb.functions.invoke("clinova-health-news");
-   if(result.error)throw result.error;
-   const data=result.data;
-   if(!data||!Array.isArray(data.articles))throw new Error("The news service returned an invalid response.");
-   cvHealthNewsState={articles:data.articles,sources:Array.isArray(data.sources)?data.sources:[],updatedAt:Date.now(),stale:false};
-   cvNewsCacheWrite(cvHealthNewsState);
-  }catch(error){
-   console.warn("Clinova live health news:",error);
-   if(!cvHealthNewsState.articles.length){const cached=cvNewsCacheRead();if(cached)cvHealthNewsState={articles:cached.articles,sources:cached.sources||[],updatedAt:cached.updatedAt||cached.cachedAt,stale:true};}
-   if(!cvHealthNewsState.articles.length){cvHealthNewsState={articles:[],sources:[],updatedAt:0,stale:true};if(status)status.textContent="Official news feeds are temporarily unavailable. Please retry later; no placeholder headlines are shown.";}
-  }finally{cvHealthNewsPromise=null;renderClinovaHealthNews();}
- })();
- return cvHealthNewsPromise;
-}
-document.addEventListener("DOMContentLoaded",function(){loadClinovaHealthNews();});
-</script>
-
-<script id="clinova-student-areas">
-async function cvLoadStudentDashboard(){
- const status=document.getElementById("cvStudentDashStatus"),box=document.getElementById("cvStudentDashSubscriptions");
- if(!currentUser){if(status)status.textContent="Sign in to view your personal learning dashboard.";if(box)box.innerHTML='<div class="empty">Sign in to continue.</div>';return;}
- if(!sb){if(status)status.textContent="Connecting to Clinova…";return;}
- if(status)status.textContent="Loading your account and learning activity…";
- try{
-  const results=await Promise.all([
-   sb.from("clinova_student_profiles").select("display_name,discipline,study_year").eq("user_id",currentUser.id).maybeSingle(),
-   sb.from("clinova_subscriptions").select("product_code,status,starts_at,ends_at").eq("user_id",currentUser.id).order("ends_at",{ascending:false}).limit(12),
-   sb.from("clinova_learning_progress").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id)
-  ]);
-  const profile=results[0].data||{},subs=results[1].data||[],completed=results[2].count;
-  const name=profile.display_name||currentUser.user_metadata?.full_name||currentUser.email||"Student";
-  document.getElementById("cvStudentDashWelcome").textContent="Welcome, "+name+". Your progress and learning access are shown below.";
-  document.getElementById("cvStudentDashCompleted").textContent=completed==null?"—":String(completed);
-  document.getElementById("cvStudentDashActive").textContent=String(subs.filter(function(s){return s.status==="active"&&(!s.ends_at||new Date(s.ends_at)>new Date());}).length);
-  document.getElementById("cvStudentDashDiscipline").textContent=profile.discipline||"Not selected";
-  document.getElementById("cvStudentDashAccount").textContent=currentUser.email||"Signed in";
-  if(results[0].error)console.warn("Student profile:",results[0].error.message);
-  if(results[1].error)throw results[1].error;
-  if(results[2].error)console.warn("Learning progress:",results[2].error.message);
-  box.innerHTML=subs.length?subs.map(function(s){return '<div class="tile"><div><b>'+escapeHtml(s.product_code||"Clinova access")+'</b><small>'+escapeHtml(s.status||"unknown")+' · '+(s.ends_at?"Until "+escapeHtml(new Date(s.ends_at).toLocaleDateString()):"No end date supplied")+'</small></div><span class="cv-tag">'+(s.status==="active"?"Access":"Status")+'</span></div>';}).join(""):'<div class="empty">No subscription records yet. Free learning resources remain available.</div>';
-  if(status)status.textContent="Your dashboard is connected to your Clinova account.";
- }catch(error){if(status)status.textContent="Could not load the full dashboard: "+(error.message||"Please retry.");if(box)box.innerHTML='<div class="notice warn">Some account information could not be loaded. Retry in a moment.</div>';}
-}
-async function cvLoadOnboarding(){
- if(!currentUser){const s=document.getElementById("cvOnboardStatus");if(s)s.textContent="Sign in to save your learning pathway.";return;}
- if(!sb)return;
- const {data,error}=await sb.from("clinova_student_profiles").select("display_name,discipline,study_year").eq("user_id",currentUser.id).maybeSingle();
- if(error){console.warn("Onboarding profile:",error.message);return;}
- if(data){document.getElementById("cvOnboardName").value=data.display_name||"";document.getElementById("cvOnboardDiscipline").value=data.discipline||"Medicine";document.getElementById("cvOnboardYear").value=data.study_year||"";}
- else{document.getElementById("cvOnboardName").value=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"";}
-}
-async function cvSaveOnboarding(){
- const status=document.getElementById("cvOnboardStatus");
- if(!currentUser){if(status)status.textContent="Sign in first.";openAuth();return;}
- const payload={user_id:currentUser.id,display_name:document.getElementById("cvOnboardName").value.trim()||null,discipline:document.getElementById("cvOnboardDiscipline").value,study_year:document.getElementById("cvOnboardYear").value||null,updated_at:new Date().toISOString()};
- if(status)status.textContent="Saving your pathway…";
- const {error}=await sb.from("clinova_student_profiles").upsert(payload,{onConflict:"user_id"});
- if(error){if(status)status.textContent="Could not save: "+error.message;return;}
- try{localStorage.setItem("clinova-discipline",payload.discipline);}catch(e){}
- if(status)status.textContent="Your learning pathway has been saved.";
-}
-async function cvLoadSettings(){
- const status=document.getElementById("cvSettingsStatus");
- if(!currentUser){if(status)status.textContent="Sign in to manage your profile.";return;}
- if(!sb)return;
- const {data,error}=await sb.from("clinova_student_profiles").select("display_name,bio,discipline,study_year").eq("user_id",currentUser.id).maybeSingle();
- if(error){if(status)status.textContent="Could not load profile: "+error.message;return;}
- document.getElementById("cvSettingsName").value=data?.display_name||currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"";
- document.getElementById("cvSettingsBio").value=data?.bio||"";
- document.getElementById("cvSettingsDiscipline").value=data?.discipline||"Medicine";
- document.getElementById("cvSettingsYear").value=data?.study_year||"";
- let theme="system";try{theme=localStorage.getItem("clinova-appearance")||"system"}catch(e){}
- document.getElementById("cvSettingsTheme").value=theme;
- if(status)status.textContent="Profile loaded.";
-}
-async function cvSaveSettings(){
- const status=document.getElementById("cvSettingsStatus");
- if(!currentUser){if(status)status.textContent="Sign in first.";openAuth();return;}
- const payload={user_id:currentUser.id,display_name:document.getElementById("cvSettingsName").value.trim()||null,bio:document.getElementById("cvSettingsBio").value.trim()||null,discipline:document.getElementById("cvSettingsDiscipline").value,study_year:document.getElementById("cvSettingsYear").value||null,updated_at:new Date().toISOString()};
- if(status)status.textContent="Saving profile…";
- const {error}=await sb.from("clinova_student_profiles").upsert(payload,{onConflict:"user_id"});
- if(error){if(status)status.textContent="Could not save profile: "+error.message;return;}
- try{localStorage.setItem("clinova-discipline",payload.discipline);}catch(e){}
- if(status)status.textContent="Profile saved successfully.";
-}
-async function cvSettingsSignOut(){if(!sb)return;const {error}=await sb.auth.signOut();if(error){toast("Could not sign out: "+error.message);return;}currentUser=null;currentRole="guest";go("home");toast("Signed out.");}
-</script>
-
-<script id="clinova-feedback-submit">
-async function cvSubmitStudentFeedback(){
- const status=document.getElementById("cvFeedbackStatus"),message=document.getElementById("cvFeedbackMessage")?.value.trim();
- if(!currentUser){if(status)status.textContent="Sign in before sending feedback.";openAuth();return;}
- if(!message||message.length<8){if(status)status.textContent="Please provide a little more detail (at least 8 characters).";return;}
- if(status)status.textContent="Sending your message securely…";
- const payload={user_id:currentUser.id,discipline:document.getElementById("cvSettingsDiscipline")?.value||null,study_year:document.getElementById("cvSettingsYear")?.value||null,feedback_type:document.getElementById("cvFeedbackType").value,message,contact_email:document.getElementById("cvFeedbackEmail").value.trim()||currentUser.email||null};
- const {error}=await sb.from("clinova_student_feedback").insert(payload);
- if(error){if(status)status.textContent="Could not send feedback: "+error.message;return;}
- document.getElementById("cvFeedbackMessage").value="";
- if(status)status.textContent="Thank you. Your message has been sent to Clinova administration.";
-}
-</script>
-</body></html>');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Clinova admin summary</title><style>body{font:13px Arial;padding:24px;color:#173247}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body><h1>Clinova · Admin summary</h1><p>'+new Date().toLocaleString()+'</p>'+content+'</body></html>');
   w.document.close();w.focus();w.print()
  };
 function clinovaHomePrompt(value){const input=document.getElementById('clinovaHomeAsk');if(input){input.value=value;input.focus();}}
@@ -3421,6 +3287,137 @@ async function tsSubmitProduct(id){
  }
  const {error}=await sb.from("clinova_products").update({status:"review"}).eq("id",id).eq("owner_id",currentUser.id);
  if(error){toast("Could not submit product: "+error.message);return}toast("Product submitted for administrator review. It is not published yet.");await tsLoadProducts();
+}
+</script>
+<script id="clinova-live-health-news">
+let cvHealthNewsState={articles:[],sources:[],updatedAt:0,stale:false};
+let cvHealthNewsPromise=null,cvHealthNewsBootTries=0;
+function cvNewsEscape(value){return String(value||"").replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function cvNewsDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?"Date not supplied":d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}
+function cvNewsCacheRead(){try{const x=JSON.parse(sessionStorage.getItem("cv-health-news-cache")||"null");if(x&&Array.isArray(x.articles)&&Date.now()-Number(x.cachedAt||0)<1800000)return x;}catch(e){}return null;}
+function cvNewsCacheWrite(data){try{sessionStorage.setItem("cv-health-news-cache",JSON.stringify(Object.assign({},data,{cachedAt:Date.now()})));}catch(e){}}
+function renderClinovaHealthNews(){
+ const grid=document.getElementById("cvHealthNewsGrid"),home=document.getElementById("cvHomeHealthNewsItems");
+ const query=(document.getElementById("cvHealthNewsSearch")?.value||"").trim().toLowerCase();
+ const source=document.getElementById("cvHealthNewsSource")?.value||"";
+ const filtered=cvHealthNewsState.articles.filter(function(a){return (!source||a.source_domain===source)&&(!query||(a.title+" "+a.summary+" "+a.source).toLowerCase().includes(query));});
+ if(grid)grid.innerHTML=filtered.length?filtered.map(function(a){return '<article class="cv-post"><div class="cv-post-body"><div class="cv-post-meta"><i class="cv-dot"></i>'+cvNewsEscape(a.source)+' · '+cvNewsEscape(cvNewsDate(a.published_at))+'</div><h3>'+cvNewsEscape(a.title)+'</h3>'+(a.summary?'<p>'+cvNewsEscape(a.summary)+'</p>':'')+'<div class="cv-post-action"><span>'+cvNewsEscape(a.source_domain)+'</span><a class="btn teal small" href="'+cvNewsEscape(a.url)+'" target="_blank" rel="noopener noreferrer">Read original report ↗</a></div></div></article>';}).join(""):'<div class="empty">No matching headlines. Try another search or publisher.</div>';
+ if(home){const top=cvHealthNewsState.articles.slice(0,3);home.innerHTML=top.length?top.map(function(a){return '<a class="cvh2-news-item" href="'+cvNewsEscape(a.url)+'" target="_blank" rel="noopener noreferrer"><span class="cvh2-news-date">'+cvNewsEscape(cvNewsDate(a.published_at))+' · '+cvNewsEscape(a.source)+'</span><b>'+cvNewsEscape(a.title)+'</b><small>'+cvNewsEscape(a.summary||"Open the original publisher report for details.")+'</small></a>';}).join(""):'<p class="muted">Live headlines are temporarily unavailable. Open the news center to retry.</p>';}
+ const status=document.getElementById("cvHealthNewsStatus");
+ if(status){const d=cvHealthNewsState.updatedAt?new Date(cvHealthNewsState.updatedAt).toLocaleString():"not yet updated";status.textContent=(cvHealthNewsState.stale?"Showing cached headlines · ":"Updated: ")+d+" · "+cvHealthNewsState.articles.length+" verified-source items.";}
+ const sources=document.getElementById("cvHealthNewsSources");
+ if(sources)sources.textContent=cvHealthNewsState.sources.map(function(s){return s.source+": "+(s.status==="ok"?s.items+" items":"temporarily unavailable");}).join(" · ");
+}
+async function loadClinovaHealthNews(force){
+ force=Boolean(force);
+ if(cvHealthNewsPromise&&!force)return cvHealthNewsPromise;
+ if(!force&&cvHealthNewsState.articles.length&&Date.now()-cvHealthNewsState.updatedAt<300000){renderClinovaHealthNews();return;}
+ if(!force&&!cvHealthNewsState.articles.length){const cached=cvNewsCacheRead();if(cached){cvHealthNewsState={articles:cached.articles,sources:cached.sources||[],updatedAt:cached.updatedAt||cached.cachedAt,stale:true};renderClinovaHealthNews();}}
+ if(typeof sb==="undefined"||!sb){
+  const status=document.getElementById("cvHealthNewsStatus");if(status)status.textContent="Connecting to Clinova…";
+  if(cvHealthNewsBootTries++<5)setTimeout(function(){loadClinovaHealthNews(force);},1200);
+  return;
+ }
+ const status=document.getElementById("cvHealthNewsStatus");if(status&&!cvHealthNewsState.articles.length)status.textContent="Fetching current headlines from NIH, CDC and FDA…";
+ cvHealthNewsPromise=(async function(){
+  try{
+   const result=await sb.functions.invoke("clinova-health-news");
+   if(result.error)throw result.error;
+   const data=result.data;
+   if(!data||!Array.isArray(data.articles))throw new Error("The news service returned an invalid response.");
+   cvHealthNewsState={articles:data.articles,sources:Array.isArray(data.sources)?data.sources:[],updatedAt:Date.now(),stale:false};
+   cvNewsCacheWrite(cvHealthNewsState);
+  }catch(error){
+   console.warn("Clinova live health news:",error);
+   if(!cvHealthNewsState.articles.length){const cached=cvNewsCacheRead();if(cached)cvHealthNewsState={articles:cached.articles,sources:cached.sources||[],updatedAt:cached.updatedAt||cached.cachedAt,stale:true};}
+   if(!cvHealthNewsState.articles.length){cvHealthNewsState={articles:[],sources:[],updatedAt:0,stale:true};if(status)status.textContent="Official news feeds are temporarily unavailable. Please retry later; no placeholder headlines are shown.";}
+  }finally{cvHealthNewsPromise=null;renderClinovaHealthNews();}
+ })();
+ return cvHealthNewsPromise;
+}
+document.addEventListener("DOMContentLoaded",function(){loadClinovaHealthNews();});
+</script>
+<script id="clinova-student-areas">
+async function cvLoadStudentDashboard(){
+ const status=document.getElementById("cvStudentDashStatus"),box=document.getElementById("cvStudentDashSubscriptions");
+ if(!currentUser){if(status)status.textContent="Sign in to view your personal learning dashboard.";if(box)box.innerHTML='<div class="empty">Sign in to continue.</div>';return;}
+ if(!sb){if(status)status.textContent="Connecting to Clinova…";return;}
+ if(status)status.textContent="Loading your account and learning activity…";
+ try{
+  const results=await Promise.all([
+   sb.from("clinova_student_profiles").select("display_name,discipline,study_year").eq("user_id",currentUser.id).maybeSingle(),
+   sb.from("clinova_subscriptions").select("product_code,status,starts_at,ends_at").eq("user_id",currentUser.id).order("ends_at",{ascending:false}).limit(12),
+   sb.from("clinova_learning_progress").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id)
+  ]);
+  const profile=results[0].data||{},subs=results[1].data||[],completed=results[2].count;
+  const name=profile.display_name||currentUser.user_metadata?.full_name||currentUser.email||"Student";
+  document.getElementById("cvStudentDashWelcome").textContent="Welcome, "+name+". Your progress and learning access are shown below.";
+  document.getElementById("cvStudentDashCompleted").textContent=completed==null?"—":String(completed);
+  document.getElementById("cvStudentDashActive").textContent=String(subs.filter(function(s){return s.status==="active"&&(!s.ends_at||new Date(s.ends_at)>new Date());}).length);
+  document.getElementById("cvStudentDashDiscipline").textContent=profile.discipline||"Not selected";
+  document.getElementById("cvStudentDashAccount").textContent=currentUser.email||"Signed in";
+  if(results[0].error)console.warn("Student profile:",results[0].error.message);
+  if(results[1].error)throw results[1].error;
+  if(results[2].error)console.warn("Learning progress:",results[2].error.message);
+  box.innerHTML=subs.length?subs.map(function(s){return '<div class="tile"><div><b>'+escapeHtml(s.product_code||"Clinova access")+'</b><small>'+escapeHtml(s.status||"unknown")+' · '+(s.ends_at?"Until "+escapeHtml(new Date(s.ends_at).toLocaleDateString()):"No end date supplied")+'</small></div><span class="cv-tag">'+(s.status==="active"?"Access":"Status")+'</span></div>';}).join(""):'<div class="empty">No subscription records yet. Free learning resources remain available.</div>';
+  if(status)status.textContent="Your dashboard is connected to your Clinova account.";
+ }catch(error){if(status)status.textContent="Could not load the full dashboard: "+(error.message||"Please retry.");if(box)box.innerHTML='<div class="notice warn">Some account information could not be loaded. Retry in a moment.</div>';}
+}
+async function cvLoadOnboarding(){
+ if(!currentUser){const s=document.getElementById("cvOnboardStatus");if(s)s.textContent="Sign in to save your learning pathway.";return;}
+ if(!sb)return;
+ const {data,error}=await sb.from("clinova_student_profiles").select("display_name,discipline,study_year").eq("user_id",currentUser.id).maybeSingle();
+ if(error){console.warn("Onboarding profile:",error.message);return;}
+ if(data){document.getElementById("cvOnboardName").value=data.display_name||"";document.getElementById("cvOnboardDiscipline").value=data.discipline||"Medicine";document.getElementById("cvOnboardYear").value=data.study_year||"";}
+ else{document.getElementById("cvOnboardName").value=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"";}
+}
+async function cvSaveOnboarding(){
+ const status=document.getElementById("cvOnboardStatus");
+ if(!currentUser){if(status)status.textContent="Sign in first.";openAuth();return;}
+ const payload={user_id:currentUser.id,display_name:document.getElementById("cvOnboardName").value.trim()||null,discipline:document.getElementById("cvOnboardDiscipline").value,study_year:document.getElementById("cvOnboardYear").value||null,updated_at:new Date().toISOString()};
+ if(status)status.textContent="Saving your pathway…";
+ const {error}=await sb.from("clinova_student_profiles").upsert(payload,{onConflict:"user_id"});
+ if(error){if(status)status.textContent="Could not save: "+error.message;return;}
+ try{localStorage.setItem("clinova-discipline",payload.discipline);}catch(e){}
+ if(status)status.textContent="Your learning pathway has been saved.";
+}
+async function cvLoadSettings(){
+ const status=document.getElementById("cvSettingsStatus");
+ if(!currentUser){if(status)status.textContent="Sign in to manage your profile.";return;}
+ if(!sb)return;
+ const {data,error}=await sb.from("clinova_student_profiles").select("display_name,bio,discipline,study_year").eq("user_id",currentUser.id).maybeSingle();
+ if(error){if(status)status.textContent="Could not load profile: "+error.message;return;}
+ document.getElementById("cvSettingsName").value=data?.display_name||currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"";
+ document.getElementById("cvSettingsBio").value=data?.bio||"";
+ document.getElementById("cvSettingsDiscipline").value=data?.discipline||"Medicine";
+ document.getElementById("cvSettingsYear").value=data?.study_year||"";
+ let theme="system";try{theme=localStorage.getItem("clinova-appearance")||"system"}catch(e){}
+ document.getElementById("cvSettingsTheme").value=theme;
+ if(status)status.textContent="Profile loaded.";
+}
+async function cvSaveSettings(){
+ const status=document.getElementById("cvSettingsStatus");
+ if(!currentUser){if(status)status.textContent="Sign in first.";openAuth();return;}
+ const payload={user_id:currentUser.id,display_name:document.getElementById("cvSettingsName").value.trim()||null,bio:document.getElementById("cvSettingsBio").value.trim()||null,discipline:document.getElementById("cvSettingsDiscipline").value,study_year:document.getElementById("cvSettingsYear").value||null,updated_at:new Date().toISOString()};
+ if(status)status.textContent="Saving profile…";
+ const {error}=await sb.from("clinova_student_profiles").upsert(payload,{onConflict:"user_id"});
+ if(error){if(status)status.textContent="Could not save profile: "+error.message;return;}
+ try{localStorage.setItem("clinova-discipline",payload.discipline);}catch(e){}
+ if(status)status.textContent="Profile saved successfully.";
+}
+async function cvSettingsSignOut(){if(!sb)return;const {error}=await sb.auth.signOut();if(error){toast("Could not sign out: "+error.message);return;}currentUser=null;currentRole="guest";go("home");toast("Signed out.");}
+</script>
+<script id="clinova-feedback-submit">
+async function cvSubmitStudentFeedback(){
+ const status=document.getElementById("cvFeedbackStatus"),message=document.getElementById("cvFeedbackMessage")?.value.trim();
+ if(!currentUser){if(status)status.textContent="Sign in before sending feedback.";openAuth();return;}
+ if(!message||message.length<8){if(status)status.textContent="Please provide a little more detail (at least 8 characters).";return;}
+ if(status)status.textContent="Sending your message securely…";
+ const payload={user_id:currentUser.id,discipline:document.getElementById("cvSettingsDiscipline")?.value||null,study_year:document.getElementById("cvSettingsYear")?.value||null,feedback_type:document.getElementById("cvFeedbackType").value,message,contact_email:document.getElementById("cvFeedbackEmail").value.trim()||currentUser.email||null};
+ const {error}=await sb.from("clinova_student_feedback").insert(payload);
+ if(error){if(status)status.textContent="Could not send feedback: "+error.message;return;}
+ document.getElementById("cvFeedbackMessage").value="";
+ if(status)status.textContent="Thank you. Your message has been sent to Clinova administration.";
 }
 </script>
 </body></html>
