@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, clinova-redesign-staging]
   pull_request:
-    branches: [main]
+    branches: [main, clinova-redesign-staging]
   workflow_dispatch:
   schedule:
     - cron: "30 1 * * *"
@@ -39,6 +39,8 @@ jobs:
         run: deno check supabase/functions/clinova-medical-media/index.ts
       - name: Type-check administrator release Edge Function
         run: deno check supabase/functions/clinova-admin-release/index.ts
+      - name: Type-check live health news Edge Function
+        run: deno check supabase/functions/clinova-health-news/index.ts
       - name: Check HTML and inline JavaScript
         run: python scripts/check_clinova.py
       - name: Install Playwright
