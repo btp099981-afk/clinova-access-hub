@@ -16,6 +16,9 @@ const { chromium } = require('playwright');
     const homeFrame = page.frameLocator('#clinovaApprovedHomeFrame');
     await homeFrame.locator('#mobile-menu-btn').waitFor({ state: 'visible' });
     await homeFrame.locator('footer').waitFor({ state: 'visible' });
+    await page.locator('#cvGlobalAudioPlayer').waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('#cvGlobalAudioToggle').waitFor({ state: 'visible' });
+    await page.locator('#cvGlobalAudioNext').waitFor({ state: 'visible' });
     await page.waitForFunction(() => {
       const frame = document.getElementById('clinovaApprovedHomeFrame');
       const doc = frame?.contentDocument;
