@@ -15,13 +15,21 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
     const homeFrame = page.frameLocator('#clinovaApprovedHomeFrame');
     await homeFrame.locator('#mobile-menu-btn').waitFor({ state: 'visible' });
+    await homeFrame.locator('footer').waitFor({ state: 'visible' });
+    await page.waitForTimeout(150);
+    const homeTruth = await homeFrame.locator('body').innerText();
+    if (homeTruth.includes('+1000') || homeTruth.includes('+50') ||
+        homeTruth.includes('Google Play') || homeTruth.includes('مساعد Clinova الذكي')) {
+      throw new Error('Approved homepage still displays unverified demo claims.');
+    }
+    const notificationBadgeVisible = await homeFrame.locator('button[aria-label="الإشعارات"] .absolute').isVisible().catch(() => false);
+    if (notificationBadgeVisible) throw new Error('Demo notification count is still visible.');
 
     // The approved Stitch homepage owns its mobile drawer and routes into the authenticated app.
     await homeFrame.locator('#mobile-menu-btn').click();
     await homeFrame.locator('#sidebar:not(.hidden)').waitFor({ state: 'visible' });
     const stitchDrawerVisible = await homeFrame.locator('#sidebar').evaluate(el => getComputedStyle(el).display !== 'none');
     if (!stitchDrawerVisible) throw new Error('Approved Stitch mobile drawer did not open.');
-    await homeFrame.locator('#mobile-menu-btn').click();
     await homeFrame.locator('a[href="#courses"]').click();
     await page.locator('#page-courses.page.active').waitFor({ state: 'visible' });
     await page.evaluate(() => go('home'));
