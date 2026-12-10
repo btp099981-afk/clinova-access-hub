@@ -71,3 +71,9 @@ The source Stitch HTML file itself is preserved unchanged; integration behaviour
 ## Latest validation
 
 GitHub Actions quality run `48645613446` (run number 589) has passed the Deno checks and `scripts/check_clinova.py` HTML/inline-JavaScript validation. Playwright mobile navigation and interaction testing was still running at the last check. The latest metrics-only follow-up commit was made after the run began, so a successful run against the exact latest SHA is still required before release approval.
+
+## Public homepage metrics RPC
+
+The homepage does not expose private student totals. A narrowly scoped `public.clinova_public_content_metrics()` RPC returns only the aggregate counts of published lessons and published products. It is `SECURITY DEFINER` with a fixed search path, contains no parameters or dynamic SQL, and is granted only for execution to `anon` and `authenticated`. The function's verified result at integration time was 12 published lessons and 7 published products. The migration source is `supabase/migrations/20261210190000_clinova_public_content_metrics.sql`.
+
+The news function's CORS allow-list includes the production GitHub Pages origin and the two local origins used by the staging Playwright smoke test. It remains read-only and has no service-role dependency.
