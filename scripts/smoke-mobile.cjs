@@ -53,6 +53,10 @@ const { chromium } = require('playwright');
     await homeFrame.locator('a[href="#courses"]').click();
     await page.locator('#page-courses.page.active').waitFor({ state: 'visible' });
     await page.evaluate(() => go('home'));
+    await homeFrame.locator('#mobile-menu-btn').click();
+    await homeFrame.locator('a[href="#games"]').click();
+    await page.locator('#page-playlab.page.active').waitFor({ state: 'visible' });
+    await page.evaluate(() => go('home'));
 
     // The notification control is bridged to Clinova's real updates panel; no demo count is shown.
     await homeFrame.locator('button[aria-label="الإشعارات"]').click();
