@@ -2847,11 +2847,12 @@ let cvAudioPlaylist=[],cvAudioIndex=0,cvAudioElement=null,cvAudioAutoTried=false
 function cvAudioPlayer(){
  let bar=$('cvGlobalAudioPlayer');
  if(!bar){bar=document.createElement('aside');bar.id='cvGlobalAudioPlayer';bar.className='cv-global-audio';bar.setAttribute('aria-label','Clinova music player');bar.innerHTML='<div class="cv-audio-ident"><span class="cv-audio-disc">♫</span><span><b id="cvGlobalAudioTitle">Clinova Audio</b><small id="cvGlobalAudioStatus">Ready when you are</small></span><button type="button" id="cvGlobalAudioMinimize" class="cv-audio-minimize" aria-label="Minimize music player">−</button></div><div class="cv-audio-controls"><button type="button" id="cvGlobalAudioPrev" aria-label="Previous track">⏮</button><button type="button" id="cvGlobalAudioToggle" aria-label="Play music">▶</button><button type="button" id="cvGlobalAudioNext" aria-label="Next track">⏭</button><button type="button" id="cvGlobalAudioShuffle" aria-label="Shuffle playlist">🔀</button><button type="button" id="cvGlobalAudioRepeat" aria-label="Repeat current track">↻</button></div><label class="cv-audio-volume" aria-label="Music volume">♪ <input id="cvGlobalAudioVolume" type="range" min="0" max="100" value="22"></label><audio id="cvGlobalAudioElement" preload="none"></audio>';document.body.appendChild(bar)}
- cvAudioElement=$('cvGlobalAudioElement');if(!cvAudioElement.dataset.bound){cvAudioElement.dataset.bound='1';cvAudioElement.volume=.22;cvAudioElement.addEventListener('ended',()=>{if(cvAudioElement.loop){cvAudioElement.currentTime=0;cvAudioElement.play().catch(()=>{})}else cvAudioNext(true)});cvAudioElement.addEventListener('play',()=>cvAudioStatus('Now playing'));cvAudioElement.addEventListener('pause',()=>{if(!cvAudioElement.ended)cvAudioStatus('Paused')});$('cvGlobalAudioToggle').addEventListener('click',cvAudioToggle);$('cvGlobalAudioNext').addEventListener('click',()=>cvAudioNext(false));$('cvGlobalAudioPrev').addEventListener('click',cvAudioPrevious);$('cvGlobalAudioRepeat').addEventListener('click',()=>{cvAudioElement.loop=!cvAudioElement.loop;$('cvGlobalAudioRepeat').classList.toggle('active',cvAudioElement.loop);cvAudioStatus(cvAudioElement.loop?'Repeat current track':'Playlist mode')});$('cvGlobalAudioShuffle').addEventListener('click',()=>{cvAudioShuffle=!cvAudioShuffle;$('cvGlobalAudioShuffle').classList.toggle('active',cvAudioShuffle);cvAudioStatus(cvAudioShuffle?'Shuffle on':'Shuffle off')});$('cvGlobalAudioMinimize').addEventListener('click',()=>{const minimized=bar.classList.toggle('minimized'),button=$('cvGlobalAudioMinimize');button.textContent=minimized?'＋':'−';button.setAttribute('aria-label',minimized?'Expand music player':'Minimize music player')});$('cvGlobalAudioVolume').addEventListener('input',e=>{cvAudioElement.volume=Number(e.target.value)/100;cvAudioElement.muted=cvAudioElement.volume===0})}
+ cvAudioElement=$('cvGlobalAudioElement');if(!cvAudioElement.dataset.bound){cvAudioElement.dataset.bound='1';cvAudioElement.volume=.22;cvAudioElement.addEventListener('ended',()=>{if(cvAudioElement.loop){cvAudioElement.currentTime=0;cvAudioElement.play().catch(()=>{})}else cvAudioNext(true)});cvAudioElement.addEventListener('play',()=>{cvAudioStatus('Now playing');cvAudioDockState(true)});cvAudioElement.addEventListener('pause',()=>{cvAudioDockState(false);if(!cvAudioElement.ended)cvAudioStatus('Paused')});$('cvGlobalAudioToggle').addEventListener('click',cvAudioToggle);$('cvGlobalAudioNext').addEventListener('click',()=>cvAudioNext(false));$('cvGlobalAudioPrev').addEventListener('click',cvAudioPrevious);$('cvGlobalAudioRepeat').addEventListener('click',()=>{cvAudioElement.loop=!cvAudioElement.loop;$('cvGlobalAudioRepeat').classList.toggle('active',cvAudioElement.loop);cvAudioStatus(cvAudioElement.loop?'Repeat current track':'Playlist mode')});$('cvGlobalAudioShuffle').addEventListener('click',()=>{cvAudioShuffle=!cvAudioShuffle;$('cvGlobalAudioShuffle').classList.toggle('active',cvAudioShuffle);cvAudioStatus(cvAudioShuffle?'Shuffle on':'Shuffle off')});$('cvGlobalAudioMinimize').addEventListener('click',()=>{const minimized=bar.classList.toggle('minimized'),button=$('cvGlobalAudioMinimize');button.textContent=minimized?'＋':'−';button.setAttribute('aria-label',minimized?'Expand music player':'Minimize music player')});$('cvGlobalAudioVolume').addEventListener('input',e=>{cvAudioElement.volume=Number(e.target.value)/100;cvAudioElement.muted=cvAudioElement.volume===0})}
 }
+function cvAudioDockState(active){const b=$('clinova-music-toggle');if(!b)return;b.setAttribute('aria-pressed',active?'true':'false');b.setAttribute('aria-label',active?'إيقاف الموسيقى':'تشغيل الموسيقى');const label=$('clinova-music-label');if(label)label.textContent=active?'إيقاف الموسيقى':'تشغيل الموسيقى'}
 function cvAudioStatus(text){const el=$('cvGlobalAudioStatus');if(el)el.textContent=text}
 function cvAudioSelect(index,autoplay){if(!cvAudioPlaylist.length)return;cvAudioIndex=(index+cvAudioPlaylist.length)%cvAudioPlaylist.length;const t=cvAudioPlaylist[cvAudioIndex];cvAudioPlayer();cvAudioElement.src=t.url;$('cvGlobalAudioTitle').textContent=t.title;$('cvGlobalAudioToggle').textContent='▶';cvAudioStatus('Track '+(cvAudioIndex+1)+' of '+cvAudioPlaylist.length);if(autoplay)cvAudioElement.play().then(()=>{$('cvGlobalAudioToggle').textContent='Ⅱ'}).catch(()=>{cvAudioStatus('Tap ▶ to start music');$('cvGlobalAudioToggle').textContent='▶'})}
-function cvAudioToggle(){if(!cvAudioPlaylist.length){cvAudioStatus('No published platform music yet');return}if(cvAudioElement.paused){localStorage.removeItem('clinovaMusicOff');if(!cvAudioElement.src)cvAudioSelect(cvAudioIndex,false);cvAudioElement.play().then(()=>{$('cvGlobalAudioToggle').textContent='Ⅱ'}).catch(()=>cvAudioStatus('Tap ▶ to allow playback'))}else{localStorage.setItem('clinovaMusicOff','1');cvAudioElement.pause();$('cvGlobalAudioToggle').textContent='▶'}}
+function cvAudioToggle(){if(!cvAudioPlaylist.length){cvAudioStatus('No published platform music yet');return}if(cvAudioElement.paused){localStorage.removeItem('clinovaMusicOff');if(!cvAudioElement.src)cvAudioSelect(cvAudioIndex,false);cvAudioElement.play().then(()=>{$('cvGlobalAudioToggle').textContent='Ⅱ';cvAudioDockState(true)}).catch(()=>{cvAudioDockState(false);cvAudioStatus('Tap ▶ to allow playback')})}else{localStorage.setItem('clinovaMusicOff','1');cvAudioElement.pause();$('cvGlobalAudioToggle').textContent='▶';cvAudioDockState(false)}}
 function cvAudioNext(fromEnded){if(!cvAudioPlaylist.length)return;let nextIndex=cvAudioIndex+1;if(cvAudioShuffle&&cvAudioPlaylist.length>1){nextIndex=Math.floor(Math.random()*cvAudioPlaylist.length);if(nextIndex===cvAudioIndex)nextIndex=(nextIndex+1)%cvAudioPlaylist.length}cvAudioSelect(nextIndex,true)}
 function cvAudioPrevious(){if(!cvAudioPlaylist.length)return;if(cvAudioElement.currentTime>3){cvAudioElement.currentTime=0;return}cvAudioSelect(cvAudioIndex-1,true)}
 async function cvAudioLoad(){
@@ -2878,9 +2879,8 @@ async function cvAudioLoad(){
  }
  if(platform.length&&!cvAudioAutoTried){
   cvAudioAutoTried=true;
-  const optedOut=localStorage.getItem('clinovaMusicOff')==='1';
   cvAudioSelect(0,false);
-  if(!optedOut)cvAudioSelect(0,true);
+  cvAudioDockState(false);
  }
 }
 function cvAudioPlayTrack(id){const i=cvAudioPlaylist.findIndex(t=>t.id===id);if(i>=0){cvAudioSelect(i,true);return}cvAudioStatus('This track is assigned to PlayLab.')}
@@ -2902,7 +2902,7 @@ async function cvAudioUpload(){
 async function cvAudioSetActive(id,is_active){if(!isAdmin())return;const {error}=await sb.from('clinova_audio_tracks').update({is_active}).eq('id',id);if(error)alert(error.message);await cvAudioLoad()}
 async function cvAudioDelete(id,path){if(!isAdmin()||!confirm('حذف هذا المقطع الصوتي نهائياً؟'))return;const a=await sb.from('clinova_audio_tracks').delete().eq('id',id);if(a.error){alert(a.error.message);return}await sb.storage.from(bucket).remove([path]);await cvAudioLoad()}
 document.addEventListener('click',function(e){const play=e.target.closest('[data-audio-id]');if(play){cvAudioPlayTrack(play.dataset.audioId);return}const active=e.target.closest('[data-audio-active]');if(active){cvAudioSetActive(active.dataset.audioActive,active.dataset.active==='true');return}const del=e.target.closest('[data-audio-delete]');if(del)cvAudioDelete(del.dataset.audioDelete,del.dataset.path)});
-window.cvAudioLoad=cvAudioLoad;window.cvAudioUpload=cvAudioUpload;window.cvAudioSetActive=cvAudioSetActive;window.cvAudioDelete=cvAudioDelete;window.cvAudioPlayTrack=cvAudioPlayTrack;
+window.cvAudioLoad=cvAudioLoad;window.cvAudioUpload=cvAudioUpload;window.cvAudioSetActive=cvAudioSetActive;window.cvAudioDelete=cvAudioDelete;window.cvAudioPlayTrack=cvAudioPlayTrack;window.cvAudioToggle=cvAudioToggle;window.cvAudioDockState=cvAudioDockState;
 window.addEventListener('clinova-supabase-ready',function(){cvAudioLoad()});
 document.addEventListener('DOMContentLoaded',function(){let tries=0;const boot=()=>{if(typeof sb!=='undefined'&&sb){cvAudioLoad();return}if(++tries<60)setTimeout(boot,500)};boot()});
 })();
@@ -3430,5 +3430,25 @@ window.cvSubmitFeedbackFromHome=async function(message){
 };
 if(currentPage==="home")document.body.classList.add("cv-approved-home-active");
 const cvInitialHomeFrame=document.getElementById("clinovaApprovedHomeFrame");if(cvInitialHomeFrame&&cvInitialHomeFrame.contentDocument&&cvInitialHomeFrame.contentDocument.readyState==="complete")cvWireApprovedHomeFrame();
+</script>
+<style id="clinova-app-quick-controls">
+#clinova-quick-dock{position:fixed;left:18px;bottom:18px;z-index:13000;display:flex;align-items:center;gap:9px;direction:rtl;font-family:system-ui,sans-serif}
+#clinova-quick-dock .cvq-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 15px;border:1px solid #ffffff36;border-radius:15px;background:linear-gradient(145deg,#0b2858,#061838);color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 28px #06183845;cursor:pointer;text-decoration:none}
+#clinova-quick-dock .cvq-btn:focus-visible{outline:3px solid #00b8f2;outline-offset:3px}
+#clinova-quick-dock .cvq-icon{font-size:19px;line-height:1}
+#clinova-quick-dock #clinova-music-toggle[aria-pressed="true"]{background:linear-gradient(145deg,#075985,#0054d8);border-color:#55d9ff}
+@media(max-width:520px){#clinova-quick-dock{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:7px}#clinova-quick-dock .cvq-btn{min-height:44px;padding:0 12px;border-radius:13px;font-size:12px}}
+</style>
+<nav id="clinova-quick-dock" aria-label="اختصارات Clinova">
+<a class="cvq-btn" id="clinova-games-shortcut" href="#playlab" aria-label="الانتقال إلى الألعاب التعليمية"><span class="cvq-icon" aria-hidden="true">🎮</span><span class="cvq-label">الألعاب</span></a>
+<button class="cvq-btn" id="clinova-music-toggle" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى"><span class="cvq-icon" aria-hidden="true">♫</span><span class="cvq-label" id="clinova-music-label">تشغيل الموسيقى</span></button>
+</nav>
+<script id="clinova-app-quick-controls-script">
+(function(){
+ const games=document.getElementById('clinova-games-shortcut');
+ const music=document.getElementById('clinova-music-toggle');
+ if(games)games.addEventListener('click',function(event){event.preventDefault();if(typeof go==='function')go('playlab');else location.hash='playlab';});
+ if(music)music.addEventListener('click',function(){if(typeof window.cvAudioToggle==='function')window.cvAudioToggle();});
+})();
 </script>
 </body></html>
