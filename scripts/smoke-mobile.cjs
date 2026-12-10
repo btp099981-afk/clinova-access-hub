@@ -16,7 +16,11 @@ const { chromium } = require('playwright');
     const homeFrame = page.frameLocator('#clinovaApprovedHomeFrame');
     await homeFrame.locator('#mobile-menu-btn').waitFor({ state: 'visible' });
     await homeFrame.locator('footer').waitFor({ state: 'visible' });
-    await page.waitForTimeout(150);
+    await page.waitForFunction(() => {
+      const frame = document.getElementById('clinovaApprovedHomeFrame');
+      const doc = frame?.contentDocument;
+      return !!doc && [...doc.querySelectorAll('h2')].some(el => el.textContent.includes('مساعد Clinova للدراسة'));
+    }, null, { timeout: 7000 });
     const homeTruth = await homeFrame.locator('body').innerText();
     if (homeTruth.includes('+1000') || homeTruth.includes('+50') ||
         homeTruth.includes('Google Play') || homeTruth.includes('مساعد Clinova الذكي')) {
@@ -87,6 +91,20 @@ const { chromium } = require('playwright');
     if (themeBefore === themeAfter) {
       throw new Error('Theme toggle did not change the page appearance.');
     }
+
+    // The new internal routes exist and administrator access is denied to a guest.
+    await page.evaluate(() => go('health-news'));
+    await page.locator('#page-health-news.page.active').waitFor({ state: 'visible' });
+    await page.locator('#cvHealthNewsSearch').waitFor({ state: 'visible' });
+    await page.locator('#cvHealthNewsSource').selectOption('nih.gov');
+    await page.evaluate(() => go('student-dashboard'));
+    await page.locator('#page-student-dashboard.page.active').waitFor({ state: 'visible' });
+    await page.evaluate(() => go('onboarding'));
+    await page.locator('#page-onboarding.page.active').waitFor({ state: 'visible' });
+    await page.evaluate(() => go('settings'));
+    await page.locator('#page-settings.page.active').waitFor({ state: 'visible' });
+    await page.evaluate(() => go('dashboard'));
+    await page.locator('#page-student-dashboard.page.active').waitFor({ state: 'visible' });
 
     // Navigate to PlayLab and verify readable card headings.
     await page.locator('#cvMenuToggle').click();
