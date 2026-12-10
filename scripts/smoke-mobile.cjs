@@ -13,27 +13,21 @@ const { chromium } = require('playwright');
 
   try {
     await page.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
-    await page.locator('#cvMenuToggle').waitFor({ state: 'visible' });
+    const homeFrame = page.frameLocator('#clinovaApprovedHomeFrame');
+    await homeFrame.locator('#mobile-menu-btn').waitFor({ state: 'visible' });
 
-    // Drawer, mobile account access, and in-drawer search.
-    await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar.open').waitFor({ state: 'visible' });
-    await page.locator('#cvDrawerSearch').waitFor({ state: 'visible' });
-    await page.locator('#cvMobileAccount').waitFor({ state: 'visible' });
-    await page.locator('#cvDrawerSearch').fill('cardiology');
-    await page.locator('#cvDrawerSearch').press('Enter');
-    await page.locator('#cvGlobalSearchResults').waitFor({ state: 'visible' });
-    await page.locator('#cvSidebar:not(.open)').waitFor({ state: 'visible' });
-    const drawerSearch = await page.evaluate(() => ({
-      activePage: document.querySelector('.page.active')?.id,
-      resultsVisible: !document.getElementById('cvGlobalSearchResults')?.hidden
-    }));
-    if (drawerSearch.activePage !== 'page-home' || !drawerSearch.resultsVisible) {
-      throw new Error('Drawer search did not show inline results on the current page: ' + JSON.stringify(drawerSearch));
-    }
+    // The approved Stitch homepage owns its mobile drawer and routes into the authenticated app.
+    await homeFrame.locator('#mobile-menu-btn').click();
+    await homeFrame.locator('#sidebar:not(.hidden)').waitFor({ state: 'visible' });
+    const stitchDrawerVisible = await homeFrame.locator('#sidebar').evaluate(el => getComputedStyle(el).display !== 'none');
+    if (!stitchDrawerVisible) throw new Error('Approved Stitch mobile drawer did not open.');
+    await homeFrame.locator('#mobile-menu-btn').click();
+    await homeFrame.locator('a[href="#courses"]').click();
+    await page.locator('#page-courses.page.active').waitFor({ state: 'visible' });
+    await page.evaluate(() => go('home'));
 
-    // The notification bell must open a real, accessible updates panel.
-    await page.locator('.cv-notification').click();
+    // The notification control is bridged to Clinova's real updates panel; no demo count is shown.
+    await homeFrame.locator('button[aria-label="الإشعارات"]').click();
     await page.locator('#cvNotifyOverlay').waitFor({ state: 'visible' });
     const notifyText = await page.locator('#cvNotifyOverlay').innerText();
     if (!notifyText.includes('Sign in to view') && !notifyText.includes('Recent updates')) {
@@ -42,17 +36,29 @@ const { chromium } = require('playwright');
     await page.locator('#cvNotifyOverlay [data-close]').click();
     await page.locator('#cvNotifyOverlay').waitFor({ state: 'detached' });
 
-    // Mobile account entry opens the sign-in modal from the drawer.
-    await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar.open').waitFor({ state: 'visible' });
-    await page.locator('#cvMobileAccount').click();
+    // Account entry in the Stitch header opens Supabase sign-in for guests.
+    await homeFrame.locator('button[aria-label="حسابي"]').click();
     await page.locator('#authModal:not(.hidden)').waitFor({ state: 'visible' });
     await page.locator('#authModal .page-title button').click();
     await page.locator('#authModal.hidden').waitFor({ state: 'attached' });
 
-    // Verify account controls in a true desktop context; guests should see Sign in, not a private profile menu.
+    // Homepage search routes into the real catalogue search instead of a dead anchor.
+    const homeSearch = homeFrame.locator('input[type="search"]');
+    await homeSearch.fill('cardiology');
+    await homeSearch.press('Enter');
+    await page.locator('#page-discover.page.active').waitFor({ state: 'visible' });
+    const searchState = await page.evaluate(() => ({
+      activePage: document.querySelector('.page.active')?.id,
+      searchValue: document.getElementById('productSearch')?.value
+    }));
+    if (searchState.activePage !== 'page-discover' || searchState.searchValue !== 'cardiology') {
+      throw new Error('Stitch homepage search did not reach the live catalogue: ' + JSON.stringify(searchState));
+    }
+
+    // Verify the existing account menu on a non-home app route where the app chrome is visible.
     const desktopProfilePage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await desktopProfilePage.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
+    await desktopProfilePage.evaluate(() => go('discover'));
     const profileVisible = await desktopProfilePage.locator('#userChip').isVisible();
     if (profileVisible) {
       await desktopProfilePage.locator('#userChip').click();
@@ -63,6 +69,8 @@ const { chromium } = require('playwright');
       }
     }
     await desktopProfilePage.close();
+
+    await page.evaluate(() => go('discover'));
 
     // Theme toggle changes the actual document theme.
     const themeBefore = await page.locator('html').getAttribute('data-theme');
@@ -329,35 +337,28 @@ const { chromium } = require('playwright');
       responsiveResults.push(width + 'px');
     }
 
-    // Check the reference-style home hero and specialty cards at narrow and wide widths.
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('#cvMenuToggle').click();
-    await page.locator('#cvSidebar .navitem[data-page="home"]').click();
-    await page.locator('#page-home.page.active').waitFor({ state: 'visible' });
+    // The exact approved Stitch homepage must remain responsive inside its isolated same-origin frame.
+    await page.evaluate(() => go('home'));
+    await homeFrame.locator('main').waitFor({ state: 'visible' });
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(60);
       const homeMetrics = await page.evaluate(() => {
-        // Test the active Clinova dashboard, not the retained hidden legacy hero.
-        const hero = document.querySelector('#page-home .clinova-reference-dashboard .crd-hero');
-        const specialties = document.querySelector('#page-home .clinova-reference-dashboard .crd-hero-copy');
-        const rect = el => el ? {
-          left: Math.round(el.getBoundingClientRect().left),
-          right: Math.round(el.getBoundingClientRect().right),
-          width: Math.round(el.getBoundingClientRect().width)
-        } : null;
+        const frame = document.getElementById('clinovaApprovedHomeFrame');
+        const doc = frame?.contentDocument;
+        const main = doc?.querySelector('main');
         return {
           viewport: window.innerWidth,
-          documentWidth: document.documentElement.scrollWidth,
-          hero: rect(hero),
-          specialties: rect(specialties)
+          frameWidth: Math.round(frame?.getBoundingClientRect().width || 0),
+          documentWidth: doc?.documentElement.scrollWidth || 0,
+          bodyWidth: doc?.body.scrollWidth || 0,
+          mainWidth: Math.round(main?.getBoundingClientRect().width || 0)
         };
       });
-      if (homeMetrics.documentWidth - width > 3) {
-        throw new Error('Home page overflows at ' + width + 'px: ' + JSON.stringify(homeMetrics));
-      }
-      if (!homeMetrics.hero || homeMetrics.hero.width <= 0) {
-        throw new Error('Reference-style home hero is not visible at ' + width + 'px.');
+      if (homeMetrics.frameWidth <= 0 || homeMetrics.frameWidth - width > 3 ||
+          homeMetrics.documentWidth - homeMetrics.frameWidth > 3 ||
+          homeMetrics.bodyWidth - homeMetrics.frameWidth > 3 || homeMetrics.mainWidth <= 0) {
+        throw new Error('Approved Stitch homepage overflow or visibility issue at ' + width + 'px: ' + JSON.stringify(homeMetrics));
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
