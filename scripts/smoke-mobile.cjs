@@ -34,9 +34,16 @@ const { chromium } = require('playwright');
       return values && values[0]?.textContent.startsWith('+') && values[1]?.textContent.startsWith('+');
     }, null, { timeout: 12000 });
     await page.waitForFunction(() => {
-      return typeof cvHealthNewsState !== 'undefined' &&
-        (cvHealthNewsState.articles.length > 0 || cvHealthNewsState.stale === true);
-    }, null, { timeout: 16000 });
+      return typeof cvHealthNewsState !== 'undefined' && cvHealthNewsState.articles.length > 0;
+    }, null, { timeout: 22000 });
+    const liveNewsCheck = await page.evaluate(() => ({
+      articleCount: cvHealthNewsState.articles.length,
+      sourceCount: cvHealthNewsState.sources.length,
+      sourceNames: cvHealthNewsState.sources.map(source => source.source)
+    }));
+    if (liveNewsCheck.articleCount < 1 || liveNewsCheck.sourceCount < 1) {
+      throw new Error('Health news did not return verified live headlines: ' + JSON.stringify(liveNewsCheck));
+    }
 
     // The approved Stitch homepage owns its mobile drawer and routes into the authenticated app.
     await homeFrame.locator('#mobile-menu-btn').click();
