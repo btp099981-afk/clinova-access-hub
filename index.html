@@ -3335,11 +3335,11 @@ async function cvUpdateApprovedHomeMetrics(){
  const values=doc.querySelectorAll("footer .leading-tight > div.font-display");
  const labels=doc.querySelectorAll('footer .leading-tight > div[data-design-text-token="body-sm"]');
  if(values[0])values[0].textContent="—";if(values[1])values[1].textContent="—";
- if(labels[0])labels[0].textContent="طالب مسجل";if(labels[1])labels[1].textContent="منتج تعليمي منشور";
+ if(labels[0])labels[0].textContent="درس منشور";if(labels[1])labels[1].textContent="منتج تعليمي منشور";
  if(typeof sb==="undefined"||!sb){if(cvHomeMetricsRetries++<5)setTimeout(cvUpdateApprovedHomeMetrics,1200);return;}
  try{
   const results=await Promise.all([
-   sb.from("clinova_student_profiles").select("user_id",{count:"exact",head:true}),
+   sb.from("clinova_learning_lessons").select("id",{count:"exact",head:true}).eq("status","published"),
    sb.from("clinova_products").select("id",{count:"exact",head:true}).eq("status","published")
   ]);
   if(values[0])values[0].textContent=results[0].error?"—":"+"+String(results[0].count??0);
