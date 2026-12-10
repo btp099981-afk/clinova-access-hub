@@ -3317,6 +3317,25 @@ function cvRenderApprovedHomeNews(){
   cards[0].parentElement.appendChild(note);
  }
 }
+
+async function cvUpdateApprovedHomeMetrics(){
+ const frame=document.getElementById("clinovaApprovedHomeFrame"),doc=frame&&frame.contentDocument;
+ if(!doc)return;
+ if(typeof sb==="undefined"||!sb){setTimeout(cvUpdateApprovedHomeMetrics,1200);return;}
+ try{
+  const results=await Promise.all([
+   sb.from("clinova_student_profiles").select("user_id",{count:"exact",head:true}),
+   sb.from("clinova_products").select("id",{count:"exact",head:true}).eq("status","published")
+  ]);
+  const values=doc.querySelectorAll("footer .leading-tight > div.font-display");
+  const labels=doc.querySelectorAll('footer .leading-tight > div[data-design-text-token="body-sm"]');
+  if(values[0])values[0].textContent=results[0].error?"—":"+"+String(results[0].count??0);
+  if(values[1])values[1].textContent=results[1].error?"—":"+"+String(results[1].count??0);
+  if(labels[0])labels[0].textContent="طالب مسجل";
+  if(labels[1])labels[1].textContent="منتج تعليمي منشور";
+ }catch(error){console.warn("Clinova homepage metrics:",error);}
+}
+
 window.cvWireApprovedHomeFrame=function(){
  const frame=document.getElementById("clinovaApprovedHomeFrame");
  if(!frame)return;
@@ -3348,9 +3367,10 @@ window.cvWireApprovedHomeFrame=function(){
   const text=(button.innerText||button.textContent||"").replace(/\s+/g," ").trim();
   const label=button.getAttribute("aria-label")||"";
   if(label==="حسابي"||text.includes("حسابي")||label.toLowerCase()==="account"){
-   button.addEventListener("click",function(){parentWindow.openAuth();});return;
+   button.addEventListener("click",function(){if(currentUser)parentWindow.go("student-dashboard");else parentWindow.openAuth();});return;
   }
   if(label==="الإشعارات"||label.toLowerCase()==="notifications"){
+   const badge=button.querySelector(".absolute");if(badge)badge.style.display="none";
    button.addEventListener("click",function(){if(parentWindow.cvOpenNotifications)parentWindow.cvOpenNotifications();else parentWindow.go("student-dashboard");});return;
   }
   let route="";
@@ -3368,7 +3388,7 @@ window.cvWireApprovedHomeFrame=function(){
  if(form)form.addEventListener("submit",function(event){event.preventDefault();const input=form.querySelector("input,textarea");const message=(input?.value||"").trim();if(parentWindow.cvSubmitFeedbackFromHome)parentWindow.cvSubmitFeedbackFromHome(message);});
  const search=doc.querySelector('input[type="search"]');
  if(search)search.addEventListener("keydown",function(event){if(event.key==="Enter"){event.preventDefault();parentWindow.go("discover");const target=parentWindow.document.getElementById("productSearch");if(target){target.value=search.value;target.dispatchEvent(new parentWindow.Event("input",{bubbles:true}));}}});
- cvRenderApprovedHomeNews();
+ cvRenderApprovedHomeNews();cvUpdateApprovedHomeMetrics();const assistantStatus=[...doc.querySelectorAll("span")].find(function(el){return el.textContent.trim()==="متصل";});if(assistantStatus)assistantStatus.textContent="توجيه للمحتوى";
 };
 window.cvSubmitFeedbackFromHome=async function(message){
  if(!currentUser){openAuth();toast("Sign in to send your suggestion.");return;}
@@ -3378,5 +3398,6 @@ window.cvSubmitFeedbackFromHome=async function(message){
  toast("Thank you. Your suggestion was sent to Clinova.");
 };
 if(currentPage==="home")document.body.classList.add("cv-approved-home-active");
+const cvInitialHomeFrame=document.getElementById("clinovaApprovedHomeFrame");if(cvInitialHomeFrame&&cvInitialHomeFrame.contentDocument&&cvInitialHomeFrame.contentDocument.readyState==="complete")cvWireApprovedHomeFrame();
 </script>
 </body></html>
