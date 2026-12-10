@@ -3306,6 +3306,17 @@ function cvRenderApprovedHomeNews(){
  const doc=frame&&frame.contentDocument;
  if(!doc||typeof cvHealthNewsState==="undefined")return;
  const cards=[...doc.querySelectorAll('a[href^="#news-"]')];
+ const oldNote=doc.getElementById("cvHomeNewsUnavailable");
+ if(!cvHealthNewsState.articles.length){
+  cards.forEach(function(a){a.style.display="none";});
+  if(cards.length&&!oldNote){
+   const note=doc.createElement("p");note.id="cvHomeNewsUnavailable";
+   note.textContent="الأخبار المباشرة غير متاحة مؤقتاً. افتح مركز الأخبار للمحاولة مرة أخرى.";
+   note.setAttribute("dir","rtl");cards[0].parentElement.appendChild(note);
+  }
+  return;
+ }
+ if(oldNote)oldNote.remove();
  cards.forEach(function(a,index){
   const item=cvHealthNewsState.articles[index];
   if(!item){a.style.display="none";return;}
@@ -3315,10 +3326,6 @@ function cvRenderApprovedHomeNews(){
   if(date)date.textContent=cvNewsDate(item.published_at)+" · "+item.source;
   const img=a.querySelector("img");if(img){img.alt=item.title;img.style.display="none";}
  });
- if(cards.length&&!cvHealthNewsState.articles.length){
-  const note=doc.createElement("p");note.textContent="الأخبار المباشرة غير متاحة مؤقتاً. افتح مركز الأخبار للمحاولة مرة أخرى.";note.setAttribute("dir","rtl");
-  cards[0].parentElement.appendChild(note);
- }
 }
 
 async function cvUpdateApprovedHomeMetrics(){
