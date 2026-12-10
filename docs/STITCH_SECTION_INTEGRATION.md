@@ -55,25 +55,39 @@ The function is read-only and has no service-role key or external API secret. Br
 
 - Supabase project status: `ACTIVE_HEALTHY`.
 - Public tables inspected: RLS enabled on the inspected tables.
-- `clinova-health-news`: deployment succeeded; Supabase reports `ACTIVE`, version 1, JWT verification disabled for this read-only public feed.
-- GitHub Actions quality run for staging commit `d104b81dcd4e4d47970c3897d4ca41707574b133`: run `48645002101` was in progress at the last check. Do not treat the release candidate as fully verified until this run completes successfully.
-- The external RSS response itself still needs a live browser/API smoke test from the deployed GitHub Pages origin; the current execution environment could not resolve the Supabase host for a direct network test.
+- `clinova-health-news`: Supabase reports `ACTIVE`, version 3, with JWT verification disabled for this read-only feed. The browser smoke test on the staging origin required and received at least one live headline from the configured official feeds.
+- The feed function allows the production GitHub Pages origin plus the two local origins used by CI. The production origin itself remains untested until the admin-approved release.
+- The public metrics RPC is applied in Supabase and its execute permissions for `anon` and `authenticated` were verified.
 
 
 ## Approved homepage preservation
 
 The exact approved Stitch homepage source was copied from `stitch-design-delivery/stitch-design/clinova-stitch.html` into this staging branch at `stitch-design/clinova-stitch.html` (source blob `c4559940b73444a4d64841dab125d98efa86c0df`). The app's `page-home` now displays that file in a same-origin iframe. This keeps its Tailwind styles isolated from the legacy application CSS and avoids re-creating the approved visual design with different markup.
 
-The parent application bridge maps the Stitch navigation links and calls to the existing authenticated routes. The home news cards are populated from the live health-news function. The footer's student/product metrics are loaded from Supabase rather than displaying the design's sample `+1000` and `+50` claims. The sample notification badge is hidden, and the assistant status no longer claims a live AI connection.
+The parent application bridge maps the Stitch navigation links and calls to the existing authenticated routes, including a Games shortcut into PlayLab. The home news cards are populated from the live health-news function. The footer's published-lesson/product metrics are loaded through the public-safe Supabase RPC rather than displaying the design's sample `+1000` and `+50` claims. The sample notification badge is hidden, the install CTA calls the PWA installer instead of claiming a Play Store listing, and the assistant is labelled as a study-navigation helper rather than a connected AI model.
 
 The source Stitch HTML file itself is preserved unchanged; integration behaviour lives in the parent app.
 
 ## Latest validation
 
-GitHub Actions quality run `48645613446` (run number 589) has passed the Deno checks and `scripts/check_clinova.py` HTML/inline-JavaScript validation. Playwright mobile navigation and interaction testing was still running at the last check. The latest metrics-only follow-up commit was made after the run began, so a successful run against the exact latest SHA is still required before release approval.
+GitHub Actions quality run `48648905195` (run number 618) for staging commit `81334b7b1402516cf2fc68a107b0e21aa7e68b6c` completed successfully. It passed all three Deno checks, HTML/inline-JavaScript validation, and Playwright tests covering the approved homepage at mobile/tablet/desktop widths, mobile drawer and route links, Games shortcut, live news article retrieval, account/auth flow, student dashboard, onboarding, settings, feedback constraint mapping, PlayLab, and the global audio player's shuffle/minimize controls.
 
 ## Public homepage metrics RPC
 
-The homepage does not expose private student totals. A narrowly scoped `public.clinova_public_content_metrics()` RPC returns only the aggregate counts of published lessons and published products. It is `SECURITY DEFINER` with a fixed search path, contains no parameters or dynamic SQL, and is granted only for execution to `anon` and `authenticated`. The function's verified result at integration time was 12 published lessons and 7 published products. The migration source is `supabase/migrations/20261210190000_clinova_public_content_metrics.sql`.
+The homepage does not expose private student totals. A narrowly scoped `public.clinova_public_content_metrics()` RPC returns only the aggregate counts of published lessons and published products. It is `SECURITY DEFINER` with a fixed search path, contains no parameters or dynamic SQL, and is granted only for execution to `anon` and `authenticated`. Its verified result at integration time was 12 published lessons and 7 published products. The migration source is `supabase/migrations/20261210190000_clinova_public_content_metrics.sql`.
 
 The news function's CORS allow-list includes the production GitHub Pages origin and the two local origins used by the staging Playwright smoke test. It remains read-only and has no service-role dependency.
+
+## Audio and games
+
+The existing global audio player remains mounted outside the homepage iframe, so it is available on the approved home and other app routes. It now supports play/pause, previous/next, volume, repeat, shuffle, and minimize/expand without autoplay. The published platform playlist is sourced from `clinova_audio_tracks`; the PlayLab audio list remains the track-browsing view. A Games shortcut was added to the Stitch sidebar and routes directly to the existing PlayLab.
+
+## Supabase constraint alignment
+
+The student profile forms now enforce the database's display-name and bio limits. Feedback values match the database's allowed `feedback_type` values, messages are limited to 10–3000 characters, and the two broader discipline labels are mapped to the exact allowed database values before insert. This avoids client-side forms that look valid but are rejected by check constraints.
+
+## Release status and remaining scope
+
+The production release gate remains admin-controlled. The `main` branch's `.github/workflows/publish-clinova.yml` was updated only to type-check the live-news function and verify the public-metrics migration is present in the candidate; no student-facing `index.html` or app UI was merged to `main`, and no production release was triggered. The Admin Dashboard release function still requires an authorized admin session and the configured `CLINOVA_GITHUB_RELEASE_TOKEN` secret; secret availability was not independently inspected.
+
+The homepage assistant currently routes students to relevant Clinova sections. It is not yet a generative AI service; that requires a separately configured AI provider/backend. The Stitch source HTML remains unchanged, and the previous homepage is retained at `backups/home-before-approved-stitch-iframe.html`.
