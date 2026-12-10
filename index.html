@@ -3357,15 +3357,15 @@ window.cvWireApprovedHomeFrame=function(){
  let overlay=doc.getElementById("cv-home-mobile-overlay");
  if(!overlay){overlay=doc.createElement("div");overlay.id="cv-home-mobile-overlay";overlay.style.cssText="display:none;position:fixed;inset:0;background:rgba(3,14,31,.62);z-index:90";doc.body.appendChild(overlay);}
  const sidebar=doc.getElementById("sidebar");
- function closeMenu(){if(!sidebar)return;sidebar.classList.add("hidden");sidebar.style.position="";sidebar.style.top="";sidebar.style.right="";sidebar.style.bottom="";sidebar.style.width="";sidebar.style.maxHeight="";sidebar.style.overflowY="";sidebar.style.zIndex="";overlay.style.display="none";}
- function openMenu(){if(!sidebar)return;sidebar.classList.remove("hidden");sidebar.style.position="fixed";sidebar.style.top="0";sidebar.style.right="0";sidebar.style.bottom="0";sidebar.style.width="min(82vw,18rem)";sidebar.style.maxHeight="100vh";sidebar.style.overflowY="auto";sidebar.style.zIndex="100";sidebar.style.display="flex";overlay.style.display="block";}
+ function closeMenu(){if(!sidebar)return;sidebar.classList.remove("cv-home-mobile-open");sidebar.classList.add("hidden");sidebar.style.position="";sidebar.style.top="";sidebar.style.right="";sidebar.style.bottom="";sidebar.style.width="";sidebar.style.maxHeight="";sidebar.style.overflowY="";sidebar.style.zIndex="";sidebar.style.display="";overlay.style.display="none";}
+ function openMenu(){if(!sidebar)return;sidebar.classList.remove("hidden");sidebar.classList.add("cv-home-mobile-open");sidebar.style.position="fixed";sidebar.style.top="0";sidebar.style.right="0";sidebar.style.bottom="0";sidebar.style.width="min(82vw,18rem)";sidebar.style.maxHeight="100vh";sidebar.style.overflowY="auto";sidebar.style.zIndex="100";sidebar.style.display="flex";overlay.style.display="block";}
  overlay.addEventListener("click",closeMenu);
  const initialBadge=doc.querySelector('button[aria-label="الإشعارات"] .absolute');if(initialBadge)initialBadge.style.display="none";
  const leafText=[...doc.querySelectorAll("p,span,div")].filter(function(el){return el.children.length===0;});
  const assistantCopy=leafText.find(function(el){return el.textContent.includes("أنا مساعدك الذكي");});if(assistantCopy)assistantCopy.textContent="مرحباً بك في Clinova! يمكنني توجيهك إلى الدروس والأدوات والأقسام المناسبة.";
  const storeLabel=leafText.find(function(el){return el.textContent.trim()==="Google Play";});if(storeLabel)storeLabel.textContent="تثبيت التطبيق";
   const mobile=doc.getElementById("mobile-menu-btn");
- if(mobile)mobile.addEventListener("click",function(){if(sidebar&&!sidebar.classList.contains("hidden"))closeMenu();else openMenu();});
+ if(mobile)mobile.addEventListener("click",function(event){event.preventDefault();if(sidebar&&sidebar.classList.contains("cv-home-mobile-open"))closeMenu();else openMenu();});
  doc.querySelectorAll('a[href^="#"]').forEach(function(anchor){
   const hash=(anchor.getAttribute("href")||"").slice(1);
   if(hash.startsWith("news-")){
