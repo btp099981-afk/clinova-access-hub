@@ -159,9 +159,28 @@ app_source = app_path.read_text(encoding="utf-8")
 for marker in ("createClient", "sb_publishable_", "signInWithPassword", "resetPasswordForEmail",
                "clinova_get_deck_catalog", "clinova_get_deck_cards",
                "clinova_payment_requests", "clinova_approve_payment",
-               "clinova_reject_payment", "clinova_profiles", "routeClinovaLegacy"):
+               "clinova_reject_payment", "clinova_profiles", "function go(page)"):
     if marker not in app_source:
         fail(f"restored learning workspace is missing required integration: {marker}")
+
+# The learning workspace is a separate route behind the approved Stitch landing page.
+for marker in (
+    'id="clinovaApprovedHomeFrame"',
+    'src="./stitch-design/clinova-stitch.html"',
+    'id="cvFlashcardVisualAdmin"',
+    'id="cvFlashIntroTitle"',
+    'id="cvTrainingHeading"',
+    'id="cvAssessmentHeading"',
+    'cvHealthNewsState',
+    'cvGlobalAudioPlayer',
+    'cvGlobalAudioShuffle',
+    'cvCallMedicalMedia',
+    'clinova-admin-release',
+    'cvCommunityComposer',
+):
+    if marker not in app_source:
+        fail(f"learning workspace feature is missing: {marker}")
+
 app_parser = SiteParser()
 app_parser.feed(app_source)
 app_parser.close()
