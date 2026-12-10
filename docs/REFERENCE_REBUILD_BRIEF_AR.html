@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وثيقة إعادة بناء Clinova — نسخة تفاعلية</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243d;--line:#254461;--cyan:#54d9ef;--txt:#edf7ff;--muted:#a9bfd2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#06101f,#0a1d34 55%,#082b40);color:var(--txt);font:16px/1.85 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px 64px}.hero,.panel{background:#10243deF;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0004}
+h1{font-size:clamp(25px,5vw,40px);line-height:1.3;margin:0 0 10px}h2{font-size:22px;color:var(--cyan);margin:0 0 12px}h3{font-size:18px;margin:14px 0 5px}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid #32758b;color:var(--cyan);border-radius:99px;padding:3px 12px;font-size:13px}
+.upload{border:2px dashed #4b829c;border-radius:16px;padding:22px;text-align:center;background:#071a2c}.upload input{display:block;max-width:100%;margin:14px auto}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+button{border:0;border-radius:12px;padding:11px 17px;font-weight:700;cursor:pointer;background:var(--cyan);color:#062033}button.secondary{background:#1c3854;color:var(--txt);border:1px solid #41617e}button:disabled{opacity:.4;cursor:not-allowed}
+#preview{display:none;max-width:100%;max-height:560px;object-fit:contain;margin:18px auto 0;border-radius:12px;border:1px solid var(--line)}#status{margin-top:12px;color:var(--cyan);font-weight:700}
+ul,ol{padding-right:23px}li{margin:4px 0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:#0a1b2e;border:1px solid #25445f;border-radius:14px;padding:14px}
+footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
+@media print{body{background:#fff;color:#111}.hero,.panel,.tile{background:#fff;color:#111;box-shadow:none;border:1px solid #bbb}h2{color:#075c75}.muted,footer{color:#444}.upload .actions, input,button{display:none!important}#preview{display:block!important;max-height:420px}}
+</style></head>
+<body><main>
+<header class="hero"><span class="tag">وثيقة تنفيذ تفاعلية</span><h1>مواصفات إعادة بناء واجهة Clinova</h1><p class="muted">ارفق صورة المرجع أو لقطة العمل الحالية داخل هذه الوثيقة، ثم احفظ نسخة مستقلة تحتوي الصورة نفسها. لا تحتاج إلى رفعها إلى خادم أو إنشاء حساب.</p></header>
+<section class="panel" id="image-attachment"><h2>01 — إرفاق صورة العمل أو المرجع</h2>
+<div class="upload"><strong>اسحب الصورة إلى هنا أو اخترها من جهازك</strong><p class="muted">PNG · JPG · JPEG · WEBP — المعاينة محلية على جهازك.</p>
+<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="actions"><button id="removeBtn" class="secondary" type="button" disabled>إزالة الصورة</button><button id="saveBtn" type="button" disabled>تنزيل الوثيقة مرفقة بالصورة</button><button id="printBtn" class="secondary" type="button">طباعة / حفظ PDF</button></div>
+<img id="preview" alt="معاينة الصورة المرفقة"><div id="status" role="status">لم تُرفق صورة بعد.</div></div>
+<p class="muted">عند اختيار الصورة ثم الضغط على «تنزيل الوثيقة مرفقة بالصورة»، تُنشأ نسخة HTML جديدة مدمج بداخلها ملف الصورة. أرسل هذه النسخة مع المشروع؛ ستظل الصورة داخل الوثيقة حتى دون اتصال بالإنترنت. لا يتم إرسال الصورة تلقائياً لأي مكان.</p></section>
+<section class="panel"><h2>02 — الهدف ومعيار التصميم</h2><p>إعادة بناء Clinova لتطابق تخطيط وروح صورة المرجع، لا الاكتفاء بتغيير الألوان أو إضافة بطاقات. يجب تنفيذ واجهة طبية تعليمية مستقبلية فخمة، بعمق بصري حقيقي ومجسمات طبية ثلاثية الأبعاد، مع الحفاظ على وظائف المنصة الحالية.</p>
+<h3>الاتجاه البصري</h3><ul><li>هوية أزرق عميق مع cyan/teal وإضاءة محسوبة وتباين مريح.</li><li>مجسمات تشريحية عالية الجودة: جسم بشري وأعضاء وقلب وأوعية ودماغ ورئتان وكلى وأدوات طبية.</li><li>مساعد Clinova كشخصية/روبوت ثلاثي الأبعاد مميز، وليس مجرد زر محادثة.</li><li>خامات وإضاءة وظلال وانعكاسات وطبقات؛ لا تستخدم emoji أو أيقونات مسطحة بديلاً عن المجسمات.</li><li>تصميم متجاوب للحاسوب والهاتف دون قص المحتوى.</li></ul></section>
+<section class="panel"><h2>03 — الصفحة الرئيسية</h2><ol><li>شريط علوي: شعار Clinova، بحث شامل يعمل، إشعارات، لغة، حساب المستخدم.</li><li>شريط جانبي داكن بأقسام واضحة وأيقونات متناسقة.</li><li>Hero كبير بعنوان وترحيب ودعوة للبدء ومشهد تشريحي 3D ومساعد Clinova.</li><li>ملخص رحلة الطالب والتقدم والإحصاءات.</li><li>بطاقات وصول إلى التدريب السريري والأطلس وECG والأدوية والبطاقات والألعاب.</li><li>الدورات والموارد وآخر الدروس والتحديات والأخبار والتقارير.</li><li>وحدات للمساعد الذكي والمجتمع والتنبيهات.</li><li>تذييل غني بالروابط والسياسات والدعم والتثبيت.</li></ol></section>
+<section class="panel"><h2>04 — أقسام المنصة المطلوبة</h2><div class="cols">
+<div class="tile"><h3>التعليم</h3><p>Home/Dashboard، المجالات الصحية: الطب وطب الأسنان والصيدلة والتمريض والمختبرات والتخصصات المساندة، Courses وLessons وVideos.</p></div>
+<div class="tile"><h3>التدريب السريري</h3><p>History Taking، Physical Examination، OSCE، OSPE، OSCP، والحالات السريرية.</p></div>
+<div class="tile"><h3>البطاقات والاختبارات</h3><p>Digital Flashcards بواجهة أمام/خلف داخل البطاقة، صور ومخططات وشرح بصري وClinical Pearls ومراجعة. أول خمس بطاقات مجانية وفق سياسة المنتج. Assessments وMCQs.</p></div>
+<div class="tile"><h3>الأدوات الطبية</h3><p>بحث الأمراض والأدوية والبدائل، ECG، BMI، وأدوات سريرية تعليمية.</p></div>
+<div class="tile"><h3>التجربة التفاعلية</h3><p>أطلس تشريح 3D مجاني، PlayLab وألعاب تعليمية طبية.</p></div>
+<div class="tile"><h3>المجتمع والمحتوى</h3><p>أخبار الطب والتقنية الصحية والأبحاث، مجتمع تعليمي لا شبكة اجتماعية عامة.</p></div>
+<div class="tile"><h3>الخدمات</h3><p>المتجر والاشتراكات والعروض، Teach on Clinova واستوديو المدرّس.</p></div>
+<div class="tile"><h3>الدعم</h3><p>About وHelp ودليل متعدد اللغات.</p></div></div></section>
+<section class="panel"><h2>05 — الحفاظ على الوظائف والبيانات</h2><ul><li>الحفاظ على Supabase Auth وملفات الطلاب والأدوار والصلاحيات وRLS والاشتراكات وطلبات الدفع اليدوي وإثباتاته والأسعار والخصومات والمنتجات ومراجعات البطاقات.</li><li>الحفاظ على بوابة الوصول المدفوع عبر RPC الحالي؛ لا تكشف محتوى البطاقات المدفوعة في HTML أو JSON عام.</li><li>لا تغيّر schema أو RPC أو سياسات RLS في مهمة التصميم إلا بمراجعة منفصلة وموافقة صريحة.</li><li>تظل الأسعار وطرق الدفع ومعلومات الحساب والخصومات قابلة للإدارة دون تحرير HTML.</li><li>اختيار صور الدروس بحسب الموضوع مع إمكانية استبدالها من الإدارة.</li><li>كل زر ظاهر يجب أن ينفذ وظيفة فعلية. لا تحذف أو تكسر ميزات حالية.</li></ul></section>
+<section class="panel"><h2>06 — الأداء وإمكانية الوصول</h2><ul><li>Mobile-first، تحميل كسول للأصول الثقيلة، وضغط الصور واستخدام WebP/AVIF عند الإمكان.</li><li>بدائل خفيفة عند ضعف الجهاز أو الاتصال، واحترام prefers-reduced-motion.</li><li>دعم RTL للعربية وLTR للإنجليزية، وتبديل لغة صحيح، وتركيز واضح وتسميات وصول.</li><li>لا تشغيل تلقائي لصوت أو فيديو مزعج.</li></ul></section>
+<section class="panel"><h2>07 — التنفيذ والاختبار</h2><ol><li>جرد DOM وJavaScript وSupabase الحالية قبل التعديل.</li><li>تثبيت بنية الصفحة وتوزيع الأعمدة وفق المرجع المرفق.</li><li>إضافة أصول 3D أصلية ومتخصصة؛ لا تصف SVG مبسطاً بأنه فوتوريالي.</li><li>تطبيق نظام تصميم مشترك على بقية الأقسام.</li><li>اختبار التنقل والأزرار والنماذج والحساب والدفع والصلاحيات.</li><li>اختبار الهاتف بعروض 360 و390 و430px والحاسوب 1366 و1440px.</li><li>فحص Console والشبكة والأداء، ومعاينة مستقلة على فرع التجربة.</li><li>لا دمج إلى main ولا نشر إنتاج قبل موافقة صاحب المشروع.</li></ol></section>
+<section class="panel"><h2>08 — معيار القبول</h2><ul><li>مجسمات 3D وأصول طبية فعلية عالية الجودة في المشهد الرئيسي والأقسام ذات الصلة.</li><li>تطابق توزيع العناصر والهرمية البصرية مع صورة المرجع، لا مجرد تشابه الألوان.</li><li>ظهور كل الأقسام المتفق عليها بوضوح.</li><li>عمل البحث والتنقل والمساعد والأدوات والبطاقات والنماذج فعلياً.</li><li>عدم تراجع الوظائف الحالية واجتياز اختبارات الهاتف والحاسوب.</li><li>رابط معاينة منشور فعلياً ومتحقق منه؛ لا تخمين رابط preview.</li></ul></section>
+<footer>Clinova — وثيقة العمل المرجعية. الصورة المرفقة تُحفظ داخل النسخة التي تنزّلها، ولا تُرسل تلقائياً إلى GitHub.</footer>
+</main>
+<script>
+(()=>{const input=document.getElementById('imageInput'),preview=document.getElementById('preview'),status=document.getElementById('status'),save=document.getElementById('saveBtn'),remove=document.getElementById('removeBtn');let dataUrl='',fileName='';
+function reset(){dataUrl='';fileName='';preview.removeAttribute('src');preview.style.display='none';status.textContent='لم تُرفق صورة بعد.';save.disabled=true;remove.disabled=true}
+input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){status.textContent='نوع الملف غير مدعوم. اختر PNG أو JPG أو WEBP.';input.value='';return}const reader=new FileReader();reader.onload=()=>{dataUrl=String(reader.result);fileName=f.name;preview.src=dataUrl;preview.style.display='block';status.textContent='تم إرفاق: '+fileName+' — الصورة جاهزة للتضمين في الوثيقة.';save.disabled=false;remove.disabled=false};reader.onerror=()=>{status.textContent='تعذر قراءة الصورة. حاول اختيارها مرة أخرى.'};reader.readAsDataURL(f)});
+remove.addEventListener('click',()=>{input.value='';reset()});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+save.addEventListener('click',()=>{if(!dataUrl)return;const clone=document.documentElement.cloneNode(true);const p=clone.querySelector('#preview');p.src=dataUrl;p.style.display='block';clone.querySelector('#status').textContent='تم تضمين الصورة المرجعية: '+fileName;clone.querySelector('#imageInput').removeAttribute('value');clone.querySelector('#saveBtn').disabled=true;clone.querySelector('#removeBtn').disabled=false;const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Clinova-Reference-Brief-with-Image.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)});
+})();
+</script></body></html>
